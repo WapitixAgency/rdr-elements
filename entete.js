@@ -1,5 +1,5 @@
-/* rdr-elements entete | source route-du-rhum cc1ca39 | rdr-entete.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["entete"]="cc1ca39";performance.mark("rdr-elements:entete")}catch(e){}
+/* rdr-elements entete | source route-du-rhum fc10511 | rdr-entete.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["entete"]="fc10511";performance.mark("rdr-elements:entete")}catch(e){}
 ;(function(){
 ;(function () {
 'use strict';
@@ -1308,7 +1308,7 @@ const TXT = {
         nouveau: 'Nouveau', lire: 'Lire l\'article', regarder: 'Regarder', ecouter: 'Écouter', voirPhotos: 'Voir le reportage', medias: 'Les rubriques des actualités',
         u: { j: 'j', h: 'h', m: 'min', s: 's' }, ilYa: (n, u) => 'il y a ' + n + ' ' + u, jour: 'j', heure: 'h', locale: 'fr-FR',
         chercher: 'Rechercher', placeholder: 'Rechercher une page, un article, un skipper', effacer: 'Effacer la recherche', resultats: 'Résultats de la recherche',
-        carte: 'Carte du village', programme: 'Programmation', cartographie: 'Cartographie', classement: 'Classement', direct: 'En direct', courseLive: 'Suivre la course', cartoPastille: 'Suivre la flotte', ouvreA: 'ouvre', cartographieSous: 'La flotte à chaque pointage', classementSous: 'Les six classes', chercherSite: 'Rechercher sur le site',  acces: 'Accès directs', compacte: 'Menu principal, barre compacte', dates: 'Dates du village',
+        carte: 'Carte du village', programme: 'Programmation', cartographie: 'Cartographie', classement: 'Classement', direct: 'En direct', courseLive: 'Suivre la course', cartoPastille: 'Suivre la flotte', ouvreA: 'ouvre', cartographieSous: 'La flotte à chaque pointage', cartographieSousFin: 'La trace de chaque bateau', classementSous: 'Les six classes', chercherSite: 'Rechercher sur le site',  acces: 'Accès directs', compacte: 'Menu principal, barre compacte', dates: 'Dates du village',
         espaceL1: 'MON ESPACE', espaceL2: 'RHUM', menuMot: 'MENU', fermerMot: 'FERMER', partenaires: 'Partenaires institutionnels',
         progTitre: 'Programmation', progTout: 'Toute la programmation', billetAvant: '13 jours de fête au village', billetJour: 'Le programme du jour', progJour: 'Toute la programmation du jour', aVenir: 'À venir', journees: 'Journées thématiques',
         tempsForts: 'Temps forts du jour', tempsFortsPremier: 'Temps forts du premier jour', suite: 'La suite aujourd\'hui', enCeMoment: 'En ce moment', aujourdhui: 'Aujourd\'hui',
@@ -1324,7 +1324,7 @@ const TXT = {
         nouveau: 'New', lire: 'Read the article', regarder: 'Watch', ecouter: 'Listen', voirPhotos: 'See the story', medias: 'News sections',
         u: { j: 'd', h: 'h', m: 'min', s: 's' }, ilYa: (n, u) => n + ' ' + u + ' ago', jour: 'd', heure: 'h', locale: 'en-GB',
         chercher: 'Search', placeholder: 'Search a page, an article, a skipper', effacer: 'Clear the search', resultats: 'Search results',
-        carte: 'Village map', programme: 'Programme', cartographie: 'Race tracker', classement: 'Rankings', direct: 'Live', courseLive: 'Follow the race', cartoPastille: 'Follow the fleet', ouvreA: 'opens', cartographieSous: 'The fleet at every report', classementSous: 'All six classes', chercherSite: 'Search the site',  acces: 'Quick access', compacte: 'Main menu, compact bar', dates: 'Village dates',
+        carte: 'Village map', programme: 'Programme', cartographie: 'Race tracker', classement: 'Rankings', direct: 'Live', courseLive: 'Follow the race', cartoPastille: 'Follow the fleet', ouvreA: 'opens', cartographieSous: 'The fleet at every report', cartographieSousFin: 'Every boat’s track', classementSous: 'All six classes', chercherSite: 'Search the site',  acces: 'Quick access', compacte: 'Main menu, compact bar', dates: 'Village dates',
         espaceL1: 'MY ESPACE', espaceL2: 'RHUM', menuMot: 'MENU', fermerMot: 'CLOSE', partenaires: 'Institutional partners',
         progTitre: 'Programme', progTout: 'Full programme', billetAvant: '13 festival days at the village', billetJour: 'Today\'s programme', progJour: 'Full programme of the day', aVenir: 'Coming up', journees: 'Theme days',
         tempsForts: 'Today\'s highlights', tempsFortsPremier: 'First day highlights', suite: 'Later today', enCeMoment: 'Right now', aujourdhui: 'Today',
@@ -2265,9 +2265,11 @@ function finPleinHTML() {
 }
 
 function accesCourseHTML(a) {
+   
+  const sous = (apresCourse() && TXT[a.cle + 'SousFin']) || TXT[a.cle + 'Sous'];
   return '<a class="gl-ac gl-ac--' + a.cle + '" href="' + esc(lien(a.lien)) + '"' + (estCourant(a.lien) ? ' aria-current="page"' : '') + '>' +
     '<span class="gl-ac-ico">' + ICO[a.cle] + '</span>' +
-    '<span class="gl-ac-t"><b>' + esc(TXT[a.cle]) + '</b><small>' + esc(TXT[a.cle + 'Sous']) + '</small></span></a>';
+    '<span class="gl-ac-t"><b>' + esc(TXT[a.cle]) + '</b><small>' + esc(sous) + '</small></span></a>';
 }
 function construirePlein() {
   if (plein) return;
