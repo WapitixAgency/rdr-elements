@@ -1,5 +1,5 @@
-/* rdr-elements espace | source route-du-rhum cc9a0d7 | espace-rhum.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["espace"]="cc9a0d7";performance.mark("rdr-elements:espace")}catch(e){}
+/* rdr-elements espace | source route-du-rhum 8425e66 | espace-rhum.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["espace"]="8425e66";performance.mark("rdr-elements:espace")}catch(e){}
 ;(function(){
 (function () {
   'use strict';
@@ -18221,6 +18221,8 @@ if (!customElements.get('espace-rhum')) {
 
 
 
+
+
       const fige = clos && t.fige === true;
       const egauxTete = Number(t.exAequoTete) || 0;
       const gagnant = fige && egauxTete < 2 && lignes[0] && lignes[0].rang === 1 ? lignes[0] : null;
@@ -18229,9 +18231,9 @@ if (!customElements.get('espace-rhum')) {
         : !fige
           ? (en ? 'The ranking is closed. The final ranking is calculated tonight: the winner will be shown here tomorrow morning.' : 'Le classement est clos. Le classement final se calcule cette nuit : le gagnant s’affiche ici demain matin.')
           : gagnant && gagnant.moi
-            ? (en ? 'The ranking is closed, and the 2026 Rhum legend is you! Well done: the team will contact you very soon about your prizes.' : 'Le classement est clos, et la légende du Rhum 2026, c’est toi ! Bravo : l’équipe te contacte très vite pour te remettre tes lots.')
+            ? (en ? 'The ranking is closed, and the Route’s biggest fan is you! You win €4,500 worth of Route du Rhum gifts: the team will contact you very soon.' : 'Le classement est clos, et le plus grand fan de la Route, c’est toi ! Tu remportes 4 500 € de cadeaux Route du Rhum, l’équipe te contacte très vite.')
             : gagnant
-              ? (en ? `The ranking is closed. Congratulations to ${escapeHtml(gagnant.nom)}, the 2026 Rhum legend with ${this._top50Nombre(gagnant.score)} points!` : `Le classement est clos. Bravo à ${escapeHtml(gagnant.nom)}, légende du Rhum 2026 avec ${this._top50Nombre(gagnant.score)} points !`)
+              ? (en ? `The ranking is closed. Congratulations to ${escapeHtml(gagnant.nom)}, the Route’s biggest fan, who wins €4,500 worth of Route du Rhum gifts!` : `Le classement est clos. Félicitations à ${escapeHtml(gagnant.nom)}, le plus grand fan de la Route, qui remporte 4 500 € de cadeaux Route du Rhum !`)
               : (en ? `The ranking is closed. ${egauxTete} fans finish level at the top: the winner will be drawn by lot, as the rules provide.` : `Le classement est clos. ${egauxTete} fans finissent à égalité en tête : le gagnant sera tiré au sort, comme le prévoit le règlement.`);
       const reglement = r && r.reglement ? `<button class="er-top50-lien" type="button" data-top50-fen="reglement">${ICON_TOP50_REGLEMENT}${en ? 'Rules' : 'Règlement'}</button>` : '';
       return `
