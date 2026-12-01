@@ -1,6 +1,6 @@
 {
- "source": "WapitixAgency/route-du-rhum 3beb5a3",
- "livreLe": "2026-12-01T10:38:53.672Z",
+ "source": "WapitixAgency/route-du-rhum f0431dd",
+ "livreLe": "2026-12-01T13:07:41.304Z",
  "cdn": "https://cdn.jsdelivr.net/gh/WapitixAgency/rdr-elements@main/",
  "paquets": {
   "socle": {
@@ -11,14 +11,14 @@
    "balises": [],
    "precharger": [],
    "priorite": "high",
-   "octets": 156099,
-   "gzip": 36047,
-   "brotli": 29729,
+   "octets": 156109,
+   "gzip": 36049,
+   "brotli": 29734,
    "fichiers": [
     {
      "fichier": "rdr-pied-haut.js",
-     "octets": 97773,
-     "sha": "308bd0df2188",
+     "octets": 97783,
+     "sha": "eb0cf0084edd",
      "balises": [
       "rdr-pied-haut"
      ]
@@ -49,7 +49,7 @@
    "priorite": "high",
    "octets": 822724,
    "gzip": 226932,
-   "brotli": 178762,
+   "brotli": 178888,
    "fichiers": [
     {
      "fichier": "village-map.js",
@@ -75,7 +75,7 @@
    "priorite": "high",
    "octets": 1118074,
    "gzip": 321409,
-   "brotli": 249504,
+   "brotli": 249593,
    "fichiers": [
     {
      "fichier": "village-atelier.js",
@@ -98,7 +98,7 @@
    "priorite": "low",
    "octets": 1208418,
    "gzip": 269226,
-   "brotli": 204170,
+   "brotli": 204153,
    "fichiers": [
     {
      "fichier": "espace-rhum.js",
@@ -127,7 +127,7 @@
    "priorite": "high",
    "octets": 596266,
    "gzip": 143551,
-   "brotli": 112517,
+   "brotli": 112530,
    "fichiers": [
     {
      "fichier": "rdr-skipper.js",
@@ -161,14 +161,14 @@
    ],
    "precharger": [],
    "priorite": "high",
-   "octets": 384757,
-   "gzip": 94537,
-   "brotli": 77985,
+   "octets": 384791,
+   "gzip": 94562,
+   "brotli": 77915,
    "fichiers": [
     {
      "fichier": "rdr-entete.js",
-     "octets": 384543,
-     "sha": "ed7f098e3bab",
+     "octets": 384577,
+     "sha": "f6633643af79",
      "balises": [
       "rdr-entete"
      ]
@@ -190,7 +190,7 @@
    "priorite": "high",
    "octets": 462175,
    "gzip": 116894,
-   "brotli": 91532,
+   "brotli": 91666,
    "fichiers": [
     {
      "fichier": "rdr-accueil-apercu.js",
@@ -221,7 +221,7 @@
    "priorite": "high",
    "octets": 444009,
    "gzip": 110606,
-   "brotli": 83786,
+   "brotli": 83761,
    "fichiers": [
     {
      "fichier": "rdr-news.js",
@@ -267,7 +267,7 @@
    "priorite": "high",
    "octets": 327036,
    "gzip": 84605,
-   "brotli": 68601,
+   "brotli": 68657,
    "fichiers": [
     {
      "fichier": "rdr-programme.js",
@@ -295,7 +295,7 @@
    "priorite": "high",
    "octets": 211889,
    "gzip": 54263,
-   "brotli": 45112,
+   "brotli": 45146,
    "fichiers": [
     {
      "fichier": "rdr-venir.js",
@@ -322,8 +322,8 @@
    "precharger": [],
    "priorite": "high",
    "octets": 55985,
-   "gzip": 16325,
-   "brotli": 14322,
+   "gzip": 16324,
+   "brotli": 14346,
    "fichiers": [
     {
      "fichier": "rdr-accreditations.js",
@@ -349,8 +349,8 @@
    "precharger": [],
    "priorite": "high",
    "octets": 71802,
-   "gzip": 21930,
-   "brotli": 19078,
+   "gzip": 21931,
+   "brotli": 19079,
    "fichiers": [
     {
      "fichier": "rdr-cgu.js",
@@ -376,8 +376,8 @@
    "precharger": [],
    "priorite": "high",
    "octets": 123195,
-   "gzip": 21848,
-   "brotli": 18740,
+   "gzip": 21849,
+   "brotli": 18745,
    "fichiers": [
     {
      "fichier": "rdr-reglements.js",
@@ -404,7 +404,7 @@
    "priorite": "high",
    "octets": 70475,
    "gzip": 19238,
-   "brotli": 16535,
+   "brotli": 16495,
    "fichiers": [
     {
      "fichier": "rdr-confidentialite.js",
@@ -431,7 +431,7 @@
    "priorite": "high",
    "octets": 34915,
    "gzip": 9962,
-   "brotli": 8613,
+   "brotli": 8606,
    "fichiers": [
     {
      "fichier": "rdr-mentions.js",
@@ -458,7 +458,7 @@
    "priorite": "high",
    "octets": 103795,
    "gzip": 29143,
-   "brotli": 24543,
+   "brotli": 24504,
    "fichiers": [
     {
      "fichier": "rdr-faq.js",
@@ -483,14 +483,14 @@
    ],
    "precharger": [],
    "priorite": "high",
-   "octets": 81960,
-   "gzip": 22199,
-   "brotli": 18941,
+   "octets": 82276,
+   "gzip": 22270,
+   "brotli": 19008,
    "fichiers": [
     {
      "fichier": "rdr-saint-malo.js",
-     "octets": 81747,
-     "sha": "75727764de4b",
+     "octets": 82063,
+     "sha": "844eceb6d958",
      "balises": []
     }
    ]
@@ -508,14 +508,14 @@
    ],
    "precharger": [],
    "priorite": "high",
-   "octets": 88593,
-   "gzip": 23187,
-   "brotli": 19798,
+   "octets": 88909,
+   "gzip": 23244,
+   "brotli": 19817,
    "fichiers": [
     {
      "fichier": "rdr-guadeloupe.js",
-     "octets": 88380,
-     "sha": "32f5336f7d31",
+     "octets": 88696,
+     "sha": "adbfbc0869a5",
      "balises": []
     }
    ]
@@ -535,7 +535,7 @@
    "priorite": "high",
    "octets": 77015,
    "gzip": 22012,
-   "brotli": 19053,
+   "brotli": 19060,
    "fichiers": [
     {
      "fichier": "rdr-bateaux.js",
@@ -560,7 +560,7 @@
    "priorite": "high",
    "octets": 114601,
    "gzip": 33251,
-   "brotli": 27493,
+   "brotli": 27541,
    "fichiers": [
     {
      "fichier": "rdr-course.js",
@@ -610,7 +610,7 @@
    "priorite": "high",
    "octets": 79323,
    "gzip": 21523,
-   "brotli": 18441,
+   "brotli": 18451,
    "fichiers": [
     {
      "fichier": "rdr-edition-2022.js",
@@ -635,7 +635,7 @@
    "priorite": "high",
    "octets": 66148,
    "gzip": 18382,
-   "brotli": 16089,
+   "brotli": 16094,
    "fichiers": [
     {
      "fichier": "rdr-terres-engagements.js",
@@ -660,7 +660,7 @@
    "priorite": "high",
    "octets": 84048,
    "gzip": 23849,
-   "brotli": 19913,
+   "brotli": 19958,
    "fichiers": [
     {
      "fichier": "rdr-littoral.js",
@@ -685,7 +685,7 @@
    "priorite": "high",
    "octets": 53111,
    "gzip": 14685,
-   "brotli": 12816,
+   "brotli": 12813,
    "fichiers": [
     {
      "fichier": "rdr-kit-pedagogique.js",
@@ -710,7 +710,7 @@
    "priorite": "high",
    "octets": 90644,
    "gzip": 26582,
-   "brotli": 22710,
+   "brotli": 22723,
    "fichiers": [
     {
      "fichier": "rdr-parcours.js",
@@ -735,7 +735,7 @@
    "priorite": "high",
    "octets": 45013,
    "gzip": 13178,
-   "brotli": 11561,
+   "brotli": 11566,
    "fichiers": [
     {
      "fichier": "rdr-devenir-partenaire.js",
@@ -759,8 +759,8 @@
    "precharger": [],
    "priorite": "high",
    "octets": 37701,
-   "gzip": 11047,
-   "brotli": 9695,
+   "gzip": 11046,
+   "brotli": 9688,
    "fichiers": [
     {
      "fichier": "rdr-offres-exposants.js",
@@ -785,7 +785,7 @@
    "priorite": "high",
    "octets": 51020,
    "gzip": 14581,
-   "brotli": 12711,
+   "brotli": 12662,
    "fichiers": [
     {
      "fichier": "rdr-licence-marque.js",
@@ -810,7 +810,7 @@
    "priorite": "high",
    "octets": 49372,
    "gzip": 15313,
-   "brotli": 13318,
+   "brotli": 13310,
    "fichiers": [
     {
      "fichier": "rdr-contact.js",
@@ -835,7 +835,7 @@
    "priorite": "high",
    "octets": 58165,
    "gzip": 15755,
-   "brotli": 13693,
+   "brotli": 13695,
    "fichiers": [
     {
      "fichier": "rdr-partenaires.js",
@@ -858,7 +858,7 @@
    "priorite": "high",
    "octets": 39995,
    "gzip": 12180,
-   "brotli": 10714,
+   "brotli": 10695,
    "fichiers": [
     {
      "fichier": "rdr-partenaire.js",
@@ -883,7 +883,7 @@
    "priorite": "high",
    "octets": 48193,
    "gzip": 13969,
-   "brotli": 12254,
+   "brotli": 12250,
    "fichiers": [
     {
      "fichier": "rdr-espace-skippers.js",
@@ -907,8 +907,8 @@
    "precharger": [],
    "priorite": "high",
    "octets": 237999,
-   "gzip": 55915,
-   "brotli": 44954,
+   "gzip": 55916,
+   "brotli": 44946,
    "fichiers": [
     {
      "fichier": "rdr-concours-photo.js",
@@ -943,7 +943,7 @@
    "priorite": "high",
    "octets": 161383,
    "gzip": 39671,
-   "brotli": 33500,
+   "brotli": 33490,
    "fichiers": [
     {
      "fichier": "tournee-map.js",
@@ -967,7 +967,7 @@
    "priorite": "high",
    "octets": 418081,
    "gzip": 106481,
-   "brotli": 88156,
+   "brotli": 88109,
    "fichiers": [
     {
      "fichier": "rdr-console.js",
@@ -991,7 +991,7 @@
    "priorite": "high",
    "octets": 44521,
    "gzip": 13885,
-   "brotli": 12041,
+   "brotli": 12030,
    "fichiers": [
     {
      "fichier": "rdr-tags.js",
@@ -1014,8 +1014,8 @@
    "precharger": [],
    "priorite": "high",
    "octets": 127507,
-   "gzip": 32211,
-   "brotli": 27674,
+   "gzip": 32212,
+   "brotli": 27640,
    "fichiers": [
     {
      "fichier": "rdr-inscription-fiche-skipper.js",
@@ -1040,7 +1040,7 @@
    "priorite": "high",
    "octets": 151611,
    "gzip": 39751,
-   "brotli": 33297,
+   "brotli": 33268,
    "fichiers": [
     {
      "fichier": "rdr-suivre-depart.js",
@@ -1067,7 +1067,7 @@
    "priorite": "high",
    "octets": 152012,
    "gzip": 39676,
-   "brotli": 33201,
+   "brotli": 33229,
    "fichiers": [
     {
      "fichier": "rdr-suivre-arrivees.js",
