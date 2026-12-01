@@ -1,5 +1,5 @@
-/* rdr-elements console | source route-du-rhum f0431dd | rdr-console.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performance.mark("rdr-elements:console")}catch(e){}
+/* rdr-elements console | source route-du-rhum cc1ca39 | rdr-console.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="cc1ca39";performance.mark("rdr-elements:console")}catch(e){}
 ;(function(){
 (function () {
   'use strict';
@@ -878,6 +878,7 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
     function sem(iso) { return SEM[js(iso)]; }
     function weekend(iso) { var w = js(iso); return w === 0 || w === 6; }
     function court(iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7); }
+    function jm(iso) { return (+iso.slice(8, 10) === 1 ? '1<sup>er</sup>' : +iso.slice(8, 10)) + ' ' + MOIS[+iso.slice(5, 7) - 1]; }
     function long(iso) { return SEM_L[js(iso)] + ' ' + (+iso.slice(8, 10) === 1 ? '1er' : +iso.slice(8, 10)) + ' ' + MOIS[+iso.slice(5, 7) - 1]; }
     function lJ(J) { return J === 0 ? 'J' : 'J' + (J > 0 ? '+' : '-') + Math.abs(J); }
     function nf(n) { return Math.round(n).toLocaleString('fr-FR'); }
@@ -996,10 +997,16 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
     })();
 
      
+    
+
+
+
+    var DEBUT_SAISON = '2026-05-25', DEBUT_MESURE = '2026-10-01', FIN_COURSE = '2026-12-03', FIN_RAPPORT = '2026-12-20', MAJ_R = MAJ < FIN_RAPPORT ? MAJ : FIN_RAPPORT;
+    var AVANT_SAISON = (D.avant || []).filter(function (r) { return r.j >= DEBUT_SAISON && r.j < DEBUT_MESURE; });
     function periode(de, a) {
       var p = { jours: 0, sBas: 0, sHaut: 0, ses: 0, po: 0, poEn: 0, poJours: 0, gpt: 0, ia: 0 };
       Object.keys(J26).forEach(function (d) {
-        var r = J26[d]; if (d < de || d > a || d > MAJ) return;
+        var r = J26[d]; if (d < de || d > a || d > MAJ_R) return;
         p.jours++;
         if (r.sBas != null) { p.sBas += r.sBas; p.sHaut += r.sHaut; }
         p.ses += r.sessions || 0; p.gpt += r.gpt || 0; p.ia += r.ia || 0;
@@ -1008,13 +1015,20 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
       p.sMil = (p.sBas + p.sHaut) / 2;
       return p;
     }
+    var PRE_SAISON = { jours: AVANT_SAISON.length, sBas: 0, sHaut: 0, sMil: 0, ses: 0, pv: 0, po: 0, poEn: 0, poJours: 0, gpt: 0, ia: 0 };
+    AVANT_SAISON.forEach(function (r) { PRE_SAISON.ses += r.s || 0; PRE_SAISON.pv += r.pv || 0; PRE_SAISON.gpt += r.gpt || 0; });
+    var finC = MAJ_R < FIN_COURSE ? MAJ_R : FIN_COURSE;
     var BILAN = [
-      { nom: 'Le village', quand: 'du 20/10 au 31/10', p: periode(VILLAGE, plus(DEPART, -1)) },
-      { nom: 'Le jour du départ', quand: 'le 01/11', p: periode(DEPART, DEPART) },
-      { nom: 'La course', quand: 'depuis le 02/11', p: periode(plus(DEPART, 1), '9999') },
-      { nom: 'Toute l’édition', quand: 'du 20/10 au ' + court(MAJ), p: periode(VILLAGE, '9999'), tot: true }
-    ];
-    var BIL = BILAN[3].p;
+      { cle: 'mai', nom: 'De mai à septembre', quand: 'du 25/05 au 30/09, visites avec cookie seulement', compte: true, p: PRE_SAISON },
+      { cle: 'avant', nom: 'Avant le village', quand: 'du 01/10 au 19/10', p: periode(DEBUT_MESURE, plus(VILLAGE, -1)) },
+      { cle: 'village', nom: 'Le village', quand: 'du 20/10 au 31/10', p: periode(VILLAGE, plus(DEPART, -1)) },
+      { cle: 'depart', nom: 'Le jour du départ', quand: 'le 01/11', p: periode(DEPART, DEPART) },
+      { cle: 'course', nom: 'La course', quand: 'du 02/11 au ' + court(finC) + (finC === FIN_COURSE ? ', fermeture de la ligne d’arrivée' : ''), p: periode(plus(DEPART, 1), FIN_COURSE) },
+      { cle: 'apres', nom: 'Après la course', quand: 'du ' + court(plus(FIN_COURSE, 1)) + ' au ' + court(MAJ_R), p: periode(plus(FIN_COURSE, 1), FIN_RAPPORT) },
+      { cle: 'tout', nom: 'Toute la période mesurée', quand: 'du 01/10 au ' + court(MAJ_R), p: periode(DEBUT_MESURE, FIN_RAPPORT), tot: true }
+    ].filter(function (x) { return x.p.jours > 0 || x.cle !== 'apres'; });
+    var ligneBilan = function (cle) { return BILAN.filter(function (x) { return x.cle === cle; })[0]; };
+    var BIL = ligneBilan('tout').p, BIL_V = ligneBilan('village').p;
     var RECORDS = (function () {
       var fort = null, fortV = null, pic = null;
       Object.keys(J26).forEach(function (d) {
@@ -1027,18 +1041,18 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
     })();
     (function () {
       var b = BIL, partEn = b.po ? b.poEn / b.po : 0, uneSur = b.ses ? Math.round(b.sMil / b.ses) : null;
-      R.getElementById('bilS').innerHTML = 'Tout ce que le site a mesuré depuis l’ouverture du village le 20/10, additionné jour par jour jusqu’au ' + long(MAJ) +
+      R.getElementById('bilS').innerHTML = 'Tout ce que le site a mesuré du 01/10 au ' + long(MAJ_R) + ', additionné jour par jour. De mai à septembre, seules les visites avec cookie sont comptées, et rien n’est conservé avant le 25/05. Les jours de plus forte affluence, les journaux de Wix ont noté moins de pages que Google Analytics n’a compté de visites, si bien que les pages ouvertes sont un minimum' +
         '. Les connexions sont estimées, visiteurs sans cookie compris ; les pages ouvertes sont comptées sans cookie ; les visites comptées sont celles des statistiques, avec cookie.';
       R.getElementById('bilG').innerHTML =
         '<div class="bil-t bil-fort"><b>≈ ' + nf(arr(b.sMil)) + '</b><span>connexions en ' + b.jours + ' jours, entre <em>' + nf(arr(b.sBas)) + '</em> et <em>' + nf(arr(b.sHaut)) + '</em></span></div>' +
-        '<div class="bil-t"><b>' + nf(b.po) + '</b><span>pages ouvertes, comptées sans cookie, dont <em>' + nf(b.poEn) + '</em> en anglais (' + Math.round(partEn * 100) + ' %)</span></div>' +
-        '<div class="bil-t"><b>' + nf(b.ses) + '</b><span>visites comptées avec cookie' + (uneSur > 1 ? ', environ <em>une sur ' + uneSur + '</em>' : '') + '</span></div>' +
+        '<div class="bil-t"><b>' + nf(b.po) + '</b><span>pages ouvertes, comptées sans cookie, dont <em>' + nf(b.poEn) + '</em> en anglais (' + Math.round(partEn * 100) + '\u202f%)</span></div>' +
+        '<div class="bil-t"><b>' + nf(b.ses) + '</b><span>visites comptées avec cookie' + (uneSur > 1 ? ', environ <em>une sur ' + (['', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'][uneSur] || uneSur) + '</em>' : '') + '</span></div>' +
         '<div class="bil-t"><b>' + nf(b.gpt) + '</b><span>réponses de ChatGPT avec le site, et <em>' + nf(b.ia) + '</em> visites venues d’une IA</span></div>';
       var t = '<thead><tr><th>Période</th><th>Jours</th><th>Connexions</th><th>Par jour</th><th>Pages ouvertes</th><th>Dont en anglais</th><th>Visites comptées</th><th>Réponses de ChatGPT</th></tr></thead><tbody>';
       BILAN.forEach(function (x) {
         var p = x.p;
         t += '<tr' + (x.tot ? ' class="bil-tot"' : '') + '><td><b>' + x.nom + '</b><small>' + x.quand + '</small></td><td>' + p.jours + '</td>' +
-          '<td>' + (p.sMil ? '≈ ' + nf(arr(p.sMil)) : '—') + '</td><td>' + (p.sMil && p.jours ? '≈ ' + nf(arr(p.sMil / p.jours)) : '—') + '</td>' +
+          '<td>' + (x.compte ? 'non mesurées' : p.sMil ? '≈ ' + nf(arr(p.sMil)) : '—') + '</td><td>' + (p.sMil && p.jours ? '≈ ' + nf(arr(p.sMil / p.jours)) : '—') + '</td>' +
           '<td>' + (p.poJours ? nf(p.po) : '—') + '</td><td>' + (p.poJours ? nf(p.poEn) : '—') + '</td><td>' + nf(p.ses) + '</td><td>' + nf(p.gpt) + '</td></tr>';
       });
       R.getElementById('bilTab').innerHTML = t + '</tbody>';
@@ -1356,8 +1370,8 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
     
 
     function rapportHtml() {
-      var JOURS = Object.keys(J26).filter(function (d) { return d >= VILLAGE && d <= MAJ; }).sort();
-      var B = BIL, REC = RECORDS, NB = 8;
+      var JOURS = Object.keys(J26).filter(function (d) { return d >= DEBUT_MESURE && d <= MAJ_R; }).sort();
+      var B = BIL, REC = RECORDS, NB = 9;
       var WAPIA_CLAIR = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Wapia\" viewBox=\"0 0 1490.13 348.09\"><title>Wapia</title><path fill=\"#efa253\" d=\"M322.217 278.642c-15.74 26.816-45.226 38.079-75.489 34.554-25.342-2.951-48.534-15.046-68.23-30.988-3.624-2.932-4.39-7.096-2.301-10.78 1.639-2.891 6.239-6.331 9.905-3.62 27.219 20.125 62.081 37.91 95.222 24.582 27.362-11.003 40.052-40.889 28.518-68.482-9.964-23.838-36.559-36.639-62.078-32.767-15.892 2.411-28.846 9.184-41.72 18.609-26.972 19.746-52.702 40.942-81.069 58.508-22.633 14.016-48.937 18.63-74.04 12.722C19.357 273.549-.876 247.543.03 214.985c.231-8.328 2.784-16.36 9.667-21.553 6.267-5.579 15.192-7.394 23.517-4.46 66.514 45.006 110.646-17.204 169.819-51.706 31.007-18.08 67.044-18.838 97.886-.335 2.378 1.427 6.19 1.925 8.832.842 7.132-2.921 6.107-25.95-6.924-40.546-25.938-29.057-69.049-21.704-99.205-.013l-70.951 51.034c-20.072 14.437-44.452 23.458-68.575 20.811-34.868-3.827-60.622-29.151-62.861-63.057-2.243-33.987 21.055-63.955 55.169-70.564 33.41-6.472 63.617 9.348 89.843 29.332 3.544 2.701 4.492 7.122 3.334 11.043-.824 2.787-5.462 7.309-9.343 4.738-23.051-15.272-47.863-32.28-76.373-28.784-26.057 3.194-45.329 23.974-45.261 50.066.068 26.398 19.629 46.813 46.535 49.604 21.29 2.208 41.666-5.499 59.316-18.192l73.912-53.153c43.246-28.262 100.422-27.341 125.556 17.21 7.838 13.894 10.49 30.951 3.568 45.75-6.142 13.13-22.883 16.065-35.232 8.975-28.322-16.261-58.732-14.774-86.113 3.371l-61.695 43.514c-34.697 24.473-78.807 32.583-114.361 8.376-2.936-1.999-6.259-2.897-9.269-1.141-2.767 1.614-3.409 4.978-3.534 8.026-1.152 28.135 17.62 48.346 45.493 51.482 19.262 2.167 38.942-2.978 55.99-13.819 24.64-15.67 47.13-33.795 70.527-51.281 12.76-9.535 25.413-17.54 40.194-22.734 34.945-12.279 73.685-.3 92.756 32.064 12.019 20.396 12.161 47.987-.03 68.757\"/><path fill=\"#16121b\" d=\"M431.627 196.564a35 35 0 0 0 .008 1.478c.005-.438.002-1.04-.008-1.478M550.498 77.909c26.348-22.498 43.35-4.103 47.555 13.103l39.441 122.567c3.746 11.64 14.091 42.812 18.578 27.342l33.412-115.182a1 1 0 0 1 .031-.092c3.453-9.209 3.393-17.833 1.007-26.916-.492-1.871-.531-3.844-.063-5.722 3.293-13.218 16.867-21.261 28.869-22.964a1.564 1.564 0 0 1 1.784 1.457c1.117 18.015-12.883 28.962-19.52 42.78q-.047.096-.081.197c-16.713 48.569-28.112 98.585-43.261 147.496-2.591 8.365-5.95 13.656-13.117 17.572-6.029 3.295-10.689 3.225-17.25 3.334-31.701.526-31.5-26.639-43.108-57.823-11.764-31.605-17.67-61.929-31.279-94.547-12.331 41.661-23.265 81.133-33.873 121.879-1.756 6.746-4.681 13.395-9.034 18.884-2.873 3.623-6.512 6.716-10.781 8.492-4.164 1.731-8.745 2.153-13.251 2.328-6.851.265-13.93-.043-20.174-2.874-3.035-1.376-5.834-3.356-7.896-5.973-1.653-2.098-2.786-4.535-3.906-6.943-.893-1.921-1.78-3.848-2.944-5.634a4.3 4.3 0 0 1-.586-1.341c-.753-3.087-1.935-6.045-3.072-9.012-1.058-2.759-1.165-5.965-2.165-8.79-9.124-25.763-18.238-51.534-26.777-77.498-4.821-14.662-8.736-29.554-14.736-43.883-2.03-4.849-3.88-9.771-5.389-14.807-1.578-5.266-3.524-11.162-2.303-16.755 1.199-5.495 5.352-9.969 10.157-12.892 5.902-3.59 13.437-6.373 20.368-6.564 6.162-.17 12.492 1.64 17.171 5.654 3.985 3.42 6.567 8.202 8.448 13.105 3.146 8.205 5.666 16.724 8.519 25.041l12.21 35.596 13.345 38.905 11.261 32.827 5.956 17.365.284.826c2.795 7.339 8.041 7.371 10.302-.313 0 0 15.474-53.587 18.467-63.957l5.967-24.435c3.318-13.587 10.618-31.028 8.84-36.917-2.433-8.061-9.902-19.692 2.594-34.916m527.374 185.861c-31.82 13.83-66.16-7.73-72.49-38.92l-3.86-19.02c-.47-1.69-.83-4.14-1.04-5.89-.16-1.26-.22-2.52-.21-3.8.27-18.09-2.07-59.95 4.5-75.85.38-.92.68-1.87.97-2.82 4.06-13.65 13.13-26.17 25.64-32.25 94.83-41.04 106.05 153.49 46.49 178.55m12.98-194.76c-34.16-7.28-71.8 3.43-88.35 38.08l-.74-24.87-.4-13.69c-22.13 1.44-54.27 12.21-54.24 38.44.22 56 .23 186.05-1 240.75 25.99 2.85 53.958-10.658 55.23-37.62.99-20.995.09-52.03.91-73.16 20.97 42.55 70.57 49.47 108.9 32.36 88.15-37.42 71.51-180.46-20.31-200.29m240.805 183.399c12.327 19.548 43.987 20.409 61.364 5.851 13.535-11.34 22.197-26.271 22.281-44.052l.368-77.935c-21.602 20.642-47.8 27.38-68.566 41.186-24.727 16.439-32.457 47.976-15.447 74.95m13.365 31.072c-27.217.716-61.433-7.548-73.178-34.531-12.878-29.589 2.064-58.635 32.504-69.786l65.791-24.103c26.98-9.884 56.988-29.157 47.451-59.437-3.925-12.461-15.74-20.465-29.859-22.307-26.311-3.432-35.354 23.842-42.637 44.598-6.954 19.818-25.9 31.824-46.528 27.607-6.164-1.261-11.415-5.067-13.765-9.411-3.405-6.291-3.456-12.782-1.397-19.246 9.84-30.878 72.389-47.949 94.532-49.776 39.664-3.272 89.655 26.956 89.818 66.511l.524 127.13 1.477 6.703c6.987 3.253 13.419-.4 20.379-3.508-3.266 20.449-34.527 21.276-47.04 17.482-17.321-5.254-27.581-22.165-26.008-43.343-13.04 29.013-40.298 44.582-72.064 45.417m-567.156-31.072c12.327 19.548 43.987 20.409 61.364 5.851 13.535-11.34 22.197-26.271 22.281-44.052l.368-77.935c-21.602 20.642-47.8 27.38-68.566 41.186-24.727 16.439-32.457 47.976-15.447 74.95m13.365 31.072c-27.217.716-61.433-7.548-73.177-34.531-12.879-29.589 2.063-58.635 32.503-69.786l65.791-24.103c26.98-9.884 56.988-29.157 47.451-59.437-3.925-12.461-15.74-20.465-29.859-22.307-26.311-3.432-35.354 23.842-42.637 44.598-6.954 19.818-25.9 31.824-46.528 27.607-6.164-1.261-11.415-5.067-13.765-9.411-3.405-6.291-3.456-12.782-1.397-19.246 9.84-30.878 72.389-47.949 94.532-49.776 39.665-3.272 89.655 26.956 89.818 66.511l.524 127.13 1.477 6.703c6.987 3.253 13.419-.4 20.379-3.508-3.266 20.449-34.527 21.276-47.04 17.482-17.321-5.254-27.581-22.165-26.008-43.343-13.04 29.013-40.298 44.582-72.064 45.417m456.326-38.949c-.005 26.273-28.443 37.752-54.836 34.448l.217-170.147c.028-21.681 31.635-39.341 54.654-37.914z\"/><path fill=\"#efa253\" d=\"M1225.323 55.836c-14.364 1.916-26.963-8.647-29.803-21.63-3.116-14.243 3.811-28.092 18.173-32.825 15.799-5.207 31.812 4.886 35.202 20.552 3.443 15.911-6.329 31.603-23.572 33.903\"/></svg>");
       var WAPIA_SOMBRE = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Wapia\" viewBox=\"0 0 1490.13 348.09\"><title>Wapia</title><path fill=\"#efa253\" d=\"M322.217 278.642c-15.74 26.816-45.226 38.079-75.489 34.554-25.342-2.951-48.534-15.046-68.23-30.988-3.624-2.932-4.39-7.096-2.301-10.78 1.639-2.891 6.239-6.331 9.905-3.62 27.219 20.125 62.081 37.91 95.222 24.582 27.362-11.003 40.052-40.889 28.518-68.482-9.964-23.838-36.559-36.639-62.078-32.767-15.892 2.411-28.846 9.184-41.72 18.609-26.972 19.746-52.702 40.942-81.069 58.508-22.633 14.016-48.937 18.63-74.04 12.722C19.357 273.549-.876 247.543.03 214.985c.231-8.328 2.784-16.36 9.667-21.553 6.267-5.579 15.192-7.394 23.517-4.46 66.514 45.006 110.646-17.204 169.819-51.706 31.007-18.08 67.044-18.838 97.886-.335 2.378 1.427 6.19 1.925 8.832.842 7.132-2.921 6.107-25.95-6.924-40.546-25.938-29.057-69.049-21.704-99.205-.013l-70.951 51.034c-20.072 14.437-44.452 23.458-68.575 20.811-34.868-3.827-60.622-29.151-62.861-63.057-2.243-33.987 21.055-63.955 55.169-70.564 33.41-6.472 63.617 9.348 89.843 29.332 3.544 2.701 4.492 7.122 3.334 11.043-.824 2.787-5.462 7.309-9.343 4.738-23.051-15.272-47.863-32.28-76.373-28.784-26.057 3.194-45.329 23.974-45.261 50.066.068 26.398 19.629 46.813 46.535 49.604 21.29 2.208 41.666-5.499 59.316-18.192l73.912-53.153c43.246-28.262 100.422-27.341 125.556 17.21 7.838 13.894 10.49 30.951 3.568 45.75-6.142 13.13-22.883 16.065-35.232 8.975-28.322-16.261-58.732-14.774-86.113 3.371l-61.695 43.514c-34.697 24.473-78.807 32.583-114.361 8.376-2.936-1.999-6.259-2.897-9.269-1.141-2.767 1.614-3.409 4.978-3.534 8.026-1.152 28.135 17.62 48.346 45.493 51.482 19.262 2.167 38.942-2.978 55.99-13.819 24.64-15.67 47.13-33.795 70.527-51.281 12.76-9.535 25.413-17.54 40.194-22.734 34.945-12.279 73.685-.3 92.756 32.064 12.019 20.396 12.161 47.987-.03 68.757\"/><path fill=\"#ecdcca\" d=\"M431.627 196.564a35 35 0 0 0 .008 1.478c.005-.438.002-1.04-.008-1.478M550.498 77.909c26.348-22.498 43.35-4.103 47.555 13.103l39.441 122.567c3.746 11.64 14.091 42.812 18.578 27.342l33.412-115.182a1 1 0 0 1 .031-.092c3.453-9.209 3.393-17.833 1.007-26.916-.492-1.871-.531-3.844-.063-5.722 3.293-13.218 16.867-21.261 28.869-22.964a1.564 1.564 0 0 1 1.784 1.457c1.117 18.015-12.883 28.962-19.52 42.78q-.047.096-.081.197c-16.713 48.569-28.112 98.585-43.261 147.496-2.591 8.365-5.95 13.656-13.117 17.572-6.029 3.295-10.689 3.225-17.25 3.334-31.701.526-31.5-26.639-43.108-57.823-11.764-31.605-17.67-61.929-31.279-94.547-12.331 41.661-23.265 81.133-33.873 121.879-1.756 6.746-4.681 13.395-9.034 18.884-2.873 3.623-6.512 6.716-10.781 8.492-4.164 1.731-8.745 2.153-13.251 2.328-6.851.265-13.93-.043-20.174-2.874-3.035-1.376-5.834-3.356-7.896-5.973-1.653-2.098-2.786-4.535-3.906-6.943-.893-1.921-1.78-3.848-2.944-5.634a4.3 4.3 0 0 1-.586-1.341c-.753-3.087-1.935-6.045-3.072-9.012-1.058-2.759-1.165-5.965-2.165-8.79-9.124-25.763-18.238-51.534-26.777-77.498-4.821-14.662-8.736-29.554-14.736-43.883-2.03-4.849-3.88-9.771-5.389-14.807-1.578-5.266-3.524-11.162-2.303-16.755 1.199-5.495 5.352-9.969 10.157-12.892 5.902-3.59 13.437-6.373 20.368-6.564 6.162-.17 12.492 1.64 17.171 5.654 3.985 3.42 6.567 8.202 8.448 13.105 3.146 8.205 5.666 16.724 8.519 25.041l12.21 35.596 13.345 38.905 11.261 32.827 5.956 17.365.284.826c2.795 7.339 8.041 7.371 10.302-.313 0 0 15.474-53.587 18.467-63.957l5.967-24.435c3.318-13.587 10.618-31.028 8.84-36.917-2.433-8.061-9.902-19.692 2.594-34.916m527.374 185.861c-31.82 13.83-66.16-7.73-72.49-38.92l-3.86-19.02c-.47-1.69-.83-4.14-1.04-5.89-.16-1.26-.22-2.52-.21-3.8.27-18.09-2.07-59.95 4.5-75.85.38-.92.68-1.87.97-2.82 4.06-13.65 13.13-26.17 25.64-32.25 94.83-41.04 106.05 153.49 46.49 178.55m12.98-194.76c-34.16-7.28-71.8 3.43-88.35 38.08l-.74-24.87-.4-13.69c-22.13 1.44-54.27 12.21-54.24 38.44.22 56 .23 186.05-1 240.75 25.99 2.85 53.958-10.658 55.23-37.62.99-20.995.09-52.03.91-73.16 20.97 42.55 70.57 49.47 108.9 32.36 88.15-37.42 71.51-180.46-20.31-200.29m240.805 183.399c12.327 19.548 43.987 20.409 61.364 5.851 13.535-11.34 22.197-26.271 22.281-44.052l.368-77.935c-21.602 20.642-47.8 27.38-68.566 41.186-24.727 16.439-32.457 47.976-15.447 74.95m13.365 31.072c-27.217.716-61.433-7.548-73.178-34.531-12.878-29.589 2.064-58.635 32.504-69.786l65.791-24.103c26.98-9.884 56.988-29.157 47.451-59.437-3.925-12.461-15.74-20.465-29.859-22.307-26.311-3.432-35.354 23.842-42.637 44.598-6.954 19.818-25.9 31.824-46.528 27.607-6.164-1.261-11.415-5.067-13.765-9.411-3.405-6.291-3.456-12.782-1.397-19.246 9.84-30.878 72.389-47.949 94.532-49.776 39.664-3.272 89.655 26.956 89.818 66.511l.524 127.13 1.477 6.703c6.987 3.253 13.419-.4 20.379-3.508-3.266 20.449-34.527 21.276-47.04 17.482-17.321-5.254-27.581-22.165-26.008-43.343-13.04 29.013-40.298 44.582-72.064 45.417m-567.156-31.072c12.327 19.548 43.987 20.409 61.364 5.851 13.535-11.34 22.197-26.271 22.281-44.052l.368-77.935c-21.602 20.642-47.8 27.38-68.566 41.186-24.727 16.439-32.457 47.976-15.447 74.95m13.365 31.072c-27.217.716-61.433-7.548-73.177-34.531-12.879-29.589 2.063-58.635 32.503-69.786l65.791-24.103c26.98-9.884 56.988-29.157 47.451-59.437-3.925-12.461-15.74-20.465-29.859-22.307-26.311-3.432-35.354 23.842-42.637 44.598-6.954 19.818-25.9 31.824-46.528 27.607-6.164-1.261-11.415-5.067-13.765-9.411-3.405-6.291-3.456-12.782-1.397-19.246 9.84-30.878 72.389-47.949 94.532-49.776 39.665-3.272 89.655 26.956 89.818 66.511l.524 127.13 1.477 6.703c6.987 3.253 13.419-.4 20.379-3.508-3.266 20.449-34.527 21.276-47.04 17.482-17.321-5.254-27.581-22.165-26.008-43.343-13.04 29.013-40.298 44.582-72.064 45.417m456.326-38.949c-.005 26.273-28.443 37.752-54.836 34.448l.217-170.147c.028-21.681 31.635-39.341 54.654-37.914z\"/><path fill=\"#efa253\" d=\"M1225.323 55.836c-14.364 1.916-26.963-8.647-29.803-21.63-3.116-14.243 3.811-28.092 18.173-32.825 15.799-5.207 31.812 4.886 35.202 20.552 3.443 15.911-6.329 31.603-23.572 33.903\"/></svg>");
       
@@ -1371,12 +1385,26 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
       var fois = function (x) { return (Math.round(x * 10) / 10).toLocaleString('fr-FR'); };
       var MOTS = ['', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
       var UNITES = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize'];
-      var lettres = function (n) { if (n <= 16) return UNITES[n]; if (n < 20) return 'dix-' + UNITES[n - 10]; var d = { 2: 'vingt', 3: 'trente', 4: 'quarante', 5: 'cinquante' }[Math.floor(n / 10)], u = n % 10; return !d ? String(n) : u === 0 ? d : u === 1 ? d + ' et un' : d + '-' + UNITES[u]; };
+       
+      var sous100 = function (n) {
+        if (n <= 16) return UNITES[n];
+        if (n < 20) return 'dix-' + UNITES[n - 10];
+        var d = Math.floor(n / 10), u = n % 10;
+        if (d === 7 || d === 9) { var r = 10 + u; return (d === 7 ? 'soixante' : 'quatre-vingt') + (d === 7 && u === 1 ? ' et ' : '-') + (r <= 16 ? UNITES[r] : 'dix-' + UNITES[r - 10]); }
+        var mot = { 2: 'vingt', 3: 'trente', 4: 'quarante', 5: 'cinquante', 6: 'soixante', 8: 'quatre-vingt' }[d];
+        if (u === 0) return d === 8 ? 'quatre-vingts' : mot;
+        return mot + (u === 1 && d !== 8 ? ' et un' : '-' + UNITES[u]);
+      };
+      var lettres = function (n) {
+        if (n < 100) return sous100(n);
+        if (n < 1000) { var c = Math.floor(n / 100), r = n % 100, cent = (c === 1 ? 'cent' : UNITES[c] + ' cent') + (r === 0 && c > 1 ? 's' : ''); return r ? cent + ' ' + sous100(r) : cent; }
+        return String(n);
+      };
       var NJ = lettres(JOURS.length), NJM = NJ.charAt(0).toUpperCase() + NJ.slice(1);
       var LOGO = 'https://static.wixstatic.com/shapes/7bb303_520140cd1a1e4d5faab4c5ab489ab525.svg';
       var NOMS = { France: 'France', Belgium: 'Belgique', Germany: 'Allemagne', Switzerland: 'Suisse', Guadeloupe: 'Guadeloupe', 'United Kingdom': 'Royaume-Uni',
         Italy: 'Italie', 'United States': 'États-Unis', Canada: 'Canada', Spain: 'Espagne', Netherlands: 'Pays-Bas', Martinique: 'Martinique', Réunion: 'La Réunion', '(other)': 'Autres pays' };
-      var REPERES = { '2026-10-20': 'Ouverture du village', '2026-10-23': 'Tempête', '2026-10-30': 'Cartographie en ligne', '2026-11-01': 'Départ' };
+      var REPERES = { '2026-10-01': 'Début de la mesure complète', '2026-12-03': 'Fermeture de la ligne d’arrivée', '2026-10-20': 'Ouverture du village', '2026-10-23': 'Tempête', '2026-10-30': 'Cartographie en ligne', '2026-11-01': 'Départ' };
 
        
       var CMP = [{ J: 0, nom: 'Jour du départ' }, { J: 1, nom: 'Lendemain' }, { J: 2, nom: 'Surlendemain' }, { J: 3, nom: 'J+3' }, { J: 4, nom: 'J+4' }, { J: 5, nom: 'J+5' }].map(function (m) {
@@ -1394,7 +1422,7 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
 
        
       var TOUS = Object.keys(J26).sort().filter(function (d) { return d <= MAJ; });
-      var IA0 = J26[VILLAGE] ? J26[VILLAGE].ia : null, IAMAX = null;
+      var IA0 = J26[DEBUT_MESURE] ? J26[DEBUT_MESURE].ia : null, IAMAX = null;
       TOUS.forEach(function (d) { var r = J26[d]; if (r.ia != null && (!IAMAX || r.ia > IAMAX.ia)) IAMAX = r; });
 
        
@@ -1406,7 +1434,7 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
         return { d: p, pts: pts, marques: marques };
       }
       function barresJours() {
-        var W = 960, H = 200, n = JOURS.length, g = W / n, max = Math.max.apply(null, JOURS.map(function (d) { return J26[d].sMil || 0; }));
+        var W = 960, n = JOURS.length, g = W / n, H = g < 44 ? 100 : 200, max = Math.max.apply(null, JOURS.map(function (d) { return J26[d].sMil || 0; }));
         
 
         var etroit = g < 44, rangRep = 0;
@@ -1414,29 +1442,36 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
         [0.25, 0.5, 0.75, 1].forEach(function (k) { var y = H - H * k; s += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#E1E6EE" stroke-width="1"/><text x="0" y="' + (y - 5) + '" class="r-ax">' + mio(max * k) + ' M</text>'; });
         JOURS.forEach(function (d, i) {
           var r = J26[d], v = r.sMil || 0, h = v / max * H, x = i * g + g * 0.16, w = g * 0.68, fort = REC.fort && d === REC.fort.j;
-          var c = d < DEPART ? '#5DBFC0' : d === DEPART ? '#00676E' : '#0A1A35';
+          var c = d < DEPART ? '#5DBFC0' : d === DEPART ? '#00676E' : d > FIN_COURSE ? '#8A97AB' : '#0A1A35';
           s += '<rect x="' + x.toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(h, 1.5).toFixed(1) + '" rx="3" fill="' + (fort ? '#FCF150' : c) + '"' + (fort ? ' stroke="#0A1A35" stroke-width="1.5"' : '') + '/>';
           var valeur = d >= plus(DEPART, -1) && (!etroit || d === plus(DEPART, -1) || d === DEPART || fort || i === n - 1);
-          if (valeur) s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - h - 8).toFixed(1) + '" class="r-val" text-anchor="' + (etroit && i === n - 1 ? 'end' : 'middle') + '">' + (v >= 1e6 ? mio(v) + ' M' : nf(arr(v / 1000)) + ' k') + '</text>';
+          if (valeur) s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - h - 8).toFixed(1) + '" class="r-val" text-anchor="' + (etroit && (i === n - 1 || d === plus(DEPART, -1) || d === DEPART) ? 'end' : 'middle') + '">' + (v >= 1e6 ? mio(v) + ' M' : nf(arr(v / 1000)) + ' k') + '</text>';
           s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H + 18) + '" class="r-jr" text-anchor="middle">' + +d.slice(8, 10) + '</text>';
           if (REPERES[d]) s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H + 40 + (etroit ? (rangRep++ % 2) * 18 : 0)) + '" class="r-rep" text-anchor="' + (i < 2 ? 'start' : i > n - 3 ? 'end' : 'middle') + '">' + esc(REPERES[d]) + '</text>';
         });
+        var avantDep = JOURS.filter(function (d) { return d < DEPART; }), nz = avantDep.length - 3;
+        if (etroit && nz >= 10) {
+          var zx = 64, zw = nz * g - zx, zh = 60, zy = 6, zg = zw / avantDep.length, zmax = Math.max.apply(null, avantDep.map(function (d) { return J26[d].sMil || 0; })) || 1;
+          s += '<rect x="' + (zx - 8) + '" y="' + (zy - 20) + '" width="' + (zw + 16) + '" height="' + (zh + 28) + '" rx="4" fill="#fff" stroke="#E1E6EE"/>' +
+            '<text x="' + zx + '" y="' + (zy - 6) + '" class="r-ax">Avant le départ, à son échelle (' + nf(arr(zmax)) + ' au plus fort)</text>';
+          avantDep.forEach(function (d, i) { var h = (J26[d].sMil || 0) / zmax * zh; s += '<rect x="' + (zx + i * zg + zg * 0.18).toFixed(1) + '" y="' + (zy + zh - h).toFixed(1) + '" width="' + (zg * 0.64).toFixed(1) + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="1.5" fill="' + (d >= VILLAGE ? '#5DBFC0' : '#A9DADB') + '"/>'; });
+        }
         return s + '</svg>';
       }
       function barresCmp() {
         var W = 560, H = 330, g = W / Math.max(CMP.length, 1), max = Math.max.apply(null, CMP.map(function (c) { return Math.max(c.r.haut, c.v22, c.v18); }));
-        var s = '<svg class="r-graphe" viewBox="0 -28 ' + W + ' ' + (H + 70) + '" aria-hidden="true">';
+        var s = '<svg class="r-graphe" viewBox="0 -28 ' + W + ' ' + (H + 70) + '" aria-hidden="true">', vals = '';
         CMP.forEach(function (c, i) {
           var x0 = i * g + g * 0.12, bw = g * 0.76 / 3;
           [[c.v18, '#8A97AB', '2018'], [c.v22, '#D9822B', '2022'], [c.r.mil, '#00676E', '2026']].forEach(function (b, k) {
             var h = b[0] / max * H, x = x0 + k * bw;
-            s += '<rect x="' + (x + 3).toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + (bw - 6).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + b[1] + '"/>' +
-              '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + ((k === 2 ? H - c.r.haut / max * H : H - h) - 9).toFixed(1) + '" class="r-val' + (k === 2 ? ' r-val--26' : '') + '" text-anchor="middle">' + (b[0] >= 1e6 ? mio(b[0]) + ' M' : nf(Math.round(b[0] / 1000)) + ' k') + '</text>';
+            s += '<rect x="' + (x + 3).toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + (bw - 6).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + b[1] + '"/>';
+              vals += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + ((k === 2 ? H - c.r.haut / max * H : H - h) - 9).toFixed(1) + '" class="r-val' + (k === 2 ? ' r-val--26' : '') + '" text-anchor="middle">' + (b[0] >= 1e6 ? mio(b[0]) + ' M' : nf(Math.round(b[0] / 1000)) + ' k') + '</text>';
             if (k === 2) { var y1 = H - c.r.haut / max * H, y2 = H - c.r.bas / max * H, cx = x + bw / 2; s += '<path d="M' + cx + ' ' + y1 + 'V' + y2 + 'M' + (cx - 6) + ' ' + y1 + 'h12M' + (cx - 6) + ' ' + y2 + 'h12" stroke="#0A1A35" stroke-width="1.4" opacity=".55"/>'; }
           });
           s += '<text x="' + (x0 + bw * 1.5).toFixed(1) + '" y="' + (H + 24) + '" class="r-jr r-jr--fort" text-anchor="middle">' + c.nom + '</text>';
         });
-        return s + '</svg>';
+        return s + vals + '</svg>';
       }
       function courbeIa() {
         var W = 560, H = 280, n = TOUS.length, max = Math.max.apply(null, TOUS.map(function (d) { return J26[d].ia || 0; })) || 1;
@@ -1451,7 +1486,7 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
 
       function planche(n, titre, corps, cls) {
         return '<section class="pl' + (cls ? ' ' + cls : '') + '">' + (titre ? '<header class="pl-h"><h2>' + titre + '</h2><img src="' + LOGO + '" alt=""></header>' : '') + '<div class="pl-c">' + corps + '</div>' +
-          '<footer class="pl-f"><span>Route du Rhum - Destination Guadeloupe 2026, audience du site officiel au ' + long(MAJ) + '<br>* Chiffres établis sur la base des données mises à notre disposition.</span>' +
+          '<footer class="pl-f"><span>Route du Rhum - Destination Guadeloupe 2026, audience du site officiel au ' + long(MAJ_R) + '<br>* Chiffres établis sur la base des données mises à notre disposition.</span>' +
           '<span class="pl-w">Rapport généré par<img src="' + WAPIA_CLAIR + '" alt="Wapia"><b>' + n + ' / ' + NB + '</b></span></footer></section>';
       }
       var tr = trace(1000, 230, '#FCF150', 3);
@@ -1460,13 +1495,13 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
 
        
       pages.push('<section class="pl pl-couv">' +
-        '<div class="cv-haut"><img src="' + LOGO + '" alt="Route du Rhum - Destination Guadeloupe"><p>Audience du site officiel<br><b>routedurhum.com</b></p></div>' +
-        '<div class="cv-titre"><p class="cv-per">Du ' + long(VILLAGE) + ' au ' + long(MAJ) + ' 2026</p>' +
-        '<h1><span>' + V(mio(B.sMil)) + '</span>millions de connexions<sup>*</sup></h1>' +
+        '<div class="cv-haut"><img src="' + LOGO + '" alt="Route du Rhum - Destination Guadeloupe"><p>Audience du site officiel<br><b>routedurhum.com</b><br>du ' + jm(DEBUT_SAISON) + ' au ' + jm(MAJ_R) + ' 2026</p></div>' +
+        '<div class="cv-titre">' +
+        '<h1><span>' + V(mio(B.sMil)) + '</span>millions de connexions<sup>*</sup><em class="cv-quand">en ' + NJ + ' jours, du ' + jm(JOURS[0]) + ' au ' + jm(JOURS[JOURS.length - 1]) + '</em></h1>' +
         '<p class="cv-sous">' + mio(B.po) + ' millions de pages ouvertes' + (x22 ? ', ' + fois(x22) + ' fois l’audience de 2022 aux mêmes jours de course' : '') + '.</p></div>' +
         '<svg class="cv-trace" viewBox="0 -12 1000 254" preserveAspectRatio="none" aria-hidden="true"><path d="' + tr.d + ' L' + tr.pts[tr.pts.length - 1][0].toFixed(1) + ' 242 L' + tr.pts[0][0].toFixed(1) + ' 242Z" fill="rgba(93,191,192,.13)"/><path d="' + tr.d + '" fill="none" stroke="#FCF150" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' + tr.marques + '</svg>' +
-        '<div class="cv-bas">' + [[VILLAGE, 'Ouverture du village', 'start'], [REC.fort && REC.fort.j, 'Record de l’édition, ≈\u00a0' + (REC.fort ? mio(REC.fort.sMil) : '') + ' M', 'end']].map(function (m) { var x = m[0] && posX(m[0]); return x == null ? '' : '<span class="cv-' + m[2] + '" style="left:' + x.toFixed(2) + '%">' + m[1] + '<small>' + long(m[0]) + '</small></span>'; }).join('') + '</div>' +
-        '<div class="cv-pied"><img src="' + WAPIA_SOMBRE + '" alt="Wapia"><p>Rapport généré par Wapia, agence du site officiel.<br>* Chiffres établis sur la base des données mises à notre disposition (statistiques du site, journaux de Wix, chiffres des éditions 2018 et 2022 transmis par OC Sport).</p></div></section>');
+        '<div class="cv-bas">' + [[JOURS[0], 'Début de la mesure complète', 'start'], [VILLAGE, 'Ouverture du village', 'end'], [REC.fort && REC.fort.j, 'Record de l’édition, ≈\u00a0' + (REC.fort ? mio(REC.fort.sMil) : '') + ' M', 'start']].map(function (m) { var x = m[0] && posX(m[0]); return x == null ? '' : '<span class="cv-' + m[2] + '" style="left:' + x.toFixed(2) + '%">' + m[1] + '<small>' + long(m[0]) + '</small></span>'; }).join('') + '</div>' +
+        '<div class="cv-pied"><img src="' + WAPIA_SOMBRE + '" alt="Wapia"><p>Rapport généré par Wapia, agence du site officiel.<br>* Connexions estimées du ' + jm(DEBUT_MESURE) + ' au ' + jm(MAJ_R) + ', visiteurs sans cookie compris. De mai à septembre, seules les ' + nf(PRE_SAISON.ses) + ' visites avec cookie sont comptées (planche 4), et rien n’est conservé avant le 25 mai. Chiffres établis sur la base des données mises à notre disposition (statistiques du site, journaux de Wix, chiffres des éditions 2018 et 2022 transmis par OC Sport).</p></div></section>');
 
        
       var faits = [
@@ -1478,7 +1513,7 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
         REC.pic ? [nf(REC.pic.pic.pages), 'pages ouvertes en une seule minute, le ' + long(REC.pic.j) + ' à ' + REC.pic.pic.heure.replace(':', ' h ') + ', pendant le départ.'] : null
       ].filter(Boolean);
       pages.push(planche(2, 'L’essentiel',
-        '<div class="es"><div class="es-g"><p class="es-chapo">En ' + NJ + ' jours, du village de Saint-Malo ' + (JMAJ >= 7 ? 'aux arrivées en Guadeloupe' : 'aux premiers jours de mer') + ', le site officiel a accueilli un public sans précédent pour la Route du Rhum.</p>' +
+        '<div class="es"><div class="es-g"><p class="es-chapo">Du ' + jm(DEBUT_SAISON) + ' au ' + jm(MAJ_R) + ', le site officiel a accueilli un public sans précédent pour la Route du Rhum, mesuré entièrement depuis le 1<sup>er</sup> octobre, soit ' + NJ + ' jours, et déjà en forte croissance au printemps et pendant l’été.</p>' +
         '<p class="es-txt">Les chiffres qui suivent comptent aussi les visiteurs qui refusent les cookies, environ un sur deux, invisibles pour les statistiques classiques. Chaque estimation est donnée avec sa fourchette, et la méthode est détaillée en fin de document.</p></div>' +
         '<div class="es-d">' + faits.map(function (f) { return '<div class="fait"><b>' + V(f[0]) + '</b><p>' + f[1] + '</p></div>'; }).join('') + '</div></div>'));
 
@@ -1492,36 +1527,74 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
         '<p class="petit2">Les trois éditions sont alignées sur leur jour de départ. Les chiffres de 2018 et 2022 sont ceux de l’ancien site, transmis par OC Sport. Ceux de 2026 sont des visiteurs estimés, cookies refusés compris, au milieu de leur fourchette.</p></div></div>'));
 
        
+      var SEMS = [], MOIS_SAISON = [], GA_AVANT = D.avantGa || {};
+      AVANT_SAISON.forEach(function (r) {
+        var k = Math.floor(ecart(r.j, DEBUT_SAISON) / 7), s = SEMS[k] = SEMS[k] || { debut: r.j, jours: 0, ses: 0 };
+        s.jours++; s.ses += r.s || 0;
+        var m = MOIS_SAISON.length && MOIS_SAISON[MOIS_SAISON.length - 1].m === r.j.slice(0, 7) ? MOIS_SAISON[MOIS_SAISON.length - 1] : null;
+        if (!m) { m = { m: r.j.slice(0, 7), de: r.j, a: r.j, jours: 0, ses: 0, pv: 0 }; MOIS_SAISON.push(m); }
+        m.a = r.j; m.jours++; m.ses += r.s || 0; m.pv += r.pv || 0;
+      });
+      SEMS.forEach(function (s) { s.parJour = s.ses / s.jours; });
+      function barresSemaines() {
+        var W = 560, H = 170, n = SEMS.length, g = W / n, max = Math.max.apply(null, SEMS.map(function (s) { return s.parJour; })) || 1, haut = null;
+        SEMS.forEach(function (s) { if (!haut || s.parJour > haut.parJour) haut = s; });
+        var s = '<svg class="r-graphe" viewBox="0 -26 ' + W + ' ' + (H + 60) + '" aria-hidden="true">', vus = {};
+        [0.5, 1].forEach(function (k) { var y = H - H * k; s += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#E1E6EE" stroke-width="1"/><text x="0" y="' + (y - 5) + '" class="r-ax">' + nf(max * k) + ' par jour</text>'; });
+        SEMS.forEach(function (w, i) {
+          var h = w.parJour / max * H, x = i * g + g * 0.14, bw = g * 0.72, fin = i === n - 1;
+          s += '<rect x="' + x.toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(h, 1.5).toFixed(1) + '" rx="2" fill="#5DBFC0"/>';
+          if (i === 0 || fin || w === haut) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - h - 7).toFixed(1) + '" class="r-val" text-anchor="' + (fin ? 'end' : i === 0 ? 'start' : 'middle') + '">' + nf(w.parJour) + '</text>';
+          var mo = w.debut.slice(5, 7); if (!vus[mo]) { vus[mo] = 1; s += '<text x="' + x.toFixed(1) + '" y="' + (H + 18) + '" class="r-jr" text-anchor="start">' + MOIS[+mo - 1] + '</text>'; }
+        });
+        return s + '</svg>';
+      }
+      var finDeMois = function (iso) { return plus(iso, 1).slice(5, 7) !== iso.slice(5, 7); };
+      var nomMois = function (m) { var nm = MOIS[+m.m.slice(5, 7) - 1]; return nm.charAt(0).toUpperCase() + nm.slice(1) + (m.de.slice(8) !== '01' ? ' <small>à partir du ' + jm(m.de) + '</small>' : !finDeMois(m.a) ? ' <small>jusqu’au ' + jm(m.a) + '</small>' : ''); };
+      var gaMois = MOIS_SAISON.filter(function (m) { return GA_AVANT[m.m] != null; });
+      var S0 = SEMS[0], S1 = SEMS[SEMS.length - 1];
+      var tabSaison = '<table class="r-tab"><thead><tr><th></th><th>Jours</th><th>Visites comptées</th><th>Par jour</th><th>Pages vues comptées</th></tr></thead><tbody>' +
+        MOIS_SAISON.map(function (m) { return '<tr><td>' + nomMois(m) + '</td><td>' + m.jours + '</td><td>' + nf(m.ses) + '</td><td>' + nf(m.ses / m.jours) + '</td><td>' + nf(m.pv) + '</td></tr>'; }).join('') +
+        '<tr class="tot"><td>De mai à septembre <small>du 25/05 au 30/09</small></td><td>' + PRE_SAISON.jours + '</td><td>' + nf(PRE_SAISON.ses) + '</td><td>' + nf(PRE_SAISON.ses / Math.max(PRE_SAISON.jours, 1)) + '</td><td>' + nf(PRE_SAISON.pv) + '</td></tr></tbody></table>';
+      pages.push(planche(4, 'De mai à septembre, une audience qui se construit',
+        '<p class="chapo2">Du 25 mai au 30 septembre, seules les visites des personnes qui acceptent les cookies sont conservées. En octobre, premier mois où l’on sait le mesurer, cela faisait environ une visite sur deux. Ces chiffres sont donc des minimums, donnés tels quels, sans estimation. Avant le 25 mai, aucune mesure n’a été conservée.</p>' +
+        '<div class="cmp2"><div class="cmp2-g">' + barresSemaines() + '<p class="leg"><i style="background:#5DBFC0"></i>Visites comptées avec cookie, par jour, en moyenne sur chaque semaine</p></div>' +
+        '<div class="cmp2-d"><p class="gros">' + V(nf(PRE_SAISON.ses)) + '</p><p class="cmp2-lead">visites comptées en ' + PRE_SAISON.jours + ' jours' + (S0 && S1 ? ', de <b>' + nf(S0.parJour) + ' par jour</b> la semaine du ' + jm(S0.debut) + ' à <b>' + nf(S1.parJour) + ' par jour</b> à la fin de septembre' : '') + '.</p>' +
+        (gaMois.length ? '<p class="petit2">Google Analytics, en place depuis le 30 juillet, compte des ordres de grandeur proches, avec ' + gaMois.map(function (m) { return nf(GA_AVANT[m.m]) + ' visites en ' + MOIS[+m.m.slice(5, 7) - 1]; }).join(' et ') + '.</p>' : '') +
+        '</div></div>' + tabSaison));
+
+       
       var tab = '<table class="r-tab"><thead><tr><th></th><th>Jours</th><th>Connexions</th><th>Par jour</th><th>Pages ouvertes</th><th>Visites comptées</th></tr></thead><tbody>' +
-        BILAN.map(function (x) { var p = x.p; return '<tr' + (x.tot ? ' class="tot"' : '') + '><td>' + x.nom + ' <small>' + x.quand + '</small></td><td>' + p.jours + '</td><td>≈ ' + nf(arr(p.sMil)) + '</td><td>≈ ' + nf(arr(p.sMil / Math.max(p.jours, 1))) + '</td><td>' + nf(p.po) + '</td><td>' + nf(p.ses) + '</td></tr>'; }).join('') + '</tbody></table>';
-      pages.push(planche(4, NJM + ' jours, du village au grand large',
-        '<p class="chapo2">Connexions chaque jour. Le village installe l’audience, puis le départ la fait changer d’échelle' + (REC.fortV && REC.fort ? ', de ' + nf(arr(REC.fortV.sMil)) + ' connexions le jour le plus fort du village à ' + mio(REC.fort.sMil) + ' millions le ' + long(REC.fort.j) + '.' : '.') + '</p>' +
-        barresJours() + '<p class="leg"><i style="background:#5DBFC0"></i>Village <i style="background:#00676E"></i>Départ <i style="background:#0A1A35"></i>Course <i style="background:#FCF150;outline:1px solid #0A1A35"></i>Record</p>' + tab));
+        BILAN.map(function (x) { var p = x.p; return '<tr' + (x.tot ? ' class="tot"' : '') + '><td>' + x.nom + ' <small>' + x.quand + '</small></td><td>' + p.jours + '</td><td>' + (x.compte ? 'non mesurées' : '≈ ' + nf(arr(p.sMil))) + '</td><td>' + (x.compte ? '' : '≈ ' + nf(arr(p.sMil / Math.max(p.jours, 1)))) + '</td><td>' + (x.compte ? '' : nf(p.po)) + '</td><td>' + nf(p.ses) + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<p class="petit2" style="margin-top:2mm">Les jours de plus forte affluence, les journaux de Wix ont noté moins de pages que Google Analytics n’a compté de visites, si bien que les pages ouvertes sont ici un minimum.</p>';
+      pages.push(planche(5, NJM + ' jours, du ' + jm(JOURS[0]) + ' au ' + jm(JOURS[JOURS.length - 1]),
+        '<p class="chapo2">Connexions chaque jour, mesurées en entier depuis le 1<sup>er</sup> octobre. Le village installe l’audience, puis le départ la fait changer d’échelle' + (REC.fortV && REC.fort ? ', de ' + nf(arr(REC.fortV.sMil)) + ' connexions le jour le plus fort du village à ' + mio(REC.fort.sMil) + ' millions le ' + long(REC.fort.j) + '.' : '.') + '</p>' +
+        barresJours() + '<p class="leg"><i style="background:#5DBFC0"></i>Avant le départ <i style="background:#00676E"></i>Départ <i style="background:#0A1A35"></i>Course ' + (JOURS[JOURS.length - 1] > FIN_COURSE ? '<i style="background:#8A97AB"></i>Après la course ' : '') + '<i style="background:#FCF150;outline:1px solid #0A1A35"></i>Record</p>' + tab));
 
        
       var maxE = ETR.length ? ETR[0][1] : 1;
-      pages.push(planche(5, 'Une audience bien au-delà de la France',
-        '<div class="cmp2"><div class="cmp2-d">' + (intl != null ? '<p class="gros">' + V(Math.round(intl * 100) + ' %') + '</p><p class="cmp2-lead">des visites viennent de l’extérieur de la France, soit environ <b>' + mio((B.ses - FR[1]) * facteurMoyen) + ' million' + ((B.ses - FR[1]) * facteurMoyen >= 2e6 ? 's' : '') + ' de visites</b> depuis l’ouverture du village.</p>' : '') +
+      pages.push(planche(6, 'Une audience bien au-delà de la France',
+        '<div class="cmp2"><div class="cmp2-d">' + (intl != null ? '<p class="gros">' + V(Math.round(intl * 100) + ' %') + '</p><p class="cmp2-lead">des visites viennent de l’extérieur de la France, soit environ <b>' + mio((B.ses - FR[1]) * facteurMoyen) + ' million' + ((B.ses - FR[1]) * facteurMoyen >= 2e6 ? 's' : '') + ' de visites</b> depuis le 1<sup>er</sup> octobre.</p>' : '') +
         '<p class="cmp2-lead">' + nf(B.poEn) + ' pages ont été lues sur le site en anglais, ' + Math.round(B.poEn / B.po * 100) + ' % des pages ouvertes.</p>' +
         '<p class="petit2">Pays mesurés par Google Analytics sur les visites comptées, puis étendus aux visiteurs sans cookie dans les mêmes proportions. La Guadeloupe est comptée à part de la France.</p></div>' +
         '<div class="cmp2-g"><div class="pays2">' + ETR.map(function (p) { return '<span class="pn">' + esc(NOMS[p[0]] || p[0]) + '</span><span class="pb"><i style="width:' + (p[1] / maxE * 100).toFixed(1) + '%"></i></span><span class="pv">≈ ' + nf(arr(p[1] * facteurMoyen)) + '</span>'; }).join('') + '</div></div></div>'));
 
        
-      pages.push(planche(6, 'Les assistants d’IA envoient des visiteurs au site',
-        '<div class="cmp2 cmp2--ia"><div class="cmp2-d"><p class="gros">' + V(nf(B.ia)) + '</p><p class="cmp2-lead">visites envoyées par ChatGPT, Perplexity, Gemini et les autres assistants depuis l’ouverture du village' + (IA0 && IAMAX ? ', de ' + nf(IA0) + ' le premier jour à ' + nf(IAMAX.ia) + ' le ' + long(IAMAX.j) : '') + '.</p>' +
+      pages.push(planche(7, 'Les assistants d’IA envoient des visiteurs au site',
+        '<div class="cmp2 cmp2--ia"><div class="cmp2-d"><p class="gros">' + V(nf(B.ia)) + '</p><p class="cmp2-lead">visites envoyées par ChatGPT, Perplexity, Gemini et les autres assistants depuis le 1<sup>er</sup> octobre' + (IA0 && IAMAX ? ', de ' + nf(IA0) + ' le premier jour à ' + nf(IAMAX.ia) + ' le ' + long(IAMAX.j) : '') + '.</p>' +
         '<p class="cmp2-lead">ChatGPT a donné <b>' + nf(B.gpt) + ' réponses</b> appuyées sur le site pendant la même période.</p>' +
         '<p class="petit2">Une part croissante du public pose ses questions à un assistant plutôt qu’à un moteur de recherche. Un site clair, à jour et bien structuré est la source qu’ils citent.</p></div>' +
         '<div class="cmp2-g">' + courbeIa() + '<p class="leg">Visites venues d’un assistant d’IA, chaque jour depuis le ' + long(TOUS[0]) + '</p></div></div>'));
 
        
       var minutes = function (h) { return +h.slice(0, 2) * 60 + +h.slice(3, 5); };
-      var arret = PANNES.filter(function (p) { return p.j >= VILLAGE && p.j <= MAJ; }).reduce(function (s, p) { return s + minutes(p.a) - minutes(p.de); }, 0);
-      var dispo = 1 - arret / ((ecart(MAJ, VILLAGE) + 1) * 1440);
-      var moyV = BILAN[0].p.jours ? BILAN[0].p.sMil / BILAN[0].p.jours : 0, bond = REC.fort && moyV ? Math.round(REC.fort.sMil / moyV) : null;
+      var arret = PANNES.filter(function (p) { return p.j >= VILLAGE && p.j <= MAJ_R; }).reduce(function (s, p) { return s + minutes(p.a) - minutes(p.de); }, 0);
+      var dispo = 1 - arret / ((ecart(MAJ_R, VILLAGE) + 1) * 1440);
+      var moyV = BIL_V.jours ? BIL_V.sMil / BIL_V.jours : 0, bond = REC.fort && moyV ? Math.round(REC.fort.sMil / moyV) : null;
       var hm = function (m) { var h = Math.max(1, Math.round(m / 60)); return h === 1 ? 'une heure' : MOTS[h] + ' heures'; };
-      pages.push(planche(7, 'Un site disponible tout au long de l’édition',
+      pages.push(planche(8, 'Un site disponible tout au long de l’édition',
         '<div class="fiab"><div class="fiab-h"><p class="gros">' + V((Math.round(dispo * 1000) / 10).toLocaleString('fr-FR') + ' %') + '</p>' +
-        '<div><p class="cmp2-lead">du temps, le site est resté en ligne et utilisable, du ' + long(VILLAGE) + ' au ' + long(MAJ) + (bond ? ', alors que l’affluence a été multipliée par ' + bond + ' entre une journée de village et le record de l’édition' : '') + '.</p>' +
+        '<div><p class="cmp2-lead">du temps, le site est resté en ligne et utilisable, du ' + long(VILLAGE) + ' au ' + long(MAJ_R) + (bond ? ', alors que l’affluence a été multipliée par ' + bond + ' entre une journée de village et le record de l’édition' : '') + '.</p>' +
         '<p class="petit2">Disponibilité mesurée par la fonction de santé du site, contrôlée en continu, et par les journaux de Wix, qui notent chaque page ouverte.</p></div></div>' +
         '<div class="inc"><p class="inc-t">Les incidents de l’édition, et ce qu’ils ont appris</p><div class="inc-g">' +
         '<div><p class="inc-j">Dimanche 1er novembre, jour du départ</p><dl>' +
@@ -1536,13 +1609,14 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
         '</div></div></div>'));
 
        
-      pages.push(planche(8, 'Comment ces chiffres sont mesurés',
+      pages.push(planche(9, 'Comment ces chiffres sont mesurés',
         '<div class="meth"><div><h3>Le respect du choix des visiteurs</h3><p>Le site applique strictement les règles de la CNIL. Aucun visiteur n’est mesuré sans son accord, si bien que Google Analytics et Wix ne comptent que ceux qui acceptent les cookies, environ la moitié.</p>' +
         '<h3>Deux compteurs sans cookie</h3><p>Les journaux de Wix notent chaque page ouverte, sans rien savoir du visiteur. La carte du village compte chacune de ses ouvertures. Comparés chaque jour aux statistiques, ils donnent la part invisible du public.</p></div>' +
         '<div><h3>Des estimations prudentes</h3><p>Les connexions et les visiteurs sont estimés avec une fourchette, du compteur le plus prudent au plus large. Les grands chiffres de ce document en prennent le milieu. Les pages ouvertes, elles, sont un compte exact.</p>' +
         '<h3>Les mots</h3><p><b>Une connexion</b> est une visite du site, une même personne pouvant en faire plusieurs. <b>Un visiteur</b> est une personne, comptée une fois par jour. <b>Une page ouverte</b> est un affichage d’une page du site.</p></div>' +
-        '<div><h3>Les sources</h3><p>Google Analytics 4 et Wix Analytics pour les visites comptées, les journaux de Wix archivés chaque nuit, la mesure anonyme de la carte du village. Pour 2018 et 2022, les chiffres de l’ancien site transmis par OC Sport.</p>' +
-        '<p class="sign">Rapport établi par Wapia, agence du site officiel, le ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Chiffres arrêtés au ' + long(MAJ) + ' 2026.</p></div></div>'));
+        '<div><h3>Trois périodes de mesure</h3><p>Avant le 25 mai, aucune mesure n’a été conservée. De mai à septembre, seules les visites avec cookie sont comptées, par Wix Analytics, et par Google Analytics depuis le 30 juillet. Depuis le 1<sup>er</sup> octobre, les journaux de Wix, archivés chaque nuit, complètent la mesure.</p>' +
+        '<h3>Les sources</h3><p>Google Analytics 4 et Wix Analytics pour les visites comptées, les journaux de Wix, la mesure anonyme de la carte du village. Pour 2018 et 2022, les chiffres de l’ancien site transmis par OC Sport.</p>' +
+        '<p class="sign">Rapport établi par Wapia, agence du site officiel, le ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Chiffres arrêtés au ' + long(MAJ_R) + ' 2026.</p></div></div>'));
 
       var css = '@page{size:A4 landscape;margin:0}*{box-sizing:border-box}' +
         'html{background:#4A5568}body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:#16233A;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
@@ -1559,13 +1633,13 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
         '.pl-couv{background:#0A1A35;color:#fff;padding:16mm 18mm}.pl-couv .cv-haut{display:flex;align-items:center;gap:6mm}.cv-haut img{width:22mm;height:22mm}' +
         '.cv-haut p{margin:0;font-size:11pt;line-height:1.45;color:#5DBFC0}.cv-haut b{color:#fff;font-weight:700}' +
         '.cv-titre{margin-top:14mm;position:relative;z-index:1}.cv-per{margin:0 0 4mm;font-size:12pt;font-weight:600;color:#5DBFC0}' +
-        '.pl-couv h1{color:#fff;font-size:26pt;line-height:1.1}.pl-couv h1 span{display:block;font-size:128pt;line-height:.95;color:#FCF150;margin-bottom:4mm}' +
+        '.pl-couv h1{color:#fff;font-size:26pt;line-height:1.1}.pl-couv h1 span{display:block;font-size:112pt;line-height:.95;color:#FCF150;margin-bottom:4mm}' +
         '.cv-sous{margin:6mm 0 0;font-size:13pt;line-height:1.5;color:rgba(255,255,255,.82);max-width:190mm}' +
-        '.cv-trace{position:absolute;left:0;right:0;bottom:30mm;width:100%;height:58mm}' +
-        '.cv-bas{position:absolute;left:0;right:0;bottom:17mm;height:10mm}.cv-bas span{position:absolute;top:0;font-size:8.5pt;font-weight:700;color:#5DBFC0;white-space:nowrap;transform:translateX(-50%);text-align:center}' +
+        '.cv-trace{position:absolute;left:0;right:0;bottom:37mm;width:100%;height:32mm}' +
+        '.cv-bas{position:absolute;left:0;right:0;bottom:25mm;height:10mm}.cv-bas span{position:absolute;top:0;font-size:8.5pt;font-weight:700;color:#5DBFC0;white-space:nowrap;transform:translateX(-50%);text-align:center}' +
         '.cv-bas .cv-start{transform:none;text-align:left}.cv-bas .cv-end{transform:translateX(-100%);text-align:right}.cv-bas small{display:block;font-weight:500;color:rgba(255,255,255,.55);margin-top:.8mm}' +
         '.cv-pied{position:absolute;left:18mm;right:18mm;bottom:6mm;display:flex;align-items:center;gap:6mm}.cv-pied img{height:7mm;width:auto;flex:0 0 auto}.cv-pied p{margin:0;font-size:7.5pt;line-height:1.5;color:rgba(255,255,255,.55)}' +
-        '.pl-couv h1 sup{font-size:.6em;color:#5DBFC0;margin-left:.5mm}' +
+        '.pl-couv h1 sup{font-size:.6em;color:#5DBFC0;margin-left:.5mm}.cv-quand{display:block;margin-top:3mm;font-size:15pt;font-style:normal;font-weight:600;color:#5DBFC0;letter-spacing:0}.cv-quand sup,.pl-h h2 sup{font-size:.6em;margin-left:0;color:inherit}' +
         '.es{display:grid;grid-template-columns:78mm 1fr;gap:14mm;flex:1}.es-chapo{margin:0;font-size:15pt;line-height:1.45;font-weight:600;color:#0A1A35}.es-txt{font-size:9.5pt;line-height:1.65;color:#45536E;margin:6mm 0 0}' +
         '.es-d{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:12mm;align-content:start}' +
         '.fait{border-top:2px solid #0A1A35;padding:4mm 0 5mm}.fait b{display:block;font-size:34pt;line-height:1;color:#00676E}.fait p{margin:2.5mm 0 0;font-size:9.5pt;line-height:1.5;color:#45536E}' +
@@ -1578,7 +1652,7 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
         '.petit2{margin:0;font-size:8.5pt;line-height:1.6;color:#7B8AA0}.gros{font-size:76pt;line-height:1;color:#00676E;margin:0 0 4mm}' +
         '.chapo2{margin:-3mm 0 6mm;font-size:11pt;line-height:1.55;color:#45536E;max-width:220mm}' +
         '.r-tab{width:100%;border-collapse:collapse;margin-top:6mm;font-size:9pt;font-variant-numeric:tabular-nums}.r-tab th{font-size:7.5pt;font-weight:700;color:#7B8AA0;text-align:right;padding:1.5mm 2mm;border-bottom:1px solid #E1E6EE}' +
-        '.r-tab td{padding:1.8mm 2mm;text-align:right;border-bottom:1px solid #EEF2F7;color:#45536E}.r-tab td:first-child{text-align:left;font-weight:700;color:#0A1A35}.r-tab small{font-weight:500;color:#7B8AA0;margin-left:1.5mm}' +
+        '.r-tab td{padding:1.3mm 2mm;text-align:right;border-bottom:1px solid #EEF2F7;color:#45536E}.r-tab td:first-child{text-align:left;font-weight:700;color:#0A1A35}.r-tab small{font-weight:500;color:#7B8AA0;margin-left:1.5mm}' +
         '.r-tab tr.tot td{background:#E4F0F0;color:#0A1A35;font-weight:800}' +
         '.pays2{display:grid;grid-template-columns:34mm 1fr 30mm;align-items:center;row-gap:5.5mm;column-gap:4mm}.pn{font-size:12pt;font-weight:700;color:#0A1A35}' +
         '.pb{height:7mm;background:#EEF2F7;border-radius:1.5mm;overflow:hidden}.pb i{display:block;height:100%;background:#00676E;border-radius:1.5mm}.pv{font-size:11.5pt;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:#45536E}' +
@@ -1600,10 +1674,11 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
 
      
     function csv() {
-      var t = [['Bilan de l’édition 2026, du 20/10 au ' + court(MAJ), 'Période', 'Jours', 'Connexions estimées', 'Connexions estimées (bas)', 'Connexions estimées (haut)', 'Connexions par jour',
+      var t = [['Bilan 2026, du 25/05 au ' + court(MAJ_R), 'Période', 'Jours', 'Connexions estimées', 'Connexions estimées (bas)', 'Connexions estimées (haut)', 'Connexions par jour',
         'Pages ouvertes sans cookie (journaux Wix)', 'Dont en anglais', 'Visites comptées (cookies acceptés)', 'Réponses de ChatGPT avec le site', 'Visites venues d’une IA']];
       BILAN.forEach(function (x) {
         var p = x.p;
+        if (x.compte) { t.push([x.nom, x.quand, p.jours, '', '', '', '', '', '', p.ses, p.gpt, '']); return; }
         t.push([x.nom, x.quand, p.jours, Math.round(p.sMil), Math.round(p.sBas), Math.round(p.sHaut), p.jours ? Math.round(p.sMil / p.jours) : '', p.poJours ? p.po : '', p.poJours ? p.poEn : '', p.ses, p.gpt, p.ia]);
       });
       if (RECORDS.fort) t.push(['Le jour le plus fort', RECORDS.fort.j, '', Math.round(RECORDS.fort.sMil)]);
@@ -1614,6 +1689,9 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["console"]="f0431dd";performan
         'Vrais visiteurs pour un compté, carte', 'Vrais visiteurs pour un compté, journaux',
         'Visiteurs réels estimés (bas)', 'Visiteurs réels estimés (haut)', 'Connexions estimées (bas)', 'Connexions estimées (haut)', 'Ouvertures de la carte sans cookie', 'Pages vues de la carte comptées', 'Réponses de ChatGPT avec le site',
         'Visites venues d’une IA', '2022 même moment (date)', '2022 jour de la semaine', '2022 visiteurs', '2018 même moment (date)', '2018 jour de la semaine', '2018 visiteurs', 'Ce qui s’est passé']);
+      AVANT_SAISON.forEach(function (r) {
+        t.push([r.j, SEM_L[js(r.j)], lJ(ecart(r.j, DEPART)), r.v, r.s, r.pv, '', '', '', '', '', '', '', '', '', r.gpt == null ? '' : r.gpt, '', '', '', '', '', '', '', 'De mai à septembre, visites comptées par Wix, avec cookie seulement']);
+      });
       Object.keys(J26).sort().forEach(function (d) {
         var r = J26[d], J = ecart(d, DEPART), a = histT(2022, J), b = histT(2018, J);
         t.push([d, SEM_L[js(d)], lJ(J), r.mes, r.sessions, r.vues, r.po == null ? '' : r.po, r.fc == null ? '' : fx(r.fc), r.fj == null ? '' : fx(r.fj), r.bas == null ? '' : Math.round(r.bas), r.haut == null ? '' : Math.round(r.haut),
