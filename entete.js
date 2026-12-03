@@ -1,5 +1,5 @@
-/* rdr-elements entete | source route-du-rhum fc10511 | rdr-entete.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["entete"]="fc10511";performance.mark("rdr-elements:entete")}catch(e){}
+/* rdr-elements entete | source route-du-rhum 7101641 | rdr-entete.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["entete"]="7101641";performance.mark("rdr-elements:entete")}catch(e){}
 ;(function(){
 ;(function () {
 'use strict';
@@ -2253,7 +2253,9 @@ function finPleinHTML() {
   const services = (hl[0] ? service(hl[0].libelle, hl[0].lien, b0 ? '<img src="' + esc(b0.image) + '" alt="' + esc(b0.alt) + '" loading="lazy" decoding="async">' : ICO.quai) : '') +
      
     (hl[1] ? service(hl[1].libelle, hl[1].lien, hl[1].logo ? '<img src="' + esc(hl[1].logo) + '" alt="" loading="lazy" decoding="async">' : ICO.verre) : '') +
-    (b1 ? service(b1.libelleTiroir || b1.libelle, b1.lienTiroir || b1.lien, '<img src="' + esc(b1.image) + '" alt="' + esc(b1.alt) + '" loading="lazy" decoding="async">') : '');
+    
+
+    (b1 && !apresCourse() ? service(b1.libelleTiroir || b1.libelle, b1.lienTiroir || b1.lien, '<img src="' + esc(b1.image) + '" alt="' + esc(b1.alt) + '" loading="lazy" decoding="async">') : '');
   const reseaux = (R.reseaux || []).map((s) => '<li><a href="' + esc(s.lien) + '" target="_blank" rel="noopener" aria-label="' + esc(s.nom) + '"><img src="' + esc(s.icone) + '" alt="" width="20" height="20" loading="lazy" decoding="async"></a></li>').join('');
   const partenaires = (R.partenaires || []).map((p) => '<a href="' + esc(lien(p.lien)) + '"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"></a>').join('');
   return '<div class="gl-fin">' +

@@ -1,5 +1,5 @@
-/* rdr-elements apercu | source route-du-rhum fc10511 | rdr-accueil-apercu.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["apercu"]="fc10511";performance.mark("rdr-elements:apercu")}catch(e){}
+/* rdr-elements apercu | source route-du-rhum 7101641 | rdr-accueil-apercu.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["apercu"]="7101641";performance.mark("rdr-elements:apercu")}catch(e){}
 ;(function(){
 (function () {
   'use strict';
@@ -3337,7 +3337,15 @@ function monter(racine, portail, D) {
   tout('img[loading="lazy"]').forEach(retenir);
   
 
-  const chargerVideo = (v) => { if (v && !v.getAttribute('poster') && M[v.dataset.mediaAffiche]) v.poster = M[v.dataset.mediaAffiche]; const s = v && v.querySelector('source[data-media]'); if (s && !s.getAttribute('src') && M[s.dataset.media]) { s.src = M[s.dataset.media]; try { v.load(); } catch (e) {   } } };
+
+
+  const mediaEntree = (cle) => { const pm = PHASES[phase] && PHASES[phase].medias; return (pm && pm[cle]) || M[cle]; };
+  const chargerVideo = (v) => {
+    if (!v) return;
+    const affiche = mediaEntree(v.dataset.mediaAffiche), s = v.querySelector('source[data-media]'), film = s && mediaEntree(s.dataset.media);
+    if (affiche && v.getAttribute('poster') !== affiche) v.poster = affiche;
+    if (s && film && s.getAttribute('src') !== film) { s.src = film; try { v.load(); } catch (e) {   } }
+  };
 
   
 
