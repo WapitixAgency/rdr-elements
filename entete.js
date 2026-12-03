@@ -1,5 +1,5 @@
-/* rdr-elements entete | source route-du-rhum 69c7577 | rdr-entete.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["entete"]="69c7577";performance.mark("rdr-elements:entete")}catch(e){}
+/* rdr-elements entete | source route-du-rhum abaff29 | rdr-entete.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["entete"]="abaff29";performance.mark("rdr-elements:entete")}catch(e){}
 ;(function(){
 ;(function () {
 'use strict';
@@ -1637,7 +1637,10 @@ const phaseBandeau = (b) => {
 
     if (p.si && !momentPasse(p.si)) continue;
     const m = moment(p.moment);
-    const t = m !== null ? m : Date.parse(p.des);
+    
+
+    const fige = m === null && !(typeof ctx.moments === 'function' && ctx.moments()) ? Date.parse(MOMENTS_FIGES[p.moment] || '') : NaN;
+    const t = m !== null ? m : (isFinite(fige) ? fige : Date.parse(p.des));
     if (isFinite(t) && Date.now() >= t && t >= debut) { choix = p; debut = t; }
   }
   return choix;
