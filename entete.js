@@ -1,5 +1,5 @@
-/* rdr-elements entete | source route-du-rhum 7101641 | rdr-entete.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["entete"]="7101641";performance.mark("rdr-elements:entete")}catch(e){}
+/* rdr-elements entete | source route-du-rhum 69c7577 | rdr-entete.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["entete"]="69c7577";performance.mark("rdr-elements:entete")}catch(e){}
 ;(function(){
 ;(function () {
 'use strict';
@@ -93,6 +93,11 @@ const MOMENTS_REPLI = {
   'direct-youtube': '2026-11-01T11:45:00Z',
   depart: '2026-11-01T12:02:00Z'
 };
+
+ 
+const CALENDRIER_FIGE = {"moments":{"ouverture-village":"2026-10-20T10:00:00.000Z","depart":"2026-11-01T12:02:00.000Z","direct-youtube":"2026-11-01T11:45:00.000Z","entete-depart":"2026-10-29T23:30:00.000Z","entete-course":"2026-11-01T14:30:00.000Z","menu-guadeloupe":"2026-11-01T21:00:00.000Z","ouverture-classement":"2026-10-31T09:29:00.992Z","ouverture-cartographie":"2026-10-29T23:30:00.000Z","ouverture-suivre-arrivees":"2026-11-07T13:15:00.000Z","fin-course":"2026-12-03T12:02:00.000Z"},"apercu":"a01ac530"};
+ 
+const MOMENTS_FIGES = CALENDRIER_FIGE.moments || {};
 const GUA = { panneau: 'villages', lien: '/guadeloupe' };
 const IMG = {
   carto: 'wix:image://v1/df962b_15636b14c2244117b3e924669b0f9626~mv2.webp/cartographie.webp',
@@ -204,7 +209,7 @@ const PHASES_MENU = [
   { moment: 'fin-course', fr: phase('fr', 'fin'), en: phase('en', 'fin') }
 ];
 
-return { ARBORESCENCE, MOMENTS_REPLI, PHASES_MENU };
+return { ARBORESCENCE, MOMENTS_REPLI, MOMENTS_FIGES, PHASES_MENU };
 })();
 
 const __programme = (function () {
@@ -1203,7 +1208,7 @@ return { creerTelephone };
 })();
 
 const __synthese = (function () {
-const { ARBORESCENCE, PHASES_MENU, MOMENTS_REPLI } = __arborescence;
+const { ARBORESCENCE, PHASES_MENU, MOMENTS_REPLI, MOMENTS_FIGES } = __arborescence;
  
 const { creerTelephone } = __telephone;
 const { resumer, maintenantParis } = __programme;
@@ -1220,7 +1225,10 @@ let J = ctx.donnees();
 function instantMoment(cle) {
   const m = cle && typeof ctx.moments === 'function' ? ctx.moments() : null;
   const t = m && typeof m[cle] === 'string' ? Date.parse(m[cle]) : NaN;
-  return isFinite(t) ? t : Date.parse(MOMENTS_REPLI[cle] || '');
+  if (isFinite(t)) return t;
+  
+
+  return Date.parse((!m && MOMENTS_FIGES[cle]) || MOMENTS_REPLI[cle] || '');
 }
 function momentPasse(cle) { const t = instantMoment(cle); return isFinite(t) && Date.now() >= t; }
 function phaseMenu() {
