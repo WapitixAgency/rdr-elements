@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16355D">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com https://static.wixstatic.com; img-src https://static.wixstatic.com data: blob:; media-src https://music.wixstatic.com; connect-src https://www.routedurhum.com; base-uri 'none'; form-action 'none'">
+<title>Wrapped Route du Rhum 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Varien'; src: url('https://static.wixstatic.com/ufonts/5fefd8_1e5b9ef92f5440db968e5ef2f46acb27/woff2/file.woff2') format('woff2'); font-style: italic; font-display: swap; }
+  @font-face { font-family: 'VarienCreux'; src: url('https://static.wixstatic.com/ufonts/5fefd8_40b1890fc4dc438db849a72f821caea9/woff2/file.woff2') format('woff2'); font-style: italic; font-display: swap; }
+
+  :root {
+    --marine: #16355D; --nuit: #0B1F3A; --eau: #5DBFC0; --eau-2: #85D8D5; --eau-3: #C1E1D9; --papier: #E6F2EE;
+    --jaune: #FCF150; --orange: #F19F39; --orange-clair: #F5BE41; --vert-3: #2A646D; --vert-4: #20515E;
+    --violet: #7894F7; --violet-2: #4F5BA5; --ciel: #56BCF6; --lagon: #9EF4FD; --ciel-4: #479ED7; --blanc: #fff;
+    --titre: 'Varien', 'Montserrat', sans-serif; --creux: 'VarienCreux', 'Varien', sans-serif; --texte: 'Montserrat', system-ui, sans-serif;
+    --sortie: cubic-bezier(.2, .8, .2, 1);
+    --motif: url('https://static.wixstatic.com/media/7bb303_a2fac4ae6e5f4029ad0212f1a403d7e8~mv2.png/v1/fit/w_1400,h_960,q_80,enc_auto/motif.png');
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { background: var(--nuit); font-family: var(--texte); -webkit-font-smoothing: antialiased; overflow: hidden; }
+  button { font: inherit; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  .scene { position: fixed; inset: 0; container-type: size; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent; color: var(--blanc); user-select: none; -webkit-user-select: none;
+    --pad: 24px; --haut: calc(env(safe-area-inset-top, 0px) + 82px); --bas: calc(env(safe-area-inset-bottom, 0px) + 26px); }
+  .ecran { position: absolute; inset: 0; padding: var(--haut) var(--pad) var(--bas); display: flex; flex-direction: column; background: var(--fond); color: var(--encre); opacity: 0; visibility: hidden; overflow: hidden; isolation: isolate; }
+  .ecran.actif { opacity: 1; visibility: visible; }
+  .ecran > .a, .ecran > .b { position: relative; z-index: 2; min-width: 0; }
+  .ecran > .b { margin-top: auto; }
+
+  .t { font-family: var(--titre); font-style: italic; font-weight: 400; text-transform: uppercase; letter-spacing: .004em; line-height: 1.09; font-size: var(--t, clamp(34px, 10.6cqw, 50px)); }
+  .t .l { display: block; overflow: hidden; padding: .16em .14em .04em 0; margin: -.16em -.14em -.04em 0; }
+  .t .l > span { display: block; transform-origin: 0 100%; }
+  .actif .t .l > span { animation: ligne .85s var(--sortie) backwards; animation-delay: calc(var(--i) * 95ms + .36s); }
+  @keyframes ligne { from { transform: translateY(118%) skewY(5deg); } }
+  .t .or { color: var(--accent); }
+  .lie { white-space: nowrap; }
+  .gros { font-family: var(--titre); font-style: italic; line-height: .8; letter-spacing: -.012em; font-size: var(--g, clamp(128px, 43cqw, 205px)); color: var(--accent); display: flex; flex-direction: column; align-items: flex-start; }
+  .gros small { font-size: .2em; line-height: 1; letter-spacing: .01em; color: var(--encre); margin-top: .5em; text-transform: uppercase; }
+  .dit { font-size: 16px; line-height: 1.5; font-weight: 500; max-width: 34ch; }
+  .dit b { font-weight: 800; }
+  .fin { font-size: 13px; line-height: 1.45; font-weight: 600; opacity: .78; }
+  .m1 { margin-top: 12px; } .m2 { margin-top: 20px; } .m3 { margin-top: 32px; }
+  .ns { white-space: nowrap; }
+  sup { font-size: .6em; line-height: 0; vertical-align: .55em; }
+  .motif, .tymal, .an { translate: calc(var(--mx, 0) * var(--pk, -14px)) calc(var(--my, 0) * var(--pk, -14px)); transition: translate .7s var(--sortie); }
+  .tymal { --pk: 12px; } .an { --pk: -26px; }
+
+  .actif .r { animation: monte .8s var(--sortie) backwards; animation-delay: calc(var(--d, 0) * 1s + .5s); }
+  @keyframes monte { from { opacity: 0; transform: translateY(22px); } }
+
+  .motif { position: absolute; z-index: 0; pointer-events: none; width: var(--mw, 150cqw); aspect-ratio: 1400 / 960; background: currentColor; opacity: calc(var(--mo, .07) * var(--mv, 1));
+    -webkit-mask: var(--motif) center / contain no-repeat; mask: var(--motif) center / contain no-repeat; }
+
+  .cliche { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--vb); opacity: 0; transition: opacity 1s ease-out; }
+  .cliche.pret { opacity: 1; }
+  .cliche img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--px, 50%) var(--py, 50%); filter: grayscale(1) brightness(var(--vlum, 1)) contrast(var(--vcon, 1.1)); mix-blend-mode: screen; }
+  .cliche::after { content: ''; position: absolute; inset: 0; background: var(--vh); mix-blend-mode: multiply; }
+  .e-depart, .e-badges { --vh: #4674AC; --vb: #2F4F65; }
+  .e-embarque, .e-vainqueurs { --vh: #6270BE; --vb: #8D8FAC; }
+  .e-quart, .e-carte { --vh: #385E94; --vb: #1B313E; }
+  .e-prefere { --vh: #3E7E8C; --vb: #527178; }
+  .e-jours { --vh: #8CD4FA; --vb: #75C5E9; }
+  .e-lecture { --vh: #F4FAF8; --vb: #9DD1CA; }
+  .e-sujets, .e-fans { --vh: #96DCDC; --vb: #7AC5CA; }
+  .e-jeux { --vh: #CEFAFE; --vb: #81D0E5; }
+  .e-edition { --vh: #E4F3EF; --vb: #9DD0C9; }
+  .e-palier { --vh: #FDF578; --vb: #F3B380; }
+  .e-rang { --vh: #FBDE6E; --vb: #EAA56B; }
+  .a-cliche { --mv: .5; }
+  .cliche-par { position: absolute; z-index: 2; right: 7px; top: 40%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); font-size: 9.5px; font-weight: 600; letter-spacing: .02em; line-height: 1; white-space: nowrap; opacity: .62; pointer-events: none; }
+
+  .route { position: absolute; z-index: 6; left: var(--pad); right: var(--pad); top: calc(env(safe-area-inset-top, 0px) + 20px); height: 44px; color: var(--chrome, #fff); transition: color .5s; }
+  .rail { position: absolute; left: 0; right: 0; top: 12px; height: 2px; }
+  .rail .trait { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 9px); opacity: .45; }
+  .rail .fait { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 1%); background: currentColor; transition: width .9s var(--sortie); }
+  .pt { position: absolute; top: 50%; left: calc(var(--x) * 1%); width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; padding: 0; border: 0; border-radius: 50%; background: currentColor; opacity: .45; transition: opacity .4s; pointer-events: none; }
+  .pt.vu { opacity: 1; }
+  .bateau { position: absolute; left: calc(var(--p, 0) * 1%); top: -17px; width: 20px; height: 20px; margin-left: -9px; transition: left .9s var(--sortie); }
+  .bateau svg { width: 100%; height: 100%; display: block; animation: roulis 3s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes roulis { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+  .etape { position: absolute; top: 22px; left: calc(var(--p, 0) * 1%); transform: translateX(calc(var(--p, 0) * -1%)); white-space: nowrap; font-size: 12px; font-weight: 700; letter-spacing: .01em; transition: left .9s var(--sortie), transform .9s var(--sortie); }
+  .fl { display: none; }
+  .haut { display: none; }
+  .son { -webkit-appearance: none; appearance: none; position: absolute; z-index: 7; right: calc(var(--pad) - 4px); top: calc(env(safe-area-inset-top, 0px) + 14px); width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 3px 10px 3px 10px; background: transparent; color: var(--chrome, #fff); cursor: pointer; transition: color .5s, background .2s; }
+  .son[hidden] { display: none; }
+  .son::after { content: ''; position: absolute; inset: -8px; }
+  .son svg { width: 18px; height: 18px; display: block; }
+  .son .s-oui, .son[aria-pressed="true"] .s-non { display: none; }
+  .son[aria-pressed="true"] .s-oui { display: inline; }
+  .sonore .route { right: calc(var(--pad) + 46px); }
+
+  .houle { position: absolute; z-index: 12; left: 0; top: 0; width: 100%; height: 200vh; pointer-events: none; transform: translateY(101vh); will-change: transform; }
+  .houle svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  @property --balai { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  .ecran.actif { z-index: 3; }
+  .ecran.sort { opacity: 1; visibility: visible; z-index: 1; }
+  .biseau { position: absolute; inset: 0; z-index: 2; pointer-events: none; visibility: hidden; overflow: hidden; }
+  .balaye { animation: balai var(--tb, 1s) cubic-bezier(.6, 0, .3, 1) both; }
+  @keyframes balai { from { --balai: 0deg; } to { --balai: 360deg; } }
+  .carton { position: absolute; left: var(--pad); right: var(--pad); top: 50%; translate: 0 -50%; }
+  .numero { position: absolute; right: -5cqw; bottom: -3cqh; font: italic 400 min(72cqw, 50cqh)/.8 var(--creux); opacity: .22; white-space: nowrap; }
+  .carton small { display: block; margin-bottom: 12px; font: 800 13px/1 var(--texte); letter-spacing: .02em; }
+  .carton strong { display: block; padding-top: .16em; font: italic 400 min(19cqw, 15cqh, calc(140cqw / var(--n, 8)))/.95 var(--titre); text-transform: uppercase; }
+
+  .actif .rf { animation: paraitre .7s ease-out backwards; animation-delay: calc(var(--d, 0) * 1s + .5s); }
+  .e-depart.actif .bouton { animation: appel 2.6s ease-out 2.6s infinite; }
+  @keyframes appel { 0% { box-shadow: 0 0 0 0 rgba(252, 241, 80, .55); } 70%, 100% { box-shadow: 0 0 0 18px rgba(252, 241, 80, 0); } }
+  .actif .cal i.serie { animation: pousse .4s var(--sortie) backwards, lueur .7s ease-in-out backwards; animation-delay: calc(var(--n) * 6ms + .9s), calc(var(--s, 0) * 42ms + 2.1s); }
+  @keyframes lueur { 0% { scale: 1; } 45% { scale: 1.45 1.2; background: var(--jaune); } }
+  .actif .phare .barre { stroke-dasharray: 1; animation: trace .5s var(--sortie) backwards; animation-delay: calc(var(--h, 0) * 52ms + 1.05s); }
+  @keyframes trace { from { stroke-dashoffset: 1; } }
+  .e-quart.actif .ciel { animation: scintille 4s ease-in-out infinite; }
+  @keyframes scintille { 50% { opacity: .2; } }
+  .actif .faits li { animation: monte .7s var(--sortie) backwards; animation-delay: calc(var(--j, 0) * 120ms + .9s); }
+  .faits li:nth-child(2) { --j: 1; } .faits li:nth-child(3) { --j: 2; } .faits li:nth-child(4) { --j: 3; } .faits li:nth-child(5) { --j: 4; }
+  .actif .marins figure { animation: arrive .6s cubic-bezier(.2, 1.4, .4, 1) backwards; animation-delay: calc(var(--j, 0) * 100ms + 1.4s); }
+  .marins figure:nth-child(2) { --j: 1; } .marins figure:nth-child(3) { --j: 2; } .marins figure:nth-child(4) { --j: 3; }
+  .e-article.actif .tampon { animation: tamponne .55s cubic-bezier(.3, 1.6, .5, 1) .8s backwards; }
+  @keyframes tamponne { from { opacity: 0; transform: rotate(-16deg) scale(2.6); } }
+  .actif .favoris span { animation: pop .5s cubic-bezier(.2, 1.5, .4, 1) backwards; animation-delay: calc(var(--i, 0) * 55ms + 1.3s); }
+  .apercu { position: relative; }
+  .apercu::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .32) 50%, transparent 62%); translate: -120% 0; }
+  .e-carte.actif .apercu::after { animation: reflet 4.6s ease-in-out 2s infinite; }
+  @keyframes reflet { 0% { translate: -120% 0; } 34%, 100% { translate: 120% 0; } }
+  .ecran a, .ecran button, .ecran [data-clic] { position: relative; z-index: 3; }
+  .astuce { position: absolute; z-index: 5; right: 8px; top: 61%; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 3px 10px 3px 10px; background: rgba(255, 255, 255, .18); color: var(--chrome, #fff); opacity: 0; pointer-events: none; transition: opacity .5s; }
+  .astuce svg { width: 20px; height: 20px; }
+  .astuce.vue { opacity: 1; animation: appel-droite 1.3s ease-in-out 2s infinite; }
+  @keyframes appel-droite { 50% { translate: 6px 0; } }
+
+  .bouton { -webkit-appearance: none; appearance: none; border: 0; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 3px 15px 3px 15px; font: 800 15.5px/1 var(--texte); background: var(--accent); color: var(--sur-accent, var(--marine)); transition: transform .2s var(--sortie); }
+  .bouton:active { transform: scale(.97); }
+  @media (hover: hover) {
+    .bouton { transition: transform .25s var(--sortie), box-shadow .25s; }
+    .bouton:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 0, 0, .2); }
+    .bouton--creux:hover { box-shadow: inset 0 0 0 2px currentColor, 0 10px 20px rgba(0, 0, 0, .2); }
+    .bouton:active { transform: scale(.97); }
+  }
+  [data-info] { cursor: pointer; }
+  .parole { min-height: 1.45em; }
+  .onde-tap { position: absolute; z-index: 13; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 2px solid var(--chrome, #fff); pointer-events: none; animation: onde-tap .55s ease-out forwards; }
+  @keyframes onde-tap { from { opacity: .7; scale: .25; } to { opacity: 0; scale: 1.5; } }
+  .bouton--creux { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+  .bouton svg { width: 18px; height: 18px; }
+  :focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
+
+  .e-depart { --fond: var(--marine); --encre: #fff; --accent: var(--jaune); }
+  .e-depart .t { --t: clamp(42px, 13cqw, 62px); }
+  .e-depart .an { position: absolute; z-index: 0; right: -10cqw; top: 47%; font: italic 400 64cqw/.8 var(--creux); color: rgba(255, 255, 255, .13); }
+  .e-depart .motif { right: -70cqw; top: -22cqw; --mo: .05; }
+  .mer { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 40%; pointer-events: none; }
+  .mer .v { position: absolute; left: 0; bottom: 0; width: 200%; height: var(--h); background: var(--img) 0 0 / 50% 100% repeat-x; animation: derive var(--t) linear infinite; }
+  @keyframes derive { to { transform: translateX(-50%); } }
+  .fanions { position: absolute; left: 5%; right: 5%; bottom: 56%; display: flex; justify-content: space-between; align-items: flex-end; }
+  .fanions img { width: 12.5%; transform-origin: 50% 100%; animation: tangue 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.55s); }
+  @keyframes tangue { 0%, 100% { transform: translateY(2px) rotate(-5deg); } 50% { transform: translateY(-8px) rotate(5deg); } }
+  .e-depart .b { z-index: 3; }
+
+  .e-embarque { --fond: var(--violet-2); --encre: #fff; --accent: var(--jaune); }
+  .e-embarque { --g: clamp(100px, 34cqw, 160px); --tw: min(54cqw, 230px); }
+  .e-embarque > .a, .e-jours > .a, .e-sujets > .a { flex: 1; display: flex; flex-direction: column; }
+  .e-embarque .gros, .e-jours .gros { margin-top: auto; padding-top: 14px; }
+  .e-embarque .a > .dit, .e-jours .a > .dit { margin-bottom: auto; padding-bottom: 14px; }
+  .e-embarque > .b { padding-top: calc(var(--tw) * .72 - 40px); }
+  .e-embarque .motif { left: -78cqw; bottom: -36cqw; transform: scaleX(-1); --mo: .06; }
+  .e-embarque .gros .j { font-family: var(--creux); color: #fff; margin-right: .04em; }
+  .e-embarque .gros > span { display: flex; align-items: baseline; }
+  .frise { position: relative; height: 96px; }
+  .frise .ligne { position: absolute; left: 8px; right: 8px; top: 44px; height: 3px; background: rgba(255, 255, 255, .25); border-radius: 2px; overflow: hidden; }
+  .frise .ligne i { position: absolute; inset: 0; background: var(--jaune); transform-origin: 0 50%; }
+  .actif .frise .ligne i { animation: tire 1.6s var(--sortie) 1s backwards; }
+  @keyframes tire { from { transform: scaleX(0); } }
+  .frise .jalon { position: absolute; top: 37px; left: calc(var(--x) * 1%); width: 17px; height: 17px; margin-left: -8px; border-radius: 50%; background: var(--violet-2); border: 3px solid #fff; }
+  .frise .jalon.fin { background: var(--jaune); border-color: var(--jaune); }
+  .frise .jalon.petit { top: 40px; width: 11px; height: 11px; margin-left: -5px; border: 0; background: #fff; }
+  .frise .lab { position: absolute; left: calc(var(--x) * 1%); transform: translateX(calc(var(--x) * -1%)); font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  .frise .lab b { display: block; font-weight: 800; font-size: 13px; }
+  .frise .lab.hautl { top: 0; } .frise .lab.basl { top: 62px; }
+  .frise .tymal { position: absolute; z-index: 1; left: calc(50% - var(--tw) / 2); bottom: calc(49px - var(--tw) * .14); width: var(--tw); max-width: none; }
+  .e-embarque.actif .frise .tymal { animation: marche 2s var(--sortie) 1s both, sautille .3s ease-in-out 1s 6 alternate; }
+  @keyframes marche { from { left: -24%; opacity: 0; } 12% { opacity: 1; } to { left: calc(50% - var(--tw) / 2); opacity: 1; } }
+  @keyframes sautille { to { translate: 0 -8px; } }
+
+  .e-jours { --fond: var(--ciel); --encre: var(--marine); --accent: #fff; }
+  .e-jours .motif { right: -60cqw; top: 20cqw; --mo: .1; color: #fff; }
+  .cal { display: grid; gap: 4px; }
+  .cal .mois { display: grid; grid-template-columns: 34px repeat(31, minmax(0, 1fr)); gap: 2px; align-items: center; }
+  .cal .mois > b { font-size: 11px; font-weight: 800; }
+  .cal i { aspect-ratio: 1 / 3.1; border-radius: 3px; background: rgba(22, 53, 93, .14); }
+  .actif .cal i { animation: pousse .4s var(--sortie) backwards; animation-delay: calc(var(--n) * 6ms + .9s); }
+  @keyframes pousse { from { transform: scale(0); } }
+  .cal i.hors { visibility: hidden; }
+  .cal i.oui { background: var(--marine); }
+  .cal i.serie { background: #fff; }
+  .cal i.course { background: var(--jaune); box-shadow: inset 0 0 0 1.5px var(--marine); }
+  .legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; font-weight: 700; }
+  .legende span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2.5px; margin-right: 6px; vertical-align: -1px; background: var(--c); box-shadow: var(--o, none); }
+
+  .e-quart { --fond: var(--nuit); --encre: #fff; --accent: var(--jaune); }
+  .e-quart .ciel { position: absolute; inset: 0; z-index: 0; background: radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 9%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 64% 31%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 30% 44%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 90% 52%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 8% 66%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 48% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 84% 78%, #fff 50%, transparent 51%); opacity: .5; }
+  .phare { width: min(100%, 43cqh, 370px); margin: 0 auto; aspect-ratio: 1; }
+  .phare svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .phare .barre { stroke: rgba(255, 255, 255, .5); stroke-width: 7; stroke-linecap: round; }
+  .phare .barre.nuit { stroke: var(--violet); }
+  .phare .barre.forte { stroke: var(--jaune); }
+  .e-quart .dit b.nuit { color: #A9BBFF; }
+  .phare .heure { font: 700 11px/1 var(--texte); fill: rgba(255, 255, 255, .6); text-anchor: middle; }
+  .phare .faisceau { transform-origin: 170px 170px; transform: rotate(calc(var(--angle) * 1deg)); }
+  .actif .phare .faisceau { animation: balaie 2.2s cubic-bezier(.5, 0, .2, 1) 1s backwards, veille 5s ease-in-out 3.3s infinite; }
+  @keyframes balaie { from { transform: rotate(0deg); } to { transform: rotate(calc(var(--angle) * 1deg + 360deg)); } }
+  @keyframes veille { 0%, 100% { transform: rotate(calc(var(--angle) * 1deg + 360deg)); } 50% { transform: rotate(calc(var(--angle) * 1deg + 366deg)); } }
+  .pastilles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pastilles span { padding: 9px 14px; border-radius: 3px 10px 3px 10px; background: rgba(255, 255, 255, .1); font-size: 13px; font-weight: 700; }
+  .pastilles b { color: var(--jaune); font-weight: 800; }
+
+  .e-lecture { --fond: var(--papier); --encre: var(--marine); --accent: var(--vert-3); }
+  .e-lecture .motif { right: -50cqw; bottom: -34cqw; --mo: .5; color: var(--eau-3); }
+  .faits { list-style: none; padding: 0; display: grid; }
+  .faits li { display: grid; grid-template-columns: 124px 1fr; column-gap: 14px; align-items: baseline; padding: 11px 0; border-top: 1.5px solid rgba(22, 53, 93, .16); }
+  .faits li:last-child { border-bottom: 1.5px solid rgba(22, 53, 93, .16); }
+  .faits .n { font-family: var(--titre); font-style: italic; font-size: 30px; line-height: 1; color: var(--accent); white-space: nowrap; }
+  .faits .q { font-size: 13.5px; line-height: 1.4; font-weight: 600; }
+  .formats { display: flex; height: 16px; border-radius: 3px 8px 3px 8px; overflow: hidden; gap: 2px; }
+  .formats i { flex: var(--n) 1 0; min-width: 10px; background: var(--c); transform-origin: 0 50%; }
+  .actif .formats i { animation: tire .9s var(--sortie) backwards; animation-delay: calc(var(--i) * 120ms + 1.3s); }
+  .legende--formats span::before { border-radius: 50%; }
+
+  .e-sujets { --fond: var(--eau); --encre: var(--marine); --accent: #fff; }
+  .e-sujets .motif { left: -66cqw; top: -14cqw; --mo: .16; color: #fff; transform: scaleY(-1); }
+  .sujets { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .e-sujets .sujets { margin-top: auto; margin-bottom: auto; padding: 16px 0; }
+  .sujets li { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0 10px; }
+  .sujets li::before { content: ''; position: absolute; left: -8px; top: 0; bottom: 0; width: calc(var(--w) * .74% + 8px); border-radius: 0 12px 3px 0; background: rgba(255, 255, 255, .34); transform-origin: 0 50%; }
+  .actif .sujets li::before { animation: tire .9s var(--sortie) backwards; animation-delay: calc(var(--i) * 110ms + .8s); }
+  .sujets .nom { position: relative; font-family: var(--titre); font-style: italic; text-transform: uppercase; line-height: 1; font-size: calc(var(--s) * clamp(40px, 12.4cqw, 54px)); }
+  .sujets .nb { position: relative; font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .marins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .marins figure { text-align: center; }
+  .marins img { width: 100%; max-width: 78px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 12%; margin: 0 auto; border: 3px solid #fff; background: var(--vert-4); }
+  .marins figcaption { margin-top: 7px; font-size: 11.5px; font-weight: 800; line-height: 1.25; }
+  .marins figcaption small { display: block; font-size: 11px; font-weight: 600; opacity: .8; }
+
+  .e-photo { --fond: var(--marine); --encre: #fff; --accent: var(--jaune); }
+  .e-photo { --ph: 47; }
+  .e-article { --ph: 53; }
+  .e-classe { --ph: 43; }
+  .e-photo .photo { position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: calc(var(--ph) * 1%); clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); overflow: hidden; }
+  .e-photo .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .e-photo.actif .photo img { animation: approche 7s ease-out .2s backwards; }
+  @keyframes approche { from { transform: scale(1.12); } }
+  .e-photo .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 31, 58, .72) 0, rgba(11, 31, 58, 0) 34%, rgba(11, 31, 58, 0) 70%, rgba(22, 53, 93, .5) 100%); }
+  .e-photo .a { margin-top: calc(var(--ph) * 1cqh - var(--haut) - 34px); }
+  .tampon { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 18px 7px; border-radius: 3px 14px 3px 14px; background: var(--jaune); color: var(--marine); font-family: var(--titre); font-style: italic; font-size: 34px; line-height: 1; transform: rotate(-4deg); box-shadow: 0 10px 24px rgba(0, 0, 0, .28); }
+  .tampon small { font: 800 13px/1 var(--texte); font-style: normal; }
+  .e-article .titre-article { font-size: clamp(20px, 5.9cqw, 27px); line-height: 1.22; font-weight: 800; max-width: 22ch; }
+  .premiere { display: grid; grid-template-columns: 62px 1fr; gap: 14px; align-items: center; padding-top: 14px; border-top: 1.5px solid rgba(255, 255, 255, .2); }
+  .premiere img { width: 62px; height: 62px; border-radius: 10px; object-fit: cover; }
+  .premiere p { font-size: 13px; line-height: 1.4; font-weight: 600; }
+  .premiere b { display: block; font-weight: 800; color: var(--jaune); }
+  .e-classe .fanion { position: absolute; z-index: 2; right: 22px; top: calc(var(--ph) * 1% - 96px); width: 104px; transform: rotate(6deg); filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .35)); }
+  .e-classe.actif .fanion { animation: hisse 1s var(--sortie) .7s both; }
+  @keyframes hisse { from { transform: translateY(60px) rotate(-10deg); opacity: 0; } to { transform: rotate(6deg); opacity: 1; } }
+  .podium { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .podium li { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 13px; }
+  .podium img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; box-shadow: 0 0 0 3px var(--c, var(--eau)); background: var(--vert-4); }
+  .podium .qui { font-size: 15px; font-weight: 800; line-height: 1.2; }
+  .podium .qui small { display: block; font-size: 12px; font-weight: 600; opacity: .75; margin-top: 2px; }
+  .podium .fois { font-family: var(--titre); font-style: italic; font-size: 26px; color: var(--jaune); white-space: nowrap; }
+  .podium .fois small { font: 700 11px/1 var(--texte); font-style: normal; color: #fff; opacity: .8; }
+  .credit { position: absolute; z-index: 1; left: var(--pad); top: calc(var(--ph) * 1% - 62px); max-width: 52%; font-size: 11px; font-weight: 700; line-height: 1.3; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+
+  .e-prefere { --fond: var(--vert-4); --encre: #fff; --accent: var(--eau-2); }
+  .e-prefere .motif { right: -74cqw; bottom: 4cqw; --mo: .08; }
+  .voile { position: relative; width: 66%; max-width: 280px; aspect-ratio: 5 / 6; margin-left: auto; transform: rotate(3deg); }
+  .voile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; border-radius: 14px 14px 50% 50% / 14px 14px 16% 16%; }
+  .voile::before { content: ''; position: absolute; inset: -8px -8px -13px; border-radius: 18px 18px 50% 50% / 18px 18px 17% 17%; border: 2.5px solid var(--eau-2); transform: rotate(-5deg); }
+  .e-prefere.actif .voile { animation: hisse-voile 1.1s var(--sortie) .5s both; }
+  @keyframes hisse-voile { from { transform: translateY(70px) rotate(-8deg); opacity: 0; } to { transform: rotate(3deg); opacity: 1; } }
+  .elu-txt { position: relative; margin-top: -64px; }
+  .elu-txt .fin { max-width: 42%; }
+  .elu-txt .t { --t: clamp(36px, 11.4cqw, 54px); text-shadow: 0 2px 18px rgba(32, 81, 94, .55); }
+  .e-prefere > .c { position: relative; z-index: 2; margin-top: auto; }
+  .favoris { display: flex; flex-wrap: wrap; gap: 9px 7px; }
+  .favoris span { position: relative; width: 42px; height: 42px; transition: scale .25s var(--sortie); }
+  .favoris span.choisi { z-index: 1; scale: 1.2; }
+  .favoris img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--marine); box-shadow: 0 0 0 2.5px var(--c); }
+  .favoris .abd img { filter: grayscale(1) brightness(.75); }
+  .bilan { font-size: 14px; }
+  .favoris em { position: absolute; right: -5px; bottom: -4px; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 10px; display: grid; place-items: center; font: 800 10.5px/1 var(--texte); font-style: normal; background: var(--c); color: var(--marine); }
+
+  .e-badges { --fond: var(--marine); --encre: #fff; --accent: var(--orange-clair); }
+  .e-badges .motif { left: -70cqw; top: 30cqw; --mo: .07; transform: scale(-1, -1); }
+  .collection { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: min(100%, 37cqh); margin: 0 auto; }
+  .collection .vedette { grid-column: span 2; grid-row: span 2; filter: drop-shadow(0 14px 26px rgba(0, 0, 0, .35)); }
+  .collection img, .collection .mystere { width: 100%; aspect-ratio: 1; object-fit: contain; transition: scale .25s var(--sortie), filter .25s; }
+  .collection .choisi { scale: 1.14; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
+  .actif .collection > * { animation: pop .6s cubic-bezier(.2, 1.5, .4, 1) backwards; animation-delay: calc(var(--i) * 65ms + .8s); }
+  .actif .collection .vedette { animation: pop .7s cubic-bezier(.2, 1.5, .4, 1) .8s backwards, respire 4.2s ease-in-out 2s infinite; }
+  @media (hover: hover) { .collection img { transition: scale .25s var(--sortie); } .collection img:hover { scale: 1.12; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.3) rotate(-18deg); } }
+  .collection .mystere { border-radius: 50%; border: 2px dashed rgba(255, 255, 255, .35); display: grid; place-items: center; font: italic 400 26px/1 var(--titre); color: rgba(255, 255, 255, .45); }
+
+  .e-jeux { --fond: var(--lagon); --encre: var(--marine); --accent: var(--ciel-4); }
+  .e-jeux .motif { right: -58cqw; top: -20cqw; --mo: .4; color: #fff; }
+  .tuiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .tuile { position: relative; padding: 11px 12px 12px; border-radius: 22px 3px 14px 3px; background: rgba(255, 255, 255, .58); }
+  .tuile .vis { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; height: 32px; overflow: hidden; }
+  .tuile .n { margin-top: 6px; font-family: var(--titre); font-style: italic; font-size: clamp(25px, 8.4cqw, 36px); line-height: 1; color: var(--marine); white-space: nowrap; }
+  .tuile .q { margin-top: 5px; font-size: 12px; line-height: 1.34; font-weight: 700; }
+  .tuile .oeuf { width: 30px; height: 30px; object-fit: contain; }
+  .tuile .coeur { width: 15px; height: 15px; fill: #E8413C; }
+  .tuile .etoile { width: 24px; height: 24px; fill: var(--jaune); stroke: var(--marine); stroke-width: 1.6; stroke-linejoin: round; margin-left: 3px; }
+  .tuile .picto { width: 30px; height: 30px; color: var(--marine); }
+  .tuile .roue { position: relative; width: 30px; height: 30px; border-radius: 50%; background: conic-gradient(var(--marine) 0 60deg, var(--jaune) 60deg 120deg, var(--eau) 120deg 180deg, var(--orange) 180deg 240deg, #fff 240deg 300deg, var(--violet) 300deg 360deg); box-shadow: inset 0 0 0 2.5px var(--marine); }
+  .tuile .roue::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--marine); }
+  .tuiles.peu { grid-template-columns: 1fr; gap: 12px; }
+  .tuiles.peu .tuile { display: grid; grid-template-columns: minmax(104px, auto) 1fr; column-gap: 12px; align-items: center; padding: 16px; }
+  .tuiles.peu .tuile .n { grid-column: 1; grid-row: 1 / 3; margin: 0; font-size: 42px; }
+  .tuiles.peu .tuile .q { grid-column: 2; grid-row: 1; margin: 0; font-size: 14px; }
+  .tuiles.peu .tuile .vis { grid-column: 2; grid-row: 2; height: auto; margin-top: 8px; }
+  .actif .tuile { animation: arrive .6s cubic-bezier(.2, 1.3, .4, 1) backwards; animation-delay: calc(var(--i) * 90ms + .7s); }
+  .actif .tuile .vis > * { animation: pop .5s cubic-bezier(.2, 1.5, .4, 1) backwards; animation-delay: calc(var(--i) * 90ms + var(--k, 0) * 50ms + 1.1s); }
+  .e-jeux.actif .tuile .roue { animation: tourne 2.4s cubic-bezier(.2, .7, .2, 1) 1.5s backwards; }
+  .tuile .aiguille { transform-origin: 12px 14px; }
+  .e-jeux.actif .tuile .aiguille { animation: tourne 2.2s cubic-bezier(.3, 0, .2, 1) 1.5s backwards; }
+  @keyframes tourne { from { transform: rotate(0deg); } to { transform: rotate(1080deg); } }
+  .e-jeux .tymal { position: absolute; z-index: 1; right: -16%; bottom: -30px; width: 58%; max-width: 250px; }
+  .e-jeux.actif .tymal { animation: saute 1s cubic-bezier(.2, 1.4, .4, 1) 1s both; }
+
+  .e-edition { --fond: var(--eau-3); --encre: var(--marine); --accent: var(--violet-2); }
+  .e-edition .motif { right: -58cqw; top: -20cqw; --mo: .6; color: #fff; }
+  .e-edition .tuile { background: rgba(255, 255, 255, .74); }
+  .tuile.large { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .tuile.large .vis { grid-row: 1 / 3; height: auto; }
+  .tuile.large .n, .tuile.large .q { grid-column: 2; }
+  .tuile.large .n { margin-top: 0; }
+  .tuile .n small { font: 800 .42em/1 var(--texte); font-style: normal; margin: 0 .5em 0 .14em; }
+  .tuile .n small:last-child { margin-right: 0; }
+  .e-edition .tymal { position: absolute; z-index: 1; right: -12%; bottom: -34px; width: 52%; max-width: 230px; }
+  .e-edition.actif .tymal { animation: saute 1s cubic-bezier(.2, 1.4, .4, 1) 1s both; }
+  .e-vainqueurs { --fond: var(--violet-2); --encre: #fff; --accent: var(--jaune); }
+  .e-vainqueurs .motif { right: -74cqw; top: -24cqw; --mo: .08; }
+  .podiums { list-style: none; padding: 0; width: min(100%, 50cqh); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+  .podiums li { min-width: 0; }
+  .podiums img, .podiums .vide { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px 3px 10px 3px; background: rgba(255, 255, 255, .1); box-shadow: 0 0 0 2px var(--c); }
+  .podiums .cl { margin-top: 7px; font-size: 11px; line-height: 1.2; font-weight: 800; }
+  .podiums .cl::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--c); }
+  .podiums .qui { margin-top: 1px; font-size: 12px; line-height: 1.22; font-weight: 700; }
+  .podiums .tps { margin-top: 1px; font-size: 11px; line-height: 1.25; font-weight: 600; opacity: .78; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .actif .podiums li { animation: arrive .6s cubic-bezier(.2, 1.3, .4, 1) backwards; animation-delay: calc(var(--i) * 90ms + .7s); }
+  .suivis { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .suivis li { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; padding: 9px 16px 9px 9px; border-radius: 22px 3px 14px 3px; background: rgba(255, 255, 255, .1); }
+  .suivis img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--marine); box-shadow: 0 0 0 2.5px var(--c); }
+  .suivis .abd img { filter: grayscale(1) brightness(.75); }
+  .suivis b { display: block; font-size: 16px; line-height: 1.2; }
+  .suivis small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.3; font-weight: 600; opacity: .82; }
+  .suivis em { font: italic 400 34px/1 var(--titre); color: var(--c); white-space: nowrap; }
+  .suivis em sup { font: 800 .36em/1 var(--texte); font-style: normal; vertical-align: top; margin-left: .08em; }
+  .actif .suivis li { animation: arrive .6s cubic-bezier(.2, 1.3, .4, 1) backwards; animation-delay: calc(var(--i) * 110ms + .7s); }
+  .e-fans { --fond: var(--eau); --encre: var(--marine); --accent: #fff; }
+  .e-fans .motif { left: -78cqw; bottom: -36cqw; transform: scaleX(-1); --mo: .3; color: #fff; }
+  .e-fans .t { --t: clamp(30px, min(9.6cqw, 5.9cqh), 46px); }
+  .e-fans .gros { --g: clamp(64px, 24cqw, 112px); }
+  .elus-fans { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .elus-fans li { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; column-gap: 12px; padding: 7px 14px 7px 7px; border-radius: 22px 3px 14px 3px; background: rgba(255, 255, 255, .58); }
+  .elus-fans img, .elus-fans .vide { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--marine); }
+  .elus-fans b { font-size: 14.5px; line-height: 1.2; }
+  .elus-fans span { font: italic 400 22px/1 var(--titre); white-space: nowrap; }
+  .elus-fans small { font: 700 11.5px/1 var(--texte); font-style: normal; }
+  .actif .elus-fans li { animation: arrive .6s cubic-bezier(.2, 1.3, .4, 1) backwards; animation-delay: calc(var(--i) * 110ms + .9s); }
+  @keyframes saute { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .e-palier { --fond: var(--jaune); --encre: var(--marine); --accent: var(--marine); }
+  .e-palier .motif { right: -66cqw; top: -12cqw; --mo: .5; color: var(--orange-clair); }
+  .e-palier > .h, .e-palier > .c { position: relative; z-index: 2; min-width: 0; }
+  .e-palier > .h { margin: auto 0; padding: 10px 0; }
+  .e-palier > .b { margin-top: 18px; }
+  .e-palier .t { --t: min(23cqw, calc(126cqw / var(--n, 7))); line-height: 1; }
+  .e-palier .faits li { padding: 8px 0; }
+  .e-palier .porte { display: none; }
+  .e-palier .faits .n { font-size: 27px; }
+  .sacre { position: relative; width: min(50cqw, 20cqh); aspect-ratio: 1; margin: 0 auto; }
+  .sacre .rayons { position: absolute; inset: -44%; border-radius: 50%; background: repeating-conic-gradient(rgba(245, 190, 65, 0) 0 10deg, rgba(245, 190, 65, .95) 10deg 20deg); -webkit-mask: radial-gradient(closest-side, #000 34%, transparent 96%); mask: radial-gradient(closest-side, #000 34%, transparent 96%); }
+  .sacre img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 16px rgba(22, 53, 93, .22)); }
+  .e-palier.actif .sacre .rayons { animation: eclat 1.2s var(--sortie) var(--ds, 1.6s) backwards, tourne-lent 70s linear infinite; }
+  .e-palier.actif .sacre img { animation: sacre 1s cubic-bezier(.2, 1.5, .4, 1) var(--ds, 1.6s) backwards, respire 3.8s ease-in-out 3s infinite; }
+  @keyframes sacre { from { opacity: 0; transform: translateY(26%) scale(.4); } }
+  @keyframes eclat { from { opacity: 0; scale: .2; } }
+  @keyframes tourne-lent { to { rotate: 360deg; } }
+  @keyframes respire { 50% { translate: 0 -7px; } }
+  .montee { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 4px; padding-bottom: 30px; }
+  .marche { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .marche img { width: 124%; max-width: none; aspect-ratio: 1; object-fit: contain; margin-bottom: -2px; }
+  .marche i { display: block; width: 100%; height: calc(12px + var(--i) * 8px); border-radius: 3px 9px 0 0; background: rgba(255, 255, 255, .62); transform-origin: 50% 100%; }
+  .marche b { position: absolute; top: calc(100% + 5px); left: 50%; translate: -50% 0; font-size: 9.5px; font-weight: 700; white-space: nowrap; opacity: .72; }
+  .marche:nth-child(even) b { top: calc(100% + 18px); }
+  .marche.ici i { background: var(--marine); }
+  .marche.ici b { font-weight: 800; opacity: 1; }
+  .marche.apres i { background: transparent; border: 1.5px dashed rgba(22, 53, 93, .35); border-bottom: 0; }
+  .marche.apres img { filter: grayscale(1); opacity: .25; }
+  .actif .marche i { animation: grimpe .5s var(--sortie) backwards; animation-delay: calc(var(--i) * 70ms + .7s); }
+  .actif .marche img { animation: arrive .55s cubic-bezier(.2, 1.4, .4, 1) backwards; animation-delay: calc(var(--i) * 110ms + .95s); }
+  .actif .marche.apres img { animation: paraitre .6s ease-out 1.2s backwards; }
+  @keyframes grimpe { from { transform: scaleY(0); } }
+  @keyframes arrive { from { opacity: 0; transform: translateY(60%); } }
+  @keyframes paraitre { from { opacity: 0; } }
+
+  .e-rang { --fond: var(--orange-clair); --encre: var(--marine); --accent: var(--marine); }
+  .e-rang .motif { right: -64cqw; top: -8cqw; --mo: .42; color: var(--jaune); }
+  .e-rang .gros { flex-direction: row; align-items: flex-start; }
+  .e-rang .gros sup { font: 800 .19em/1 var(--texte); margin: .42em 0 0 .08em; }
+  .top { display: inline-block; padding: 8px 16px 7px; border-radius: 3px 10px 3px 10px; background: var(--marine); color: var(--jaune); font: 800 15px/1 var(--texte); }
+  .flotte { position: relative; width: min(100%, 46cqh); margin: 0 auto; }
+  .flotte svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .vo { color: rgba(255, 255, 255, .88); }
+  .vo.devant { color: rgba(22, 53, 93, .5); }
+  .vo.toi { color: var(--marine); }
+  .vo .halo { fill: rgba(255, 255, 255, .62); }
+  .vo .fanion rect { fill: var(--marine); }
+  .vo .fanion text { fill: var(--jaune); font: 800 3.4px var(--texte); text-anchor: middle; }
+  .vo .bouge { transform-box: fill-box; transform-origin: 50% 100%; }
+  .actif .vo .bouge { animation: accoste .9s var(--sortie) backwards, roulis 3.2s ease-in-out infinite; animation-delay: calc(var(--k) * 28ms + .8s), calc(var(--k) * -230ms); }
+  .actif .vo .fanion { animation: paraitre .5s ease-out 2s backwards; }
+  @keyframes accoste { from { opacity: 0; translate: -14px 12px; } }
+  .flotte .nb { position: absolute; font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+  .flotte .nb b { display: block; font: italic 400 30px/1 var(--titre); }
+  .flotte .devant-nb { left: 0; top: 0; }
+  .flotte .sillage-nb { right: 0; bottom: 0; text-align: right; }
+  .confettis { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+  .confettis i { position: absolute; top: -24px; left: calc(var(--x) * 1%); width: var(--w); height: calc(var(--w) * .42); border-radius: 3px; background: var(--c); opacity: 0; }
+  .actif .confettis i { animation: tombe var(--t) cubic-bezier(.3, .2, .6, 1) var(--d) forwards; }
+  @keyframes tombe { 0% { opacity: 1; transform: translateY(0) rotate(0deg); } 100% { opacity: 1; transform: translateY(110cqh) rotate(var(--r)); } }
+
+  .e-carte { --fond: var(--nuit); --encre: #fff; --accent: var(--jaune); }
+  .e-carte .motif { left: -60cqw; bottom: -30cqw; --mo: .06; transform: scaleX(-1); }
+  .e-carte > .b { margin: auto 0; order: 2; }
+  .e-carte > .c { position: relative; z-index: 2; order: 3; }
+  .apercu { height: min(46cqh, 430px); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08); transform: rotate(-3deg); }
+  .e-carte.actif .apercu { animation: pose 1s var(--sortie) .7s both, respire 4.6s ease-in-out 2.2s infinite; }
+  @keyframes pose { from { transform: translateY(40px) rotate(6deg) scale(.9); opacity: 0; } to { transform: rotate(-3deg); opacity: 1; } }
+  .apercu canvas { width: 100%; height: 100%; display: block; }
+  .boutons { display: grid; gap: 10px; }
+  .aide-story { display: none; }
+  .ios .aide-story { display: block; }
+
+  .e-merci { --fond: var(--orange); --encre: var(--marine); --accent: var(--marine); --sur-accent: #fff; }
+  .e-merci .motif { right: -66cqw; top: 34cqw; --mo: .22; color: var(--jaune); }
+  .e-merci .tymal { width: 62%; max-width: 250px; margin: 0 auto; }
+  .e-merci .tymal { transform-origin: 50% 100%; }
+  .e-merci.actif .tymal { animation: saute 1s cubic-bezier(.2, 1.4, .4, 1) .9s both, salue 3.4s ease-in-out 2.2s infinite; }
+  @keyframes salue { 0%, 100% { rotate: -2deg; } 50% { rotate: 2.5deg; } }
+  .affiche { position: relative; width: min(50%, 25cqh); margin: 0 auto; rotate: 4deg; }
+  .affiche img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 5px solid #fff; border-radius: 3px 14px 3px 14px; box-shadow: 0 18px 38px rgba(22, 53, 93, .34); background: var(--marine); }
+  .affiche figcaption { position: absolute; left: -18px; top: 16px; padding: 8px 14px 7px; border-radius: 3px 10px 3px 10px; background: var(--marine); color: var(--jaune); font: 800 13px/1 var(--texte); rotate: -9deg; box-shadow: 0 8px 18px rgba(22, 53, 93, .3); }
+  .e-merci.actif .affiche { animation: pose-affiche 1s var(--sortie) .8s both; }
+  @keyframes pose-affiche { from { opacity: 0; transform: translateY(46px) rotate(-9deg) scale(.92); } }
+
+  @container (max-height: 800px) and (max-aspect-ratio: 1/1) {
+    .ecran { --haut: calc(env(safe-area-inset-top, 0px) + 76px); --bas: calc(env(safe-area-inset-bottom, 0px) + 16px); }
+    .route { top: calc(env(safe-area-inset-top, 0px) + 15px); }
+    .etape { top: 20px; font-size: 11.5px; }
+    .t { --t: clamp(27px, min(9.6cqw, 5.9cqh), 40px); }
+    .gros { --g: clamp(92px, min(40cqw, 20cqh), 160px); }
+    .gros small { margin-top: .36em; }
+    .dit { font-size: 14.5px; line-height: 1.42; }
+    .fin { font-size: 12.5px; }
+    .m1 { margin-top: 9px; } .m2 { margin-top: 14px; } .m3 { margin-top: 20px; }
+    .bouton { min-height: 46px; font-size: 14.5px; }
+    .e-depart .t { --t: clamp(34px, min(12cqw, 7.4cqh), 54px); }
+    .e-embarque { --g: clamp(84px, min(32cqw, 17cqh), 150px); --tw: min(46cqw, 25cqh); }
+    .cal i { aspect-ratio: 1 / 2.3; }
+    .legende { font-size: 11.5px; gap: 4px 14px; }
+    .phare { width: min(100%, 40cqh, 370px); }
+    .pastilles span { padding: 7px 12px; font-size: 12.5px; }
+    .faits li { padding: 7px 0; }
+    .faits .n { font-size: 26px; }
+    .faits .q { font-size: 12.5px; }
+    .sujets { gap: 5px; }
+    .sujets li { padding: 5px 0 6px; }
+    .sujets .nom { font-size: calc(var(--s) * clamp(30px, 6.4cqh, 48px)); }
+    .e-sujets .sujets { padding: 10px 0; }
+    .marins img { max-width: 60px; }
+    .marins figcaption { margin-top: 5px; font-size: 11px; }
+    .e-article { --ph: 46; }
+    .e-article .titre-article { font-size: clamp(18px, 5.2cqw, 23px); }
+    .tampon { font-size: 28px; }
+    .premiere { grid-template-columns: 52px 1fr; padding-top: 10px; }
+    .premiere img { width: 52px; height: 52px; }
+    .e-classe { --ph: 35; }
+    .e-classe .fanion { width: 84px; top: calc(var(--ph) * 1% - 78px); }
+    .podium { gap: 7px; }
+    .podium li { grid-template-columns: 42px 1fr auto; gap: 11px; }
+    .podium img { width: 42px; height: 42px; }
+    .podium .qui { font-size: 14px; }
+    .podium .fois { font-size: 22px; }
+    .voile { width: min(66%, 30cqh); }
+    .elu-txt { margin-top: -52px; }
+    .elu-txt .t { --t: clamp(30px, min(10.4cqw, 6.4cqh), 46px); }
+    .favoris { gap: 8px 6px; }
+    .favoris span { width: 36px; height: 36px; }
+    .bilan { font-size: 13px; }
+    .collection { width: min(100%, 36cqh); gap: 8px; }
+    .tuile { padding: 9px 10px 10px; }
+    .tuile .vis { height: 26px; }
+    .tuile .n { margin-top: 4px; font-size: clamp(22px, 4.4cqh, 30px); }
+    .tuile .q { margin-top: 3px; font-size: 11.5px; line-height: 1.3; }
+    .tuile .oeuf, .tuile .picto, .tuile .roue { width: 25px; height: 25px; }
+    .tuile .coeur { width: 13px; height: 13px; }
+    .tuile .etoile { width: 20px; height: 20px; }
+    .e-edition .tymal { display: none; }
+    .e-vainqueurs .a > .dit { display: none; }
+    .podiums { gap: 9px 8px; }
+    .podiums .cl { margin-top: 5px; }
+    .e-fans .gros { --g: clamp(56px, min(22cqw, 11cqh), 100px); }
+    .elus-fans li { grid-template-columns: 38px 1fr auto; padding: 5px 12px 5px 5px; }
+    .elus-fans img, .elus-fans .vide { width: 38px; height: 38px; }
+    .e-palier .a > .dit { display: none; }
+    .e-palier .t { --t: min(23cqw, calc(126cqw / var(--n, 7)), 11cqh); }
+    .e-palier > .h { padding: 6px 0; }
+    .e-palier .faits .n { font-size: 24px; }
+    .marche img { width: 112%; }
+    .marche i { height: calc(10px + var(--i) * 6px); }
+    .montee { padding-bottom: 28px; }
+    .flotte { width: min(100%, 45cqh); }
+    .flotte .nb b { font-size: 26px; }
+    .apercu { height: min(40cqh, 430px); }
+    .ios .e-carte .apercu { height: min(36cqh, 430px); }
+    .e-merci .tymal { width: min(58%, 22cqh); }
+    .affiche { width: min(38%, 17cqh); }
+    .e-merci .suite { display: none; }
+    .cliche-par { font-size: 9px; }
+    .e-jeux .b.discret .tymal { display: none; }
+  }
+  @container (max-height: 690px) and (max-aspect-ratio: 1/1) {
+    .e-lecture .gros { --g: clamp(78px, 16cqh, 130px); }
+    .faits li { padding: 5px 0; }
+    .legende { gap: 3px 12px; }
+  }
+
+  @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+    .scene { --pad: clamp(48px, 6.4vw, 124px); --haut: clamp(70px, 11vh, 110px); --bas: clamp(112px, 17vh, 150px); }
+    .ecran { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(36px, 5vw, 96px); align-items: center; }
+    .ecran > .b { margin-top: 0; }
+    .t { --t: min(4.3vw, 8.2vh); }
+    .gros { --g: min(17vw, 31vh); flex-direction: row; align-items: baseline; }
+    .gros small { margin: 0 0 0 .32em; font-size: .19em; }
+    .dit { font-size: clamp(16px, 1.3vw, 20px); max-width: 36ch; }
+    .fin { font-size: 14px; }
+    .motif { --mw: 74vw; }
+
+    .haut { display: flex; position: absolute; z-index: 6; left: var(--pad); right: var(--pad); top: clamp(20px, 4vh, 36px); justify-content: space-between; align-items: baseline; color: var(--chrome, #fff); transition: color .5s; font-size: 13px; font-weight: 700; }
+    .haut .marque { font: italic 400 17px/1 var(--titre); text-transform: uppercase; letter-spacing: .01em; }
+    .route { top: auto; bottom: clamp(26px, 5vh, 46px); height: 60px; display: grid; grid-template-columns: 46px 1fr 46px; align-items: end; column-gap: 22px; }
+    .route .voie { position: relative; height: 60px; }
+    .rail { top: auto; bottom: 21px; }
+    .pt { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; pointer-events: auto; cursor: pointer; }
+    .pt::after { content: ''; position: absolute; inset: -12px; }
+    .pt:hover, .pt:focus-visible { opacity: 1; box-shadow: 0 0 0 3px var(--fond-actif, var(--marine)), 0 0 0 5px currentColor; }
+    .pt::before { content: attr(data-nom); position: absolute; left: 50%; bottom: 17px; translate: -50% 5px; padding: 6px 10px 5px; border-radius: 3px 8px 3px 8px; background: var(--chrome, #fff); color: var(--fond-actif, var(--marine)); font: 700 12px/1 var(--texte); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s, translate .25s var(--sortie); }
+    .pt:hover::before, .pt:focus-visible::before { opacity: 1; translate: -50% 0; }
+    .bateau { top: -22px; width: 24px; height: 24px; margin-left: -11px; }
+    .etape { top: auto; bottom: 46px; font-size: 13.5px; }
+    .fl { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 3px 12px 3px 12px; border: 2px solid currentColor; background: transparent; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+    .fl:first-child { border-radius: 12px 3px 12px 3px; }
+    .fl:hover { background: currentColor; }
+    .fl:hover svg { stroke: var(--fond-actif, var(--marine)); }
+    .fl[disabled] { opacity: .25; pointer-events: none; }
+    .fl svg { width: 20px; height: 20px; }
+    .son { right: var(--pad); top: clamp(11px, calc(4vh - 9px), 27px); width: 40px; height: 40px; border-radius: 3px 12px 3px 12px; }
+    .son:hover { background: currentColor; }
+    .son:hover svg { stroke: var(--fond-actif, var(--marine)); }
+    .sonore .haut { right: calc(var(--pad) + 58px); }
+    .sonore .route { right: var(--pad); }
+    .cliche-par { right: 16px; top: 46%; font-size: 10.5px; }
+
+    .e-depart { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: calc(var(--bas) + 14vh); }
+    .e-depart > .b { margin-top: clamp(18px, 4vh, 34px); }
+    .e-depart .t { --t: min(6vw, 11.2vh); }
+    .e-depart .an { right: -2vw; top: 4%; font-size: min(33vw, 60vh); color: rgba(255, 255, 255, .1); }
+    .e-depart .motif { right: -18vw; top: -14vw; }
+    .mer { height: 42%; }
+    .fanions { left: 46%; right: 7%; bottom: 55%; }
+    .fanions img { width: 11%; }
+    .e-embarque { --g: min(15vw, 27vh); }
+    .e-embarque .gros { align-items: flex-start; }
+    .e-embarque .motif { left: -30vw; bottom: -22vw; }
+    .e-embarque { --tw: min(22vw, 38vh); }
+    .e-embarque > .a, .e-jours > .a, .e-sujets > .a { display: block; }
+    .e-embarque .gros, .e-jours .gros { margin-top: clamp(14px, 3vh, 30px); padding-top: 0; }
+    .e-embarque .a > .dit, .e-jours .a > .dit { margin-bottom: 0; padding-bottom: 0; }
+    .e-embarque > .b { padding-top: calc(var(--tw) * .72 - 46px); }
+    .frise .tymal { bottom: calc(57px - var(--tw) * .14); }
+    .frise { height: 110px; }
+    .frise .lab { font-size: 13.5px; } .frise .lab b { font-size: 15px; }
+    .frise .ligne { top: 50px; } .frise .jalon { top: 43px; } .frise .lab.basl { top: 70px; }
+    .e-jours { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .e-jours .motif { right: -22vw; top: -10vw; }
+    .cal { gap: 7px; }
+    .cal .mois { grid-template-columns: 56px repeat(31, minmax(0, 1fr)); gap: 4px; }
+    .cal .mois > b { font-size: 14px; }
+    .cal i { border-radius: 4px; aspect-ratio: 1 / 2.3; }
+    .legende { font-size: 13.5px; gap: 8px 26px; }
+    .e-quart { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+    .phare { width: min(100%, 60vh, 520px); }
+    .pastilles span { font-size: 14.5px; padding: 11px 18px; }
+    .e-lecture .motif { right: -20vw; bottom: -24vw; }
+    .faits .n { font-size: clamp(34px, 3.3vw, 50px); }
+    .faits .q { font-size: clamp(14px, 1.15vw, 17px); }
+    .faits li { grid-template-columns: clamp(170px, 15vw, 240px) 1fr; padding: clamp(10px, 2vh, 18px) 0; column-gap: 22px; }
+    .formats { height: 20px; }
+    .e-sujets { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
+    .e-sujets .motif { left: -26vw; top: -20vw; }
+    .sujets { gap: clamp(2px, .8vh, 8px); }
+    .sujets .nom { font-size: calc(var(--s) * min(3.9vw, 7.2vh)); }
+    .e-sujets .sujets { margin-top: clamp(14px, 3.4vh, 30px); margin-bottom: 0; padding: 0; }
+    .sujets li { padding: 5px 0 6px; }
+    .sujets .nb { font-size: 15px; }
+    .marins { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vh, 28px) 20px; }
+    .marins img { max-width: min(9vw, 15vh); border-width: 4px; }
+    .marins figcaption { font-size: 14px; } .marins figcaption small { font-size: 12.5px; }
+    .e-photo .photo { left: auto; right: 0; top: 0; bottom: 0; width: 58%; height: auto; clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%); }
+    .e-photo .photo::after { background: linear-gradient(90deg, rgba(22, 53, 93, .55) 0, rgba(22, 53, 93, 0) 30%), linear-gradient(0deg, rgba(11, 31, 58, .8) 0, rgba(11, 31, 58, 0) 32%); }
+    .e-photo .a { margin-top: 0; }
+    .e-photo .a, .e-photo .b { grid-column: 1; }
+    .e-photo { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); grid-template-rows: auto auto; align-content: center; row-gap: clamp(20px, 5vh, 44px); }
+    .e-article .titre-article { font-size: clamp(22px, 2.2vw, 34px); max-width: 24ch; }
+    .tampon { font-size: clamp(38px, 4vw, 60px); padding: 12px 24px 10px; }
+    .tampon small { font-size: 15px; }
+    .premiere { grid-template-columns: 76px 1fr; max-width: 440px; }
+    .premiere img { width: 76px; height: 76px; }
+    .premiere p { font-size: 14.5px; }
+    .e-classe .fanion { right: auto; left: 39%; top: 13vh; width: min(11vw, 20vh); }
+    .podium { gap: clamp(10px, 2vh, 16px); max-width: 460px; }
+    .podium li { grid-template-columns: clamp(48px, 7.4vh, 60px) 1fr auto; }
+    .podium img { width: clamp(48px, 7.4vh, 60px); height: clamp(48px, 7.4vh, 60px); }
+    .podium .qui { font-size: 17px; } .podium .qui small { font-size: 13px; }
+    .podium .fois { font-size: 32px; }
+    .credit { left: auto; right: var(--pad); top: auto; bottom: calc(var(--bas) + 4px); max-width: 30%; text-align: right; font-size: 12.5px; }
+    .e-prefere { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto auto; align-content: center; row-gap: clamp(14px, 3.4vh, 36px); }
+    .e-prefere .motif { right: -20vw; bottom: -18vw; }
+    .e-prefere > .a, .e-prefere .elu { display: contents; }
+    .voile { grid-column: 1; grid-row: 1 / 3; align-self: center; z-index: 2; width: 100%; max-width: min(27vw, 52vh); margin-left: auto; }
+    .voile::before { inset: -12px -12px -20px; border-width: 3px; }
+    .elu-txt { grid-column: 2; grid-row: 1; margin-top: 0; z-index: 2; align-self: end; }
+    .elu-txt .fin { max-width: none; }
+    .elu-txt .t { --t: min(5.2vw, 9.6vh); text-shadow: none; }
+    .bilan { max-width: none; }
+    .e-prefere > .c { grid-column: 2; grid-row: 2; margin-top: 0; align-self: start; }
+    .favoris { gap: 12px 10px; }
+    .favoris span { width: clamp(46px, 4.2vw, 62px); height: clamp(46px, 4.2vw, 62px); }
+    .favoris em { min-width: 22px; height: 22px; font-size: 12px; }
+    .e-badges { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .e-badges .motif { left: -30vw; top: 10vw; }
+    .collection { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 2.2vh, 20px); width: min(100%, 92vh); }
+    .collection .mystere { font-size: 34px; }
+    .e-jeux .motif { right: -18vw; top: -16vw; }
+    .e-jeux { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+    .tuiles, .tuiles.peu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
+    .tuile, .tuiles.peu .tuile { display: block; padding: clamp(11px, 1.9vh, 24px) clamp(14px, 1.4vw, 24px); }
+    .tuile .vis, .tuiles.peu .tuile .vis { height: clamp(30px, 5vh, 48px); margin-top: 0; gap: 5px; }
+    .e-jeux .tuiles { margin-top: clamp(14px, 3vh, 32px); }
+    .tuile .n, .tuiles.peu .tuile .n { margin-top: 8px; font-size: clamp(32px, 3.5vw, 54px); }
+    .tuile .q, .tuiles.peu .tuile .q { margin-top: 7px; font-size: clamp(13px, 1.05vw, 16px); }
+    .tuile .oeuf { width: clamp(30px, 2.6vw, 42px); height: clamp(30px, 2.6vw, 42px); }
+    .e-edition { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+    .e-edition .motif { right: -18vw; top: -16vw; }
+    .e-edition .tuiles { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(14px, 3vh, 32px); }
+    .e-edition .tuile:not(.large) .n { font-size: clamp(28px, 3vw, 48px); }
+    .tuile.large { column-gap: clamp(14px, 1.4vw, 24px); }
+    .e-edition .tymal { position: static; display: block; width: min(100%, 46vh); max-width: none; margin-inline: auto; }
+    .e-vainqueurs { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .e-vainqueurs .motif { right: -20vw; top: -18vw; }
+    .podiums { width: min(100%, 60vh); margin-inline: auto; gap: clamp(10px, 1.6vh, 18px) clamp(10px, 1.1vw, 18px); }
+    .podiums .cl { font-size: 13px; } .podiums .qui { font-size: 14px; } .podiums .tps { font-size: 12.5px; }
+    .e-prefere.e-suivis { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .e-suivis .t { grid-column: 1; grid-row: 1; align-self: end; }
+    .e-suivis .bilan { grid-column: 1; grid-row: 2; align-self: start; margin-top: 0; }
+    .e-suivis .suivis { grid-column: 2; grid-row: 1 / 3; align-self: center; margin-top: 0; }
+    .suivis li { grid-template-columns: 72px minmax(0, 1fr) auto; padding: 11px 24px 11px 11px; column-gap: 18px; }
+    .suivis img { width: 72px; height: 72px; }
+    .suivis b { font-size: 20px; } .suivis small { font-size: 15px; } .suivis em { font-size: 46px; }
+    .e-fans .t { --t: min(4.1vw, 7.8vh); }
+    .e-fans .gros { --g: min(11vw, 20vh); flex-direction: column; align-items: flex-start; }
+    .e-fans .gros small { margin: .4em 0 0; font-size: .2em; }
+    .e-fans .motif { left: -30vw; bottom: -22vw; }
+    .elus-fans li { grid-template-columns: 56px 1fr auto; padding: 9px 18px 9px 9px; }
+    .elus-fans img, .elus-fans .vide { width: 56px; height: 56px; }
+    .elus-fans b { font-size: 17px; } .elus-fans span { font-size: 28px; }
+    .tuile .coeur { width: 18px; height: 18px; }
+    .tuile .picto, .tuile .roue { width: clamp(32px, 2.8vw, 44px); height: clamp(32px, 2.8vw, 44px); }
+    .e-jeux .tymal { position: relative; right: auto; bottom: auto; width: min(24vw, 46vh); max-width: none; margin: 0 auto; }
+    .e-jeux .b.discret .tymal { display: block; }
+    .e-palier { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto; align-content: center; row-gap: clamp(14px, 3.4vh, 34px); }
+    .e-palier .motif { right: -16vw; top: -18vw; }
+    .e-palier > .a { grid-column: 1; grid-row: 1; align-self: end; }
+    .e-palier > .c { grid-column: 1; grid-row: 2; align-self: start; }
+    .e-palier > .h { grid-column: 2; grid-row: 1; margin: 0; padding: 0; align-self: end; }
+    .e-palier > .b { grid-column: 2; grid-row: 2; margin-top: 0; align-self: start; }
+    .e-palier .t { --t: min(9.4vw, 17vh, calc(57vw / var(--n, 7))); }
+    .carton small { font-size: 16px; margin-bottom: 16px; }
+    .carton strong { font-size: min(11.5vw, 24vh, calc(100vw / var(--n, 8))); }
+    .e-palier .faits .n { font-size: clamp(30px, 2.9vw, 44px); }
+    .e-palier .faits li { padding: clamp(10px, 2vh, 18px) 0; }
+    .e-palier .porte { display: block; }
+    .numero { right: -2vw; bottom: -10vh; font-size: min(44vw, 86vh); }
+    .sacre { width: min(22vw, 37vh); }
+    .montee { gap: 8px; padding-bottom: 46px; }
+    .marche img { width: 104%; }
+    .marche i { height: calc(1.2vh + var(--i) * 1.5vh); border-radius: 3px 12px 0 0; }
+    .marche b { font-size: 12.5px; top: calc(100% + 8px); }
+    .marche:nth-child(even) b { top: calc(100% + 26px); }
+    .e-rang { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .e-rang .motif { right: -14vw; top: -18vw; }
+    .e-rang .gros { --g: min(20vw, 36vh); align-items: flex-start; }
+    .top { font-size: 18px; padding: 11px 22px 10px; }
+    .flotte { width: min(100%, 64vh); margin: 0 0 0 auto; }
+    .flotte .nb { font-size: 15px; }
+    .flotte .nb b { font-size: clamp(34px, 3.4vw, 52px); }
+    .e-carte { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto; align-content: center; row-gap: clamp(20px, 5vh, 40px); }
+    .e-carte .motif { left: -24vw; bottom: -24vw; }
+    .e-carte > .a { grid-column: 1; grid-row: 1; }
+    .e-carte > .c { grid-column: 1; grid-row: 2; }
+    .e-carte > .b { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+    .apercu { width: auto; height: min(64vh, 620px); border-radius: 22px; }
+    .boutons { grid-template-columns: auto auto; justify-content: start; gap: 12px; }
+    .e-merci .motif { right: -16vw; top: 4vw; }
+    .e-merci .t { --t: min(4.8vw, 9vh); }
+    .e-merci .tymal { width: min(30vw, 54vh); max-width: none; }
+    .affiche { width: min(22vw, 44vh); }
+    .affiche img { border-width: 7px; }
+    .affiche figcaption { left: -30px; top: 26px; padding: 10px 18px 9px; font-size: 15.5px; }
+  }
+
+  @media (min-width: 600px) and (max-width: 899.98px), (min-width: 600px) and (max-aspect-ratio: 1249/1000) {
+    body { background: #06142A; }
+    .scene { inset: auto; left: 50%; top: 50%; width: min(100vw, 430px); height: min(100vh, 900px); translate: -50% -50%; border-radius: 30px; box-shadow: 0 40px 120px rgba(0, 0, 0, .6); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ecran *, .ecran *::before, .ecran *::after, .bateau svg { animation: none !important; }
+    .rail .fait, .bateau, .etape, .route, .haut, .motif, .tymal, .an { transition: none !important; }
+  }
+  .mot { position: absolute; inset: 0; z-index: 30; display: grid; place-content: center; gap: 18px; padding: 32px; background: var(--marine); color: #fff; text-align: center; }
+  .mot h1 { margin: 0; font: italic 400 clamp(34px, 7vw, 64px)/1 'Varien', var(--texte); color: var(--jaune); }
+  .mot p { margin: 0 auto; max-width: 34ch; font: 600 17px/1.5 var(--texte); }
+  .mot a, .mot button { justify-self: center; margin-top: 6px; padding: 14px 26px; border: 0; border-radius: 999px; background: var(--jaune); color: var(--marine); font: 800 15px/1 var(--texte); text-decoration: none; cursor: pointer; }
+  .mot a:focus-visible, .mot button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main class="scene" id="scene" aria-roledescription="récit" aria-label="Wrapped Route du Rhum 2026">
+  <div class="haut"><span class="marque">Wrapped Route du Rhum 2026</span><span id="compteur"></span></div>
+  <button class="son" id="son" type="button" aria-pressed="false" aria-label="Musique" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><g class="s-oui"><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></g><g class="s-non"><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></g></svg></button>
+  <nav class="route" id="route" aria-label="Les pointages de ta traversée"></nav>
+  <div id="ecrans"></div>
+  <span class="astuce" id="astuce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+  <div class="biseau" id="lisere2" aria-hidden="true"></div><div class="biseau" id="lisere1" aria-hidden="true"></div>
+  <div class="houle" id="houle" aria-hidden="true"><svg viewBox="0 0 100 200" preserveAspectRatio="none"><path id="houle-ecume" d="M0 7 Q 12.5 0 25 7 T 50 7 T 75 7 T 100 7 V 193 Q 87.5 200 75 193 T 50 193 T 25 193 T 0 193 Z"/><path id="houle-corps" d="M0 13 Q 12.5 6 25 13 T 50 13 T 75 13 T 100 13 V 187 Q 87.5 194 75 187 T 50 187 T 25 187 T 0 187 Z"/></svg></div>
+</main>
+
+<script type="module">
+const P = new URLSearchParams(location.search);
+document.documentElement.classList.toggle('ios', /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+const H = new URLSearchParams(location.hash.slice(1));
+const LIEN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(H.get('m') || '') && /^[0-9a-f]{40}$/.test(H.get('s') || '') ? 'm=' + H.get('m') + '&s=' + H.get('s') : '';
+const ESPACE = 'https://www.routedurhum.com/mon-espace-rhum';
+const montrer = (etat) => {
+  const scene0 = document.getElementById('scene');
+  scene0.innerHTML = etat === 'panne'
+    ? '<div class="mot" role="alert"><h1>Ton Wrapped ne répond pas</h1><p>Le site est momentanément indisponible. Réessaie dans un instant.</p><button type="button" id="reessayer">Réessayer</button></div>'
+    : '<div class="mot" role="alert"><h1>Ce lien ne s’ouvre pas</h1><p>Il est incomplet ou a été modifié. Ton Wrapped t’attend dans Mon Espace Rhum.</p><a href="' + ESPACE + '">Ouvrir Mon Espace Rhum</a></div>';
+  const b = document.getElementById('reessayer');
+  if (b) b.addEventListener('click', () => location.reload());
+  return new Promise(() => {});
+};
+const lireWrapped = async () => {
+  if (!LIEN) return montrer('invalide');
+  for (let essai = 0; essai < 3; essai++) {
+    try {
+      const r = await fetch('https://www.routedurhum.com/_functions/wrappedJeu?' + LIEN, { credentials: 'omit', cache: 'no-store' });
+      if (r.status === 403) return montrer('invalide');
+      if (r.ok) { const j = await r.json(); if (j && j.ok) return j; }
+    } catch (e) { }
+    await new Promise((ok) => setTimeout(ok, 1500 * (essai + 1)));
+  }
+  return montrer('panne');
+};
+const R = await lireWrapped();
+const REG = R.reglages || {};
+const COURSE = REG.course && typeof REG.course === 'object' ? REG.course : null;
+if (!R.jeu && !COURSE) await montrer('panne');
+const D = R.jeu || { membre: {}, presence: { jours: 0 }, lecture: {}, skippers: { favoris: [], plusVus: [] }, communaute: {}, badges: [], badgesTotal: 0, jeux: {}, paliers: [] };
+const AVIS = REG.avisOuvert === true;
+const MUSIQUE = /^https:\/\/music\.wixstatic\.com\/mp3\/[\w.]+$/.test(String(REG.musique || '')) ? REG.musique : '';
+const photoDe = (f) => { const u = String((REG.photos || {})[f] || ''); return /^https:\/\/static\.wixstatic\.com\/media\/[\w~.-]+$/.test(u) ? u : ''; };
+
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+const nf = (n) => num(n).toLocaleString('fr-FR');
+const url = (u) => (/^https:\/\/static\.wixstatic\.com\/[\w\-./~%]+$/.test(String(u || '')) ? String(u) : '');
+const photo = (u, l, h, al) => { const s = url(u); return s ? esc(s + '/v1/fill/w_' + num(l) + ',h_' + num(h) + ',al_' + (al || 'c') + ',q_85,enc_auto/photo.jpg') : ''; };
+const dessin = (u, l) => { const s = url(u); return s ? esc(/\.svg$/.test(s) ? s : s + '/v1/fit/w_' + num(l) + ',h_' + num(l) + ',q_90,enc_auto/dessin.png') : ''; };
+const propre = (t) => String(t || '').trim().toLowerCase().replace(/(^|[\s\-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/(^|[\s\-])([DL])([’'])(\p{L})/gu, (m, a, b, q, c) => a + b + q + c.toUpperCase());
+const nom = (s) => propre(s.prenom) + ' ' + propre(s.nom);
+const de = (n) => (/^[aeiouyhàâéèêëîïôöûü]/i.test(n) ? 'd’' : 'de ') + n;
+const date = (iso, options) => new Date(iso).toLocaleDateString('fr-FR', Object.assign({ day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }, options)).replace(/^1 /, '1er ');
+const jour = (cle, options) => date(cle + 'T12:00:00Z', options);
+const exposant = (t) => esc(t).replace(/^1er /, '1<sup>er</sup> ');
+const dateH = (iso, options) => exposant(date(iso, options)), jourH = (cle, options) => exposant(jour(cle, options));
+const duree = (min) => { const m = num(min); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); };
+const TY = (pose) => 'https://static.wixstatic.com/shapes/7bb303_' + ({ marche: '25dae780ac224a2c90d15503f3097ae8', heureux: 'd99ba7b1de9d420aa49cd55bfa7bc716', guadeloupe: '5be03146f3f24677afa6e68463b2c061', banderole: 'b5fd53d83d734fb495151da65ae33e62', clin: '18789740b75547869e150140259392d6' })[pose] + '.svg';
+const FANIONS = ['0949a56bab9143a884ba94b852c18785', '902e9f92f5364d5080bd02a40c37439a', '88d5eacce8234064ab797a04828d4b98', '18d3a763c5c349a396ea319e3efa0813', '930cd1ca8140441297eb2221f84c2527', '6fb9d978d818431d972683d9c9ec59e9'].map((id) => 'https://static.wixstatic.com/shapes/7bb303_' + id + '.svg');
+const DEPART = '2026-11-01', VILLAGE = '2026-10-20';
+const T = (lignes, niveau) => `<${niveau || 'h2'} class="t">${lignes.map((l, i) => `<span class="l" style="--i:${i}"><span>${l}</span></span>`).join('')}</${niveau || 'h2'}>`;
+const motif = '<span class="motif" aria-hidden="true"></span>';
+const vague = (couleur, y) => `url(data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'><path fill='${couleur}' d='M0 ${y} Q 180 ${y - 34} 360 ${y} T 720 ${y} T 1080 ${y} T 1440 ${y} V320 H0Z'/></svg>`).replace(/'/g, '%27')})`;
+
+const prenom = propre(D.membre.prenom) || 'Toi';
+const inscrit = D.membre.inscritLe;
+const jMoins = inscrit ? Math.round((Date.parse(DEPART + 'T12:02:00Z') - Date.parse(inscrit)) / 86400000) : null;
+const Pr = D.presence, Le = D.lecture, Sk = D.skippers, Co = D.communaute;
+const MEMBRES = Math.max(num(Co.membres), num(COURSE && COURSE.membres));
+const POURCENT = MEMBRES > num(Co.membres) && num(Co.rang) ? Math.max(1, Math.ceil((100 * num(Co.rang)) / MEMBRES)) : num(Co.pourcent);
+const favs = Sk.favoris || [];
+const etat = (s) => { const r = s && s.resultat; if (!r) return 'inconnu'; if (r.arrive) return num(r.rang) === 1 ? 'vainqueur' : 'arrive'; return /ABD|RET|DNF/.test(String(r.statut || '')) ? 'abandon' : 'mer'; };
+const compte = (e) => favs.filter((s) => etat(s) === e).length;
+const pluriel = (n, un, des) => (num(n) > 1 ? des : un);
+
+const LEGER = !!COURSE && (R.leger === true || !R.jeu);
+const tempsCourse = (t, court) => { const [j, h, m] = String(t || '').split('-').map(num); return court ? `${j} j ${h} h` : `${j} j ${h} h ${String(m).padStart(2, '0')} min`; };
+const tempsRecord = (t) => { const [j, h, m, s] = String(t || '').split('-').map(num); return `${j}<small>j</small>${h}<small>h</small>${String(m).padStart(2, '0')}<small>min</small>${String(s).padStart(2, '0')}<small>s</small>`; };
+
+const EDITION = { visiteurs: '1,3 M', telespectateurs: '2 M' };
+const pictoCourse = (d) => `<svg class="picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const tuileCourse = (k, vis, chiffre, texte, large) => `<li class="tuile${large ? ' large' : ''}" style="--i:${k}"><div class="vis" aria-hidden="true">${pictoCourse(vis)}</div><p class="n">${chiffre}</p><p class="q">${texte}</p></li>`;
+function ecranEdition() {
+  if (!COURSE) return;
+  const rec = COURSE.record || {}, cl = COURSE.classes || [];
+  let k = 0;
+  ecran('Traversée de la Manche', 'e-edition', `
+    ${motif}
+    <div class="a">
+      ${T(['L’édition 2026', '<span class="or">en chiffres</span>'])}
+      <ul class="tuiles m3">
+        ${rec.temps ? tuileCourse(k++, '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>', tempsRecord(rec.temps), `le nouveau record de la course, signé ${esc(nom(rec))} en ${esc(rec.classe)}`, true) : ''}
+        ${tuileCourse(k++, '<path d="M10 2v15"/><path d="M7 22a4 4 0 0 1-4-4 1 1 0 0 1 1-1h16a1 1 0 0 1 1 1 4 4 0 0 1-4 4z"/><path d="M9.159 2.46a1 1 0 0 1 1.521-.193l9.977 8.98A1 1 0 0 1 20 13H4a1 1 0 0 1-.824-1.567z"/>', `<span data-compte="${num(COURSE.partants)}">${nf(COURSE.partants)}</span>`, `skippers au départ, pour ${nf(COURSE.milles)} milles d’Atlantique`)}
+        ${tuileCourse(k++, '<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/>', num(cl.length), 'classes de bateaux, et autant de records battus')}
+        ${tuileCourse(k++, '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>', esc(EDITION.visiteurs), 'de visiteurs')}
+        ${tuileCourse(k++, '<path d="m17 2-5 5-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/>', esc(EDITION.telespectateurs), 'de téléspectateurs le jour du départ')}
+      </ul>
+    </div>
+    <div class="b"><img class="tymal" src="${TY('guadeloupe')}" alt=""></div>`);
+}
+function ecranVainqueurs() {
+  const cl = (COURSE && COURSE.classes) || [];
+  if (!cl.length) return;
+  ecran('Mer des Sargasses', 'e-vainqueurs', `
+    ${motif}
+    <div class="a">
+      ${T([`Les ${num(cl.length) === 6 ? 'six' : num(cl.length)}`, '<span class="or">vainqueurs</span>'])}
+      <p class="dit m2 r" style="--d:.4">Les premiers à couper la ligne à Pointe-à-Pitre, chacun dans sa classe.</p>
+    </div>
+    <div class="b"><ul class="podiums">${cl.map((c, k) => `<li style="--i:${k};--c:${/^#[0-9a-f]{6}$/i.test(c.couleur) ? c.couleur : '#fff'}">${photo(c.vainqueur.visuel || c.vainqueur.photo, 330, 440, c.vainqueur.visuel ? 'c' : 't') ? `<img src="${photo(c.vainqueur.visuel || c.vainqueur.photo, 330, 440, c.vainqueur.visuel ? 'c' : 't')}" alt="" loading="lazy">` : '<span class="vide"></span>'}<p class="cl">${esc(c.nom)}</p><p class="qui">${esc(nom(c.vainqueur))}</p><p class="tps">${esc(tempsCourse(c.vainqueur.temps))}</p></li>`).join('')}</ul></div>`);
+}
+function ecranFans() {
+  const total = MEMBRES;
+  if (!COURSE || !total) return;
+  ecran('Îlet du Gosier', 'e-fans', `
+    ${motif}
+    <div class="a">
+      ${T(['Sur <span class="lie">l’Espace Rhum,</span>', 'vous étiez'])}
+      <p class="gros m2 r" style="--d:.3"><span data-compte="${total}">${nf(total)}</span><small>membres</small></p>
+      <p class="dit m2 r" style="--d:.45">Toute l’édition, ils ont suivi la course au plus près. <b>Tu en faisais partie.</b></p>
+    </div>
+    ${(COURSE.fans || []).length ? `<div class="b"><p class="fin r" style="--d:.6">Les skippers préférés des fans</p><ol class="elus-fans m1">${COURSE.fans.map((f, k) => `<li style="--i:${k}">${photo(f.photo, 124, 124, 't') ? `<img src="${photo(f.photo, 124, 124, 't')}" alt="">` : '<span class="vide"></span>'}<b>${esc(nom(f))}</b><span>${nf(f.votes)}<small> votes</small></span></li>`).join('')}</ol></div>` : ''}`);
+}
+
+const PHOTOS = {
+  'Saint-Malo': { f: 'saint-malo', par: 'Lou Benoist / AFP', x: 38, y: 40 },
+  'Pointe du Grouin': { f: 'sortie-du-port', par: 'Jean-Louis Carli / Factstory', x: 55, y: 50 },
+  'Cap Fréhel': { f: 'cap-frehel', par: 'Lou Benoist / AFP', x: 62, y: 45, l: 1.5 },
+  'Traversée de la Manche': { f: 'depart-flotte', par: 'Loïc Venance / AFP', x: 45, y: 45, l: 1.35 },
+  'Ouessant': { f: 'nuit-en-mer', par: 'Loïc Venance / AFP', x: 84, y: 50, l: 1.4 },
+  'Golfe de Gascogne': { f: 'ultim-embruns', par: 'Julien De Rosa / AFP', x: 52, y: 50 },
+  'Cap Finisterre': { f: 'flotte-au-large', par: 'Vincent Olivaud / Factstory', x: 55, y: 60, l: 1.1, c: 1.6 },
+  'Mer des Sargasses': { f: 'vainqueur-feux', par: 'Jean-Louis Carli / Factstory', x: 50, y: 50, l: 1.3 },
+  'Tropique du Cancer': { f: 'ligne-arrivee-nuit', par: 'Loïc Venance / AFP', x: 68, y: 50, l: 1.2, cy: 68 },
+  'Tête à l’Anglais': { f: 'arrivee-guadeloupe', par: 'Vincent Olivaud / Factstory', x: 35, y: 60 },
+  'Bouée de Basse-Terre': { f: 'saut-arrivee', par: 'Loïc Venance / AFP', x: 38, y: 50, c: 1.3 },
+  'Canal des Saintes': { f: 'bras-leves', par: 'Jean-Louis Carli / Factstory', x: 62, y: 40, l: 1.2 },
+  'Îlet du Gosier': { f: 'foule-pontons', par: 'Jean-Louis Carli / Factstory', x: 55, y: 60, l: 1.4 },
+  'Pointe-à-Pitre': { f: 'arrivee-pavillon', par: 'Lou Benoist / AFP', x: 36, y: 45 },
+  'Le ponton d’honneur': { f: 'ponton-nuit', par: 'Jean-Louis Carli / Factstory', x: 92, y: 45, l: 1.3 }
+};
+const cliche = (etape) => {
+  const p = PHOTOS[etape];
+  if (!p || !/^[a-z0-9-]+$/.test(p.f) || !photoDe(p.f)) return '';
+  return `<div class="cliche" aria-hidden="true" style="--px:${num(p.x)}%;--py:${num(p.y)}%${p.l ? ';--vlum:' + num(p.l) : ''}${p.c ? ';--vcon:' + num(p.c) : ''}"><img data-src="${esc(photoDe(p.f))}" alt=""></div><p class="cliche-par"${p.cy ? ` style="top:${num(p.cy)}%"` : ''}>Photo ${esc(p.par)}</p>`;
+};
+
+const E = [];
+const ecran = (etape, classe, html) => { const c = cliche(etape); E.push({ etape, classe: classe + (c ? ' a-cliche' : ''), html: c + html }); };
+
+ecran('Saint-Malo', 'e-depart', `
+  ${motif}<span class="an" aria-hidden="true">2026</span>
+  <div class="mer" aria-hidden="true">
+    <span class="v" style="--h:100%;--t:38s;--img:${vague('#1E4677', 60)}"></span>
+    <div class="fanions">${FANIONS.map((f, i) => `<img src="${f}" alt="" style="--i:${i}">`).join('')}</div>
+    <span class="v" style="--h:74%;--t:27s;--img:${vague('#2A5C9A', 70)}"></span>
+    <span class="v" style="--h:46%;--t:19s;--img:${vague('#4F5BA5', 80)}"></span>
+  </div>
+  <div class="a">
+    <p class="fin r">Route du Rhum - Destination Guadeloupe 2026</p>
+    <div class="m1">${T([`<span class="or">${esc(prenom)},</span>`, LEGER ? 'voici le' : 'voici ton', 'Wrapped'], 'h1')}</div>
+    <p class="dit m2 r" style="--d:.5">${LEGER ? 'De Saint-Malo à Pointe-à-Pitre, voici l’édition 2026, et ce que tu en as suivi.' : 'De Saint-Malo à Pointe-à-Pitre, ton Espace Rhum a tout noté. Voici ta Route du Rhum.'}</p>
+  </div>
+  <div class="b r" style="--d:.7"><button class="bouton" data-sens="1">Larguer les amarres</button></div>`);
+
+if (inscrit && jMoins !== null) {
+  const avant = jMoins >= 0;
+  const t0 = Date.parse(inscrit), t1 = Date.parse(DEPART + 'T12:02:00Z'), tv = Date.parse(VILLAGE + 'T09:00:00Z');
+  const xv = avant && tv > t0 ? Math.round(((tv - t0) / (t1 - t0)) * 100) : null;
+  ecran('Pointe du Grouin', 'e-embarque', `
+    ${motif}
+    <div class="a">
+      ${T(['Tu as embarqué', `le ${dateH(inscrit)}`])}
+      <p class="gros m3 r" style="--d:.3"><span><span class="j">J${avant ? '-' : '+'}</span><span data-compte="${Math.abs(jMoins)}">${Math.abs(jMoins)}</span></span></p>
+      <p class="dit m2 r" style="--d:.45">${avant ? `<b>${Math.abs(jMoins)} ${pluriel(jMoins, 'jour', 'jours')} avant le coup de canon.</b> ${Math.abs(jMoins) <= 3 ? 'Tu as sauté à bord juste avant le départ.' : 'Tu étais sur le ponton bien avant le départ.'}` : `La flotte était partie depuis <b>${Math.abs(jMoins)} ${pluriel(jMoins, 'jour', 'jours')}</b>, et tu as sauté à bord en pleine course.`}</p>
+    </div>
+    ${avant ? `<div class="b r" style="--d:.6"><div class="frise">
+      <img class="tymal" src="${TY('marche')}" alt="">
+      <span class="ligne"><i></i></span>
+      <span class="jalon" style="--x:0"></span><span class="lab hautl" style="--x:0"><b>${dateH(inscrit)}</b>ton inscription</span>
+      ${xv !== null && xv > 18 && xv < 96 ? `<span class="jalon petit" style="--x:${xv}"></span><span class="lab basl" style="--x:${xv}"><b>20 octobre</b>le village ouvre</span>` : ''}
+      <span class="jalon fin" style="--x:100"></span><span class="lab hautl" style="--x:100"><b>1<sup>er</sup> novembre</b>le départ</span>
+    </div></div>` : ''}`);
+}
+
+if (!LEGER) {
+  const presents = new Set(Pr.joursListe || []);
+  const enSerie = (k) => Pr.serie > 2 && k >= Pr.serieDebut && k <= Pr.serieFin;
+  const premier = (inscrit || Pr.premiere || DEPART).slice(0, 7), dernier = ((Pr.joursListe || []).slice(-1)[0] || DEPART).slice(0, 7);
+  let lignes = '', n = 0, ns = 0;
+  for (let a = Number(premier.slice(0, 4)), m = Number(premier.slice(5, 7)); a + '-' + String(m).padStart(2, '0') <= dernier && n < 400; m === 12 ? (a++, m = 1) : m++) {
+    const cleMois = a + '-' + String(m).padStart(2, '0'), nbJours = new Date(a, m, 0).getDate();
+    let cases = '';
+    for (let j = 1; j <= 31; j++) {
+      const k = cleMois + '-' + String(j).padStart(2, '0');
+      const genre = j > nbJours ? 'hors' : presents.has(k) ? (k >= DEPART ? 'course' : enSerie(k) ? 'serie' : 'oui') : '';
+      cases += `<i style="--n:${n++}${genre === 'serie' ? ';--s:' + (ns++) : ''}" class="${genre}"></i>`;
+    }
+    lignes += `<div class="mois"><b>${esc(new Date(a, m - 1, 1).toLocaleDateString('fr-FR', { month: 'short' }).replace('.', ''))}</b>${cases}</div>`;
+  }
+  ecran('Cap Fréhel', 'e-jours', `
+    ${motif}
+    <div class="a">
+      ${T(['Tu es monté', 'à bord'])}
+      <p class="gros m2 r" style="--d:.3"><span data-compte="${num(Pr.jours)}">${num(Pr.jours)}</span><small>${pluriel(Pr.jours, 'jour', 'jours')}</small></p>
+      <p class="dit m2 r" style="--d:.45">${Pr.serie > 2 ? `Ta plus longue série a duré <b>${num(Pr.serie)} jours d’affilée</b>, du ${jourH(Pr.serieDebut, Pr.serieDebut.slice(5, 7) === Pr.serieFin.slice(5, 7) ? { month: undefined } : {})} au ${jourH(Pr.serieFin)}.` : ''} ${Pr.pendantCourse ? `Et tu étais là <b>${num(Pr.pendantCourse)} ${pluriel(Pr.pendantCourse, 'jour', 'jours')} pendant la course</b>.` : ''}</p>
+    </div>
+    <div class="b r" style="--d:.55">
+      <div class="cal" role="img" aria-label="Ton calendrier de présence">${lignes}</div>
+      <p class="legende m2"><span style="--c:var(--marine)">à bord</span>${Pr.serie > 2 ? '<span style="--c:#fff">ta plus longue série</span>' : ''}<span style="--c:var(--jaune);--o:inset 0 0 0 1.5px var(--marine)">pendant la course</span></p>
+    </div>`);
+}
+
+ecranEdition();
+
+if (!LEGER) {
+  const h = (Pr.heures || []).map(num), max = Math.max(1, ...h), forte = num(Pr.heureForte);
+  let barres = '', heures = '';
+  h.forEach((v, i) => {
+    const a = (i / 24) * 2 * Math.PI - Math.PI / 2, r0 = 84, r1 = r0 + 6 + 58 * (v / max);
+    barres += `<line class="barre${i === forte ? ' forte' : i < 5 && num(Pr.nuit) > 10 ? ' nuit' : ''}" pathLength="1" style="--h:${i}" x1="${(170 + r0 * Math.cos(a)).toFixed(1)}" y1="${(170 + r0 * Math.sin(a)).toFixed(1)}" x2="${(170 + r1 * Math.cos(a)).toFixed(1)}" y2="${(170 + r1 * Math.sin(a)).toFixed(1)}"><title>${i} h, ${nf(v)} ${pluriel(v, 'visite', 'visites')}</title></line>`;
+    if (i % 6 === 0) heures += `<text class="heure" x="${(170 + 166 * Math.cos(a)).toFixed(1)}" y="${(170 + 166 * Math.sin(a) + 4).toFixed(1)}">${i} h</text>`;
+  });
+  const quart = forte >= 22 || forte < 5 ? 'le quart de nuit' : forte < 12 ? 'le quart du matin' : forte < 18 ? 'le quart de l’après-midi' : 'le quart du soir';
+  ecran('Ouessant', 'e-quart', `
+    <span class="ciel" aria-hidden="true"></span>
+    <div class="a">
+      ${T([`À ${forte}&#8239;h,`, 'tu prenais', 'ton quart'])}
+      <p class="dit m2 r" style="--d:.4">C’est ${quart}, l’heure où tu es venu le plus souvent.${num(Pr.nuit) > 10 ? ` Et <b class="nuit">${nf(Pr.nuit)} passages entre minuit et 5&nbsp;h</b>.` : ''}</p>
+      <p class="pastilles m2 r" style="--d:.55">${num(Pr.soirs) ? `<span><b>${num(Pr.soirs)}</b> ${pluriel(Pr.soirs, 'soirée', 'soirées')} à bord</span>` : ''}${num(Pr.matins) ? `<span><b>${num(Pr.matins)}</b> ${pluriel(Pr.matins, 'matin', 'matins')} avant 8&nbsp;h</span>` : ''}<span><b>${nf(Pr.visites)}</b> visites en tout</span></p>
+    </div>
+    <div class="b rf" style="--d:.3"><div class="phare"><svg viewBox="0 0 340 340" role="img" aria-label="Tes visites heure par heure">
+      <defs><linearGradient id="lueur" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FCF150" stop-opacity=".95"/><stop offset=".55" stop-color="#FCF150" stop-opacity=".4"/><stop offset="1" stop-color="#FCF150" stop-opacity="0"/></linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#FCF150" stop-opacity=".55"/><stop offset="1" stop-color="#FCF150" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="170" cy="170" r="74" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+      <g class="faisceau" style="--angle:${forte * 15}"><path d="M170 170 L128 8 A 167 167 0 0 1 212 8 Z" fill="url(#lueur)"/></g>
+      ${barres}${heures}
+      <circle cx="170" cy="170" r="44" fill="url(#halo)"/><circle cx="170" cy="170" r="15" fill="#0B1F3A" stroke="#fff" stroke-width="3"/><circle cx="170" cy="170" r="7" fill="#FCF150"/>
+    </svg></div></div>`);
+}
+
+if (!LEGER && num(Le.lectures)) {
+  const couleurs = ['var(--marine)', 'var(--eau)', 'var(--orange)', 'var(--violet)', 'var(--vert-3)'];
+  const formats = (Le.formats || []).filter((f) => num(f.n));
+  const part = num(Le.parus) && num(Le.lusParus) ? Math.max(1, Math.round(num(Le.parus) / num(Le.lusParus))) : 0;
+  ecran('Golfe de Gascogne', 'e-lecture', `
+    ${motif}
+    <div class="a">
+      ${T(['Tu as dévoré', 'l’actu'])}
+      <p class="gros m2 r" style="--d:.3"><span data-compte="${num(Le.lectures)}">${num(Le.lectures)}</span><small>${pluriel(Le.lectures, 'lecture', 'lectures')}</small></p>
+    </div>
+    <div class="b r" style="--d:.5">
+      <ul class="faits">
+        <li><span class="n">${num(Le.articles)}</span><span class="q">articles différents, du portrait au décryptage météo</span></li>
+        ${num(Le.minutes) ? `<li><span class="n">${esc(duree(Le.minutes))}</span><span class="q">de lecture, en additionnant la durée de chaque article</span></li>` : ''}
+        ${part ? `<li><span class="n">1 sur ${part}</span><span class="q">des ${nf(Le.parus)} articles parus depuis ton arrivée</span></li>` : ''}
+        ${num(Le.apresMinuit) > 4 ? `<li><span class="n">${num(Le.apresMinuit)}</span><span class="q">lectures après minuit, à la frontale</span></li>` : ''}
+      </ul>
+      ${formats.length > 1 ? `<div class="formats m2" aria-hidden="true">${formats.map((f, i) => `<i style="--n:${num(f.n)};--c:${couleurs[i % 5]};--i:${i}"></i>`).join('')}</div>
+      <p class="legende legende--formats m1">${formats.map((f, i) => `<span style="--c:${couleurs[i % 5]}">${esc(f.nom)} <b>${num(f.n)}</b></span>`).join('')}</p>` : ''}
+    </div>`);
+}
+
+if (!LEGER && (Le.sujets || []).length >= 3) {
+  const s = Le.sujets.slice(0, 5), max = Math.max(1, ...s.map((x) => num(x.n))), tailles = [1, .84, .72, .62, .54];
+  const marins = (Le.marins || []).slice(0, 4);
+  ecran('Cap Finisterre', 'e-sujets', `
+    ${motif}
+    <div class="a">
+      ${T(['Tes sujets', 'de prédilection'])}
+      <ol class="sujets m3">${s.map((x, i) => `<li class="r" style="--d:${.3 + i * .08};--i:${i};--w:${Math.round(42 + 58 * num(x.n) / max)};--s:${tailles[i]}"><span class="nom">${esc(x.nom)}</span><span class="nb">${num(x.n)} ${pluriel(x.n, 'article', 'articles')}</span></li>`).join('')}</ol>
+    </div>
+    ${marins.length ? `<div class="b r" style="--d:.8"><p class="fin">Les marins dont tu as le plus suivi l’actu</p>
+      <div class="marins m1">${marins.map((m) => `<figure><img src="${photo(m.photo, 180, 180, 't')}" alt=""><figcaption>${esc(nom(m))}<small>${num(m.articles)} ${pluriel(m.articles, 'article', 'articles')}</small></figcaption></figure>`).join('')}</div></div>` : ''}`);
+}
+
+if (!LEGER && Le.plusRelu && url(Le.plusRelu.couverture)) {
+  const a = Le.plusRelu, p = Le.premiereLecture, relu = num(a.fois) > 1;
+  ecran('Les Açores', 'e-photo e-article', `
+    <div class="photo" aria-hidden="true"><img src="${photo(a.couverture, 1400, 1000)}" alt=""></div>
+    <div class="a">
+      <p class="r"><span class="tampon">${relu ? `${num(a.fois)} fois` : 'Ton article'}<small>${relu ? 'lu et relu' : 'de la saison'}</small></span></p>
+      <p class="fin m3 r" style="--d:.2">${relu ? 'L’article que tu as le plus relu' : 'L’article que tu as lu'}${num(a.minutes) ? `, ${num(a.minutes)} min de lecture` : ''}</p>
+      <p class="titre-article m1 r" style="--d:.3">«&nbsp;${esc(a.titre)}&nbsp;»</p>
+    </div>
+    <div class="b">
+      ${p && p.titre && p.titre !== a.titre ? `<div class="premiere r" style="--d:.5"><img src="${photo(p.couverture, 160, 160)}" alt=""><p><b>Ta toute première lecture</b>le ${dateH(p.le)} à ${num(p.heure)}&nbsp;h&nbsp;${String(num(p.minute)).padStart(2, '0')}, «&nbsp;${esc(p.titre)}&nbsp;»</p></div>` : ''}
+    </div>`);
+}
+
+if (!LEGER && (Sk.plusVus || []).length) {
+  const cf = Sk.classeFavorite, deLaClasse = cf && (cf.marins || []).length > 0;
+  const liste = deLaClasse ? cf.marins : Sk.plusVus, un = liste[0], tete = Sk.plusVus[0];
+  const ailleurs = deLaClasse && tete && tete.classe !== cf.classe;
+  ecran('Les alizés', 'e-photo e-classe', `
+    <div class="photo" aria-hidden="true"><img src="${photo(un.bateauPhoto || un.couverture, 1400, 1000)}" alt=""></div>
+    ${cf && url(cf.fanion) ? `<img class="fanion" src="${dessin(cf.fanion, 300)}" alt="${esc(cf.classe)}">` : ''}
+    ${un.bateau ? `<p class="credit r" style="--d:1">${esc(un.bateau)}, le bateau ${esc(de(nom(un)))}</p>` : ''}
+    <div class="a">
+      ${T(['Ta classe', 'de cœur'])}
+      ${cf ? `<p class="dit m2 r" style="--d:.4"><b>${num(cf.fiches)} fiches de ${esc(cf.classe)}</b> ouvertes, sur ${nf(Sk.fichesVues)} fiches consultées et <b>${num(Sk.distincts)} marins différents</b>.</p>` : ''}
+      <p class="fin m3 r" style="--d:.55">${deLaClasse ? `Tes ${esc(cf.classe)} les plus consultés` : 'Ceux que tu es allé voir le plus souvent'}</p>
+      <ol class="podium m1">${liste.slice(0, 3).map((s, i) => `<li class="r" style="--d:${.6 + i * .1};--c:${/^#[0-9a-f]{6}$/i.test(s.couleur) ? s.couleur : 'var(--eau)'}"><img src="${photo(s.photo, 140, 140, 't')}" alt=""><span class="qui">${esc(nom(s))}<small>${esc(s.classe)}${s.bateau ? ', ' + esc(s.bateau) : ''}</small></span><span class="fois">${num(s.vues)} <small>fois</small></span></li>`).join('')}</ol>
+      ${ailleurs ? `<p class="fin m2 r" style="--d:.95">Et toutes classes confondues, <b>${esc(nom(tete))}</b> (${esc(tete.classe)}) reste ton marin le plus consulté, ${num(tete.vues)} fois.</p>` : ''}
+    </div>`);
+}
+
+ecranVainqueurs();
+
+if (Sk.prefere || favs.length) {
+  const p = Sk.prefere, e = p ? etat(p) : '';
+  const verdict = { vainqueur: `Vainqueur en ${esc(p && p.classe)}. Tu avais vu juste.`, arrive: `${p && p.resultat ? num(p.resultat.rang) : ''}e en ${esc(p && p.classe)} à Pointe-à-Pitre. Belle traversée.`, abandon: 'La mer en a décidé autrement, avec un abandon. Ton soutien, lui, n’a jamais faibli.', mer: 'Encore en mer, cap sur Pointe-à-Pitre.', inconnu: '' }[e] || '';
+  const couleur = { vainqueur: 'var(--jaune)', arrive: 'var(--eau-2)', abandon: 'rgba(255,255,255,.4)', mer: 'var(--ciel)', inconnu: 'rgba(255,255,255,.4)' };
+  const sort = (s) => { const x = etat(s); return x === 'vainqueur' ? `vainqueur en ${s.classe}` : x === 'arrive' ? `${num(s.resultat.rang)}e en ${s.classe}` : x === 'abandon' ? `abandon en ${s.classe}` : x === 'mer' ? 'encore en mer' : s.classe; };
+  const marque = (s) => { const x = etat(s); return x === 'vainqueur' ? '1' : x === 'arrive' ? num(s.resultat.rang) : x === 'abandon' ? '×' : '…'; };
+  const bilan = [compte('arrive') + compte('vainqueur') ? `<b>${compte('arrive') + compte('vainqueur')}</b> ${pluriel(compte('arrive') + compte('vainqueur'), 'est arrivé', 'sont arrivés')} à Pointe-à-Pitre${compte('vainqueur') ? `, dont <b>${compte('vainqueur')} ${pluriel(compte('vainqueur'), 'vainqueur', 'vainqueurs')}</b>` : ''}` : '', compte('abandon') ? `<b>${compte('abandon')}</b> ${pluriel(compte('abandon'), 'a abandonné', 'ont abandonné')}` : '', compte('mer') ? `<b>${compte('mer')}</b> ${pluriel(compte('mer'), 'est encore en mer', 'sont encore en mer')}` : ''].filter(Boolean).join('. ');
+  const enLignes = LEGER && !p && favs.length > 0 && favs.length <= 5;
+  const rangH = (s) => { const x = etat(s); return x === 'vainqueur' ? '1<sup>er</sup>' : x === 'arrive' ? `${num(s.resultat.rang)}<sup>e</sup>` : x === 'abandon' ? '×' : '…'; };
+  const phrase = (s) => { const t = sort(s); return esc(t.charAt(0).toUpperCase() + t.slice(1)); };
+  if (enLignes) ecran('Tropique du Cancer', 'e-prefere e-suivis', `
+    ${motif}
+    <div class="a">
+      ${T([favs.length > 1 ? 'Tes skippers' : 'Ton skipper', '<span class="or">à l’arrivée</span>'])}
+      <ul class="suivis m3">${favs.map((s, k) => `<li class="${etat(s) === 'abandon' ? 'abd' : ''}" style="--c:${couleur[etat(s)]};--i:${k}"><img src="${photo(s.photo, 140, 140, 't')}" alt=""><p><b>${esc(nom(s))}</b><small>${phrase(s)}</small></p><em>${rangH(s)}</em></li>`).join('')}</ul>
+      ${bilan ? `<p class="dit bilan m2 r" style="--d:.85">${bilan}.</p>` : ''}
+    </div>`);
+  else ecran('Tropique du Cancer', 'e-prefere', `
+    ${motif}
+    <div class="a">
+      ${p ? `<div class="elu"><div class="voile"><img src="${photo(p.portrait || p.photo, 560, 672, 't')}" alt=""></div>
+        <div class="elu-txt"><p class="fin r" style="--d:.2">Ton vote du skipper préféré est allé à</p><div class="m1">${T([esc(propre(p.prenom)), esc(propre(p.nom))])}</div><p class="dit m2 r" style="--d:.5">${verdict}</p></div></div>` : T(['Tes skippers', 'favoris'])}
+    </div>
+    ${favs.length ? `<div class="c" data-parle>
+      <p class="fin parole r" style="--d:.65">Tes ${favs.length} skippers favoris, et leur place à l’arrivée</p>
+      <p class="favoris m1 r" style="--d:.75">${favs.slice(0, 14).map((s, k) => `<span class="${etat(s) === 'abandon' ? 'abd' : ''}" style="--c:${couleur[etat(s)]};--i:${k}" data-info="${esc(nom(s) + ', ' + sort(s))}" tabindex="0" role="button"><img src="${photo(s.photo, 124, 124, 't')}" alt="${esc(nom(s))}"><em>${marque(s)}</em></span>`).join('')}</p>
+      <p class="dit bilan m2 r" style="--d:.85">${bilan}.</p>
+    </div>` : ''}`);
+}
+
+if ((D.badges || []).length) {
+  const dates = D.badges.filter((b) => b.le), dernier = dates[dates.length - 1], reste = Math.max(0, num(D.badgesTotal) - D.badges.length);
+  const vedette = dernier || D.badges[D.badges.length - 1], autres = D.badges.filter((b) => b !== vedette);
+  const carteBadge = (b) => b.nom + (b.le ? ', décroché le ' + date(b.le) : '');
+  ecran('Tête à l’Anglais', 'e-badges', `
+    ${motif}
+    <div class="a">
+      ${T([`<span class="or">${D.badges.length}</span> ${pluriel(D.badges.length, 'badge', 'badges')}`, `<span class="ns">sur ${num(D.badgesTotal)}</span>`])}
+      <p class="dit m2 r" style="--d:.4">${reste === 0 ? 'La collection complète. Chapeau.' : reste <= 2 ? 'La collection presque complète.' : 'Une belle collection.'}${dernier ? ` En grand, le dernier décroché, <b>${esc(dernier.nom)}</b>, le ${dateH(dernier.le)}.` : ''}</p>
+    </div>
+    <div class="b" data-parle><p class="fin parole r" style="--d:.6">Touche un badge pour voir son nom.</p><div class="collection m1"><img class="vedette" src="${dessin(vedette.image, 400)}" alt="${esc(vedette.nom)}" data-info="${esc(carteBadge(vedette))}" tabindex="0" role="button" style="--i:0">${autres.map((b, i) => `<img src="${dessin(b.image, 200)}" alt="${esc(b.nom)}" data-info="${esc(carteBadge(b))}" tabindex="0" role="button" style="--i:${i + 1}">`).join('')}${Array.from({ length: Math.min(reste, 4) }, (_, k) => `<span class="mystere" style="--i:${D.badges.length + k}" data-info="Un badge resté mystère" tabindex="0" role="button">?</span>`).join('')}</div></div>`);
+}
+
+{
+  const j = D.jeux || {}, tuiles = [];
+  const oeuf = ((D.badges || []).find((b) => b.cle === 'chasse-tymal') || {}).image;
+  const coeur = '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>';
+  const picto = (d, classe) => `<svg class="picto${classe ? ' ' + classe : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const court = (min) => { const m = num(min); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); };
+  const tuile = (cle, chiffre, texte, vis) => tuiles.push(`<li class="tuile t-${cle}" style="--i:${tuiles.length}"><div class="vis" aria-hidden="true">${vis}</div><p class="n">${chiffre}</p><p class="q">${texte}</p></li>`);
+  if (num(j.chasse)) tuile('chasse', `${num(j.chasse)}/4`, 'TyMAL débusqués dans la chasse au trésor du site', url(oeuf) ? Array.from({ length: Math.min(4, num(j.chasse)) }, (_, k) => `<img class="oeuf" style="--k:${k}" src="${dessin(oeuf, 120)}" alt="">`).join('') : '');
+  if (j.photo && (j.photo.etoile || num(j.photo.coeurs))) tuile('photo', num(j.photo.coeurs), `${pluriel(j.photo.coeurs, 'cœur donné', 'cœurs donnés')} au Challenge photo${j.photo.etoile ? ', et ton étoile de juré' : ''}`, Array.from({ length: Math.min(6, num(j.photo.coeurs)) }, (_, k) => `<svg class="coeur" style="--k:${k}" viewBox="0 0 24 24">${coeur}</svg>`).join('') + (j.photo.etoile ? '<svg class="etoile" style="--k:7" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>' : ''));
+  if (j.justeTemps && j.justeTemps.meilleur) tuile('chrono', court(j.justeTemps.meilleur.ecartMin), `d’écart sur ton meilleur prono du Juste Temps, celui des ${esc(j.justeTemps.meilleur.classe)}`, picto('<line x1="10" x2="14" y1="2" y2="2"/><circle cx="12" cy="14" r="8"/><line class="aiguille" x1="12" x2="12" y1="14" y2="9"/>', 'chrono'));
+  if (j.roue && num(j.roue.tours)) { const lot = (j.roue.lots || []).some((l) => !/retente/i.test(l)); tuile('roue', lot ? 'Gagné' : 'Joué', lot ? 'un lot au jeu de la roue' : 'au jeu de la roue, pour tenter ta chance', '<span class="roue"></span>'); }
+  if (num(Co.top50)) tuile('top', 'Top 50', 'tu finis dans le top 50 de La légende du Rhum', picto('<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/>'));
+  if (j.mobilite && num(j.mobilite.trajets)) tuile('mob', num(j.mobilite.trajets), `${pluriel(j.mobilite.trajets, 'trajet déclaré', 'trajets déclarés')} au Challenge Mobilité${j.mobilite.mode ? ', en ' + esc(j.mobilite.mode) : ''}`, picto('<path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/>'));
+  if (tuiles.length) ecran('Bouée de Basse-Terre', 'e-jeux', `
+    ${motif}
+    <div class="a">
+      ${T(['Tu as joué', 'le jeu'])}
+      <ul class="tuiles m3${tuiles.length <= 3 ? ' peu' : ''}">${tuiles.join('')}</ul>
+    </div><div class="b${tuiles.length > 3 ? ' discret' : ''}"><img class="tymal" src="${TY('heureux')}" alt=""></div>`);
+}
+
+if (!LEGER) {
+  const PHRASES = {
+    'Curieux': 'Tu poses un premier pied sur le pont. Bienvenue dans l’aventure !',
+    'Suiveur': 'Tu prends tes marques à bord. La course commence à te passionner.',
+    'Supporter': 'Tu as tes skippers favoris. Tu vibres à chaque mille parcouru.',
+    'Fan': 'Tu suis la course au rythme des marées, jour après jour.',
+    'Inconditionnel': 'Tu ne lâches pas la barre. Chaque classement, chaque rebondissement compte.',
+    'Passionné': 'Les trajectoires, les stratégies et les classements n’ont presque plus de secrets pour toi.',
+    'Légende': 'Tu maîtrises le routage, tu connais chaque skipper. La Route du Rhum, c’est ton terrain de jeu.'
+  };
+  const paliers = (D.paliers || []).slice(0, 7), ici = Math.max(0, paliers.findIndex((x) => x.nom === D.palier)), p = paliers[ici];
+  if (p) {
+    const sommet = ici === paliers.length - 1, faits = [];
+    if (p.le) {
+      const quand = new Date(p.le), partie = (o, type) => (new Intl.DateTimeFormat('fr-FR', Object.assign({ timeZone: 'Europe/Paris' }, o)).formatToParts(quand).find((x) => x.type === type) || {}).value;
+      const h = num(partie({ hour: 'numeric', hourCycle: 'h23' }, 'hour')), mn = String(num(partie({ minute: 'numeric' }, 'minute'))).padStart(2, '0');
+      const cle = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(quand);
+      const ecart = Math.round((Date.parse(cle + 'T12:00:00Z') - Date.parse(DEPART + 'T12:00:00Z')) / 86400000);
+      const moment = ecart > 0 ? (cle <= '2026-11-15' ? 'en pleine course' : `${ecart} jours après le départ`) : ecart === 0 ? 'le jour du départ' : cle >= VILLAGE ? 'pendant le village de Saint-Malo' : `${-ecart} jours avant le départ`;
+      faits.push(`<li><span class="n">${dateH(p.le, { month: 'short' })}</span><span class="q">tu passes ${esc(D.palier)} ${moment}${h < 5 ? `, à ${h}&nbsp;h&nbsp;${mn}, en plein quart de nuit` : ''}</span></li>`);
+    }
+    const part = num(Co.auPalier) && MEMBRES ? num(Co.auPalier) / MEMBRES : 0, rare = part > 0 && part <= .25;
+    if (rare) faits.push(`<li><span class="n">${nf(Co.auPalier)}</span><span class="q">${pluriel(Co.auPalier, 'fan', 'fans')} sur ${nf(MEMBRES)} ${pluriel(Co.auPalier, 'est monté', 'sont montés')} ${sommet ? 'jusqu’au dernier des sept paliers' : 'aussi haut'}</span></li>`);
+    else faits.push(`<li><span class="n">${num(Pr.jours)}</span><span class="q">${pluriel(Pr.jours, 'jour', 'jours')} à bord, ce qui fait le plus grimper d’un palier à l’autre</span></li>`);
+    const hero = url(p.image) ? dessin(p.image, 640) : TY('clin');
+    ecran('Canal des Saintes', 'e-palier', `
+      ${motif}
+      <div class="a">
+        <p class="fin r">Tu termines l’édition au palier</p>
+        <div class="m1" style="--n:${Math.max(5, [...String(D.palier)].length)}">${T([esc(D.palier)])}</div>
+        ${PHRASES[D.palier] ? `<p class="dit m2 r" style="--d:.35">${esc(PHRASES[D.palier])}</p>` : ''}
+      </div>
+      <div class="h" style="--ds:${(1.2 + ici * .11).toFixed(2)}s"><div class="sacre"><span class="rayons" aria-hidden="true"></span><img src="${hero}" alt="TyMAL, palier ${esc(D.palier)}"></div></div>
+      <div class="c r" style="--d:.3">
+        <ul class="faits">${faits.join('')}</ul>
+        ${rare ? `<p class="fin porte m2 r" style="--d:.9">Porté par ${num(Pr.jours)} ${pluriel(Pr.jours, 'jour', 'jours')} à bord, ${num(Le.articles)} ${pluriel(Le.articles, 'article lu', 'articles lus')} et ${D.badges.length} ${pluriel(D.badges.length, 'badge', 'badges')}.</p>` : ''}
+      </div>
+      <div class="b"><div class="montee" role="img" aria-label="Les sept paliers, le tien est ${esc(D.palier)}">${paliers.map((x, k) => `<div class="marche${k === ici ? ' ici' : k > ici ? ' apres' : ''}" style="--i:${k}">${url(x.image) ? `<img src="${dessin(x.image, 180)}" alt="">` : ''}<i></i><b>${esc(x.nom)}</b></div>`).join('')}</div></div>`);
+  }
+}
+
+ecranFans();
+
+if (!LEGER) {
+  const total = MEMBRES, rang = Math.max(1, num(Co.rang)), devant = rang - 1, derriere = Math.max(0, total - rang);
+  const RANGEES = [1, 2, 3, 4, 5, 6, 6, 7], NBV = 34;
+  const moi = total ? (rang <= 13 ? devant : Math.min(NBV - 2, Math.max(13, Math.round(devant / total * (NBV - 1))))) : 0;
+  let voiliers = '', k = 0;
+  RANGEES.forEach((nb, r) => {
+    for (let c = 0; c < nb; c++, k++) {
+      const x = 90 - r * 8.6 + (c - (nb - 1) / 2) * 6.6 + ((k * 37) % 5 - 2) * .5, y = 9 + r * 8 + (c - (nb - 1) / 2) * 4.6 + ((k * 53) % 5 - 2) * .4;
+      voiliers += k === moi
+        ? `<g class="vo toi" style="--k:${k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="bouge"><circle class="halo" r="7.6"/><use href="#voilier" x="-5.6" y="-6" width="11.2" height="11.2"/></g><g class="fanion" transform="translate(${x > 70 ? -19 : 7} -7)"><rect width="12" height="5.6" rx="1"/><text x="6" y="4">Toi</text></g></g>`
+        : `<g class="vo ${k < moi ? 'devant' : 'derriere'}" style="--k:${k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="bouge"><use href="#voilier" x="-3.4" y="-3.6" width="6.8" height="6.8"/></g></g>`;
+    }
+  });
+  const palette = ['#16355D', '#fff', '#5DBFC0', '#7894F7', '#FCF150', '#9EF4FD'];
+  let confettis = '';
+  for (let c = 0; c < 34; c++) confettis += `<i style="--x:${(c * 37 + 11) % 100};--w:${10 + (c * 7) % 12}px;--c:${palette[c % 6]};--t:${(2.4 + (c % 5) * .35).toFixed(2)}s;--d:${(.9 + (c % 9) * .11).toFixed(2)}s;--r:${(c % 2 ? 1 : -1) * (300 + (c * 53) % 400)}deg"></i>`;
+  ecran('Pointe-à-Pitre', 'e-rang', `
+    ${motif}${POURCENT <= 10 ? `<div class="confettis" aria-hidden="true">${confettis}</div>` : ''}
+    <div class="a">
+      ${T(['Ta place', 'parmi les fans'])}
+      <p class="gros m2 r" style="--d:.3"><span data-compte="${rang}">${nf(rang)}</span><sup>${rang === 1 ? 'er' : 'e'}</sup></p>
+      <p class="dit m1 r" style="--d:.45">sur <b>${nf(total)} fans</b> de l’Espace Rhum</p>
+      ${POURCENT && POURCENT <= 50 ? `<p class="m2 r" style="--d:.55"><span class="top">Top ${POURCENT}&nbsp;%</span></p>` : ''}
+    </div>
+    ${total ? `<div class="b r" style="--d:.25"><div class="flotte">
+      <svg viewBox="0 0 100 80" role="img" aria-label="${devant ? nf(devant) + ' ' + pluriel(devant, 'fan', 'fans') + ' devant toi' : 'Personne devant toi'}, ${nf(derriere)} dans ton sillage">
+        <defs><symbol id="voilier" viewBox="0 0 10 10" overflow="visible"><path fill="currentColor" d="M5.3 0 9 7H5.3Z"/><path fill="currentColor" opacity=".72" d="M4.3 2.2V7H1.1Z"/><path fill="currentColor" d="M0 8h10L8.4 10H1.6Z"/></symbol></defs>
+        ${voiliers}
+      </svg>
+      <p class="nb devant-nb">${devant ? `<b>${nf(devant)}</b>${pluriel(devant, 'fan', 'fans')} devant toi` : '<b>0</b>personne devant toi'}</p>
+      <p class="nb sillage-nb"><b>${nf(derriere)}</b>dans ton sillage</p>
+    </div></div>` : ''}`);
+}
+
+if (!LEGER) ecran('Le ponton d’honneur', 'e-carte', `
+  ${motif}
+  <div class="a">
+    ${T(['Ta carte', 'de fan'])}
+    <p class="dit m2 r" style="--d:.4">Une image à ton nom, au format story, pour partager ton Wrapped Route du Rhum.</p>
+  </div>
+  <div class="c">
+    <div class="boutons r" style="--d:.55"><button class="bouton" id="partager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>Partager ma carte</button><button class="bouton bouton--creux" id="enregistrer">Enregistrer l’image</button></div>
+    <p class="fin m1 aide-story">Pour une story Instagram, touche « Partager ma carte » puis « Enregistrer l’image ».</p>
+    <p class="fin m1" id="retour-partage" aria-live="polite"></p>
+  </div>
+  <div class="b"><div class="apercu"><canvas id="carte" width="1080" height="1920" aria-label="Ta carte de fan"></canvas></div></div>`);
+
+{
+  const rec = (COURSE && COURSE.record) || {}, affiche = REG.lot === true ? photo(rec.visuel, 600, 800) : '';
+  ecran('À quai', 'e-merci', `
+  ${motif}
+  <div class="a">
+    ${T(['Merci d’avoir', 'fait la route', 'avec nous'])}
+    ${AVIS ? '' : '<p class="dit m2 r" style="--d:.5">Rendez-vous en 2030 pour la prochaine Route du Rhum.</p>'}${AVIS ? `<p class="dit m2 r" style="--d:.5">Dis-nous en trois minutes ce que tu as pensé de l’Espace Rhum${affiche ? `, et tente de gagner <b>une affiche officielle dédicacée par ${esc(nom(rec))}</b>, vainqueur 2026 et nouveau détenteur du record` : '. Ton avis prépare la prochaine édition'}.</p>` : ''}
+    <div class="boutons m3 r" style="--d:.65">${AVIS ? `<a class="bouton" href="../avis/#${esc(LIEN)}">Je donne mon avis</a>` : ''}<button class="bouton bouton--creux" data-aller="0">Revoir mon Wrapped</button></div>
+    ${AVIS ? `<p class="fin m2 r" style="--d:.8">Le questionnaire reste ouvert jusqu’au ${exposant(date(REG.avisFin))}.<span class="suite"> Rendez-vous en 2030 pour la prochaine Route du Rhum.</span></p>` : ''}
+  </div>
+  <div class="b">${affiche ? `<figure class="affiche"><img src="${affiche}" alt="L’affiche officielle du vainqueur, ${esc(nom(rec))}"><figcaption>À gagner</figcaption></figure>` : `<img class="tymal" src="${TY('banderole')}" alt="">`}</div>`);
+}
+const scene = document.getElementById('scene'), cont = document.getElementById('ecrans');
+cont.innerHTML = E.map((e, i) => `<section class="ecran ${e.classe}" aria-label="${esc(e.etape)}, pointage ${i + 1} sur ${E.length}" aria-hidden="true">${e.html}</section>`).join('');
+const secs = [...cont.children];
+const N = E.length, pos = (i) => (N === 1 ? 0 : (i / (N - 1)) * 100);
+const fleche = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const route = document.getElementById('route');
+route.innerHTML = `<button class="fl" data-sens="-1" aria-label="Pointage précédent">${fleche('m15 18-6-6 6-6')}</button>
+  <div class="voie"><div class="rail"><span class="trait"></span><span class="fait"></span>${E.map((e, i) => `<button class="pt" style="--x:${pos(i)}" data-aller="${i}" data-nom="${esc(e.etape)}" aria-label="${esc(e.etape)}"></button>`).join('')}
+  <span class="bateau" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.5 2 L20 16 H12.5 Z" fill="currentColor"/><path d="M10.5 6 L10.5 16 H4.5 Z" fill="currentColor" opacity=".7"/><path d="M3 18 H21 L18 22 H6 Z" fill="currentColor"/></svg></span>
+  <span class="etape" id="etape" aria-live="polite"></span></div></div>
+  <button class="fl" data-sens="1" aria-label="Pointage suivant">${fleche('m9 18 6-6-6-6')}</button>`;
+
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animer(sec) {
+  sec.querySelectorAll('[data-compte]').forEach((el) => {
+    const fin = num(el.dataset.compte);
+    if (calme) { el.textContent = nf(fin); return; }
+    el.textContent = '0';
+    const t0 = performance.now() + 550, d = 1300;
+    const pas = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / d)); el.textContent = nf(Math.round(fin * (1 - Math.pow(1 - k, 4)))); if (k < 1 && sec.classList.contains('actif')) requestAnimationFrame(pas); else el.textContent = nf(fin); };
+    requestAnimationFrame(pas);
+  });
+  if (sec.querySelector('#carte')) dessinerCarte();
+}
+
+let i = -1, occupe = false;
+const houle = document.getElementById('houle');
+const charger = (k) => {
+  const s = secs[k];
+  if (!s) return;
+  s.querySelectorAll('.cliche img[data-src]').forEach((im) => {
+    const fini = () => im.parentNode.classList.add('pret');
+    im.addEventListener('load', fini, { once: true });
+    im.src = im.dataset.src; im.removeAttribute('data-src');
+    if (im.complete && im.naturalWidth) fini();
+  });
+};
+function poser(n) {
+  secs.forEach((s, k) => { s.classList.toggle('actif', k === n); s.setAttribute('aria-hidden', k === n ? 'false' : 'true'); });
+  i = n;
+  [n, n + 1].forEach(charger);
+  const sec = secs[n], st = getComputedStyle(sec);
+  scene.style.setProperty('--chrome', st.color);
+  scene.style.setProperty('--fond-actif', st.backgroundColor);
+  route.style.setProperty('--p', pos(n));
+  route.querySelectorAll('.pt').forEach((p, k) => p.classList.toggle('vu', k <= n));
+  document.getElementById('etape').textContent = E[n].etape;
+  document.getElementById('compteur').textContent = (n + 1) + ' / ' + N;
+  document.querySelectorAll('[data-parle]').forEach((zone) => { if (typeof taire === 'function') taire(zone); });
+  document.getElementById('astuce').classList.toggle('vue', n === 1 && !matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches);
+  route.querySelectorAll('.fl').forEach((b) => { b.disabled = Number(b.dataset.sens) < 0 ? n === 0 : n === N - 1; });
+  document.querySelector('meta[name=theme-color]').setAttribute('content', st.backgroundColor);
+  history.replaceState(null, '', '?' + new URLSearchParams(Object.assign(Object.fromEntries(P), { ecran: n + 1 })).toString() + location.hash);
+  animer(sec);
+}
+const l1 = document.getElementById('lisere1'), l2 = document.getElementById('lisere2');
+const DOUX = 'cubic-bezier(.76, 0, .2, 1)';
+const LENT = Math.max(1, Math.min(20, num(P.get('ralenti')) || 1));
+const clarte = (c) => { const v = (String(c).match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map((x) => { const k = Number(x) / 255; return k <= .03928 ? k / 12.92 : Math.pow((k + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const contraste = (a, b) => { const x = clarte(a), y = clarte(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+let couper = null, repos = 0;
+function aller(n) {
+  n = Math.max(0, Math.min(N - 1, n));
+  if (occupe && couper) couper();
+  if (n === i || occupe) return;
+  if (i < 0 || calme) { poser(n); return; }
+  occupe = true;
+  const de = secs[i], vers = secs[n], sens = n > i ? 1 : -1;
+  const cible = getComputedStyle(vers), fond = cible.backgroundColor, encre = cible.color;
+  l1.style.background = cible.getPropertyValue('--accent').trim() || '#5DBFC0';
+  const accent = getComputedStyle(l1).backgroundColor;
+  const texte = contraste(accent, encre) >= contraste(accent, fond) ? encre : fond;
+  const R = scene.getBoundingClientRect(), anims = [], minuteries = [];
+  const montrer = (el, couleur) => { el.style.background = couleur; el.style.visibility = 'visible'; };
+  const jouer = (el, images, options) => { const a = el.animate(images, Object.assign({ fill: 'both', easing: DOUX }, options)); anims.push(a); return a; };
+  const plusTard = (quoi, ms) => minuteries.push(setTimeout(quoi, ms));
+  const nettoyer = () => {
+    anims.forEach((a) => a.cancel());
+    de.classList.remove('sort');
+    [l1, l2].forEach((l) => { l.style.cssText = ''; l.className = 'biseau'; l.innerHTML = ''; });
+    vers.classList.remove('balaye'); vers.style.cssText = '';
+    occupe = false; couper = null;
+    repos = performance.now() + 350;
+  };
+  couper = () => { minuteries.forEach(clearTimeout); if (i !== n) poser(n); nettoyer(); };
+  const finir = (duree) => plusTard(nettoyer, duree + 40);
+
+  if (i === 0 && n === 1) {
+    const T = 1450 * LENT;
+    l1.style.cssText = '';
+    document.getElementById('houle-corps').setAttribute('fill', fond);
+    document.getElementById('houle-ecume').setAttribute('fill', accent);
+    jouer(houle, [{ transform: 'translateY(101vh)' }, { transform: 'translateY(-201vh)' }], { duration: T, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'none' });
+    plusTard(() => poser(n), T * .49);
+    return finir(T);
+  }
+  de.classList.add('sort');
+
+  const s = Math.min(48, 21 * R.height / R.width), b = Math.max(4, 2200 / R.width), m = 2 * b + 1, course = 100 + 2 * m + s;
+  const biais = (p, d) => { const bas = sens > 0 ? 100 + m - course * p - d : -s - m + course * p + d, haut = bas + s; return sens > 0 ? `polygon(${haut}% 0, 300% 0, 300% 100%, ${bas}% 100%)` : `polygon(-200% 0, ${haut}% 0, ${bas}% 100%, -200% 100%)`; };
+  const coupe = (el, d, options) => jouer(el, [{ clipPath: biais(0, d) }, { clipPath: biais(1, d) }], options);
+
+  if (sens < 0) {
+    const T = 900 * LENT;
+    montrer(l2, texte); montrer(l1, accent);
+    poser(n);
+    coupe(l2, 2 * b, { duration: T * .86 }); coupe(l1, b, { duration: T * .9, delay: T * .05 }); coupe(vers, 0, { duration: T * .88, delay: T * .12 });
+    jouer(de, [{ transform: 'none' }, { transform: 'translateX(5%)' }], { duration: T });
+    return finir(T);
+  }
+
+  if (vers.classList.contains('e-quart') && window.CSS && CSS.registerProperty) {
+    const T = 1500 * LENT;
+    poser(n);
+    const svg = vers.querySelector('.phare svg'), q = svg ? svg.getBoundingClientRect() : R;
+    const ou = `${(q.left + q.width / 2 - R.left).toFixed(1)}px ${(q.top + q.height / 2 - R.top).toFixed(1)}px`;
+    const masque = `conic-gradient(from 0deg at ${ou}, #000 var(--balai), transparent var(--balai))`;
+    vers.style.webkitMaskImage = masque; vers.style.maskImage = masque;
+    montrer(l1, `conic-gradient(from 0deg at ${ou}, transparent var(--balai), rgba(252, 241, 80, .95) var(--balai), rgba(252, 241, 80, 0) calc(var(--balai) + 46deg), transparent 0)`);
+    [vers, l1].forEach((el) => { el.style.setProperty('--tb', T + 'ms'); el.classList.add('balaye'); });
+    return finir(T);
+  }
+
+  const iris = (x, y, T, anneaux) => {
+    const rayon = Math.hypot(Math.max(x, R.width - x), Math.max(y, R.height - y)) + 30, ou = ` at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
+    const cercle = (el, options) => jouer(el, [{ clipPath: 'circle(0px' + ou }, { clipPath: 'circle(' + rayon.toFixed(0) + 'px' + ou }], options);
+    poser(n);
+    montrer(l2, anneaux[1]); cercle(l2, { duration: T * .8 });
+    montrer(l1, anneaux[0]); cercle(l1, { duration: T * .84, delay: T * .08 });
+    cercle(vers, { duration: T * .8, delay: T * .2 });
+    return finir(T);
+  };
+  if (vers.classList.contains('e-article')) {
+    const rail = route.querySelector('.rail').getBoundingClientRect();
+    return iris(rail.left - R.left + rail.width * pos(n) / 100, rail.top - R.top, 1400 * LENT, [accent, texte]);
+  }
+  if (vers.classList.contains('e-palier')) return iris(R.width / 2, R.height * 1.04, 1750 * LENT, ['repeating-conic-gradient(from 0deg at 50% 104%, #F5BE41 0 7deg, #F19F39 7deg 14deg)', '#F19F39']);
+
+  const T = 1900 * LENT, mots = String(E[n].etape).split(/[\s]+/);
+  montrer(l2, texte); montrer(l1, accent);
+  l1.style.color = texte;
+  l1.innerHTML = `<span class="numero" aria-hidden="true">${n + 1}</span><div class="carton"><small>Pointage ${n + 1} sur ${N}</small><strong style="--n:${Math.max(6, ...mots.map((x) => [...x].length))}">${esc(E[n].etape).replace(/\S+-\S+/g, (m) => `<span class="lie">${m}</span>`)}</strong></div>`;
+  coupe(l2, 0, { duration: T * .27 });
+  coupe(l1, 0, { duration: T * .27, delay: T * .03 });
+  jouer(l1.querySelector('.carton'), [{ transform: 'translateX(12%)', opacity: 0 }, { transform: 'translateX(1.5%)', opacity: 1, offset: .24 }, { transform: 'translateX(-1.5%)', opacity: 1, offset: .7 }, { transform: 'translateX(-7%)', opacity: 1 }], { duration: T, easing: 'linear' });
+  jouer(l1.querySelector('.numero'), [{ transform: 'translateX(-16%)' }, { transform: 'translateX(8%)' }], { duration: T, easing: 'linear' });
+  jouer(de, [{ transform: 'none' }, { transform: 'translateX(-5%)' }], { duration: T * .32 });
+  plusTard(() => { poser(n); coupe(vers, 0, { duration: T * .34, delay: T * .06 }); }, T * .58);
+  return finir(T);
+}
+const ordi = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)');
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sens],[data-aller]');
+  if (b) { if (b.dataset.aller !== undefined) aller(Number(b.dataset.aller)); else aller(i + Number(b.dataset.sens)); return; }
+  if (ordi.matches || e.target.closest('a, button, canvas, [data-info]')) return;
+  const R = scene.getBoundingClientRect();
+  if (e.clientX < R.left || e.clientX > R.right || e.clientY < R.top || e.clientY > R.bottom) return;
+  if (!calme) { const o = document.createElement('span'); o.className = 'onde-tap'; o.style.left = (e.clientX - R.left) + 'px'; o.style.top = (e.clientY - R.top) + 'px'; o.addEventListener('animationend', () => o.remove()); scene.appendChild(o); }
+  aller(i + (e.clientX - R.left > R.width * .32 ? 1 : -1));
+});
+const dire = (el) => {
+  const zone = el.closest('[data-parle]'), ligne = zone && zone.querySelector('.parole');
+  if (!ligne) return;
+  if (ligne.dataset.defaut === undefined) ligne.dataset.defaut = ligne.textContent;
+  zone.querySelectorAll('.choisi').forEach((x) => x.classList.remove('choisi'));
+  el.classList.add('choisi');
+  ligne.textContent = el.dataset.info;
+};
+const taire = (zone) => { const ligne = zone.querySelector('.parole'); if (ligne && ligne.dataset.defaut !== undefined) ligne.textContent = ligne.dataset.defaut; zone.querySelectorAll('.choisi').forEach((x) => x.classList.remove('choisi')); };
+document.addEventListener('click', (e) => { const el = e.target.closest('[data-info]'); if (el) dire(el); });
+document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const el = e.target.closest && e.target.closest('[data-info]'); if (el) dire(el); });
+document.addEventListener('pointerout', (e) => { if (e.pointerType !== 'mouse') return; const zone = e.target.closest && e.target.closest('[data-parle]'); if (zone && !(e.relatedTarget && zone.contains(e.relatedTarget))) taire(zone); });
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-info]')) { e.preventDefault(); e.stopPropagation(); dire(e.target); } }, true);
+document.addEventListener('keydown', (e) => {
+  if (e.repeat) return;
+  const surBouton =e.key === ' ' && e.target && e.target.closest && e.target.closest('button,a');
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key) && !surBouton) { e.preventDefault(); aller(i + 1); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); aller(i - 1); }
+});
+if (!calme && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let mx = 0, my = 0, prevu = false;
+  addEventListener('pointermove', (e) => {
+    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+    if (prevu) return;
+    prevu = true;
+    requestAnimationFrame(() => { prevu = false; scene.style.setProperty('--mx', mx.toFixed(3)); scene.style.setProperty('--my', my.toFixed(3)); });
+  }, { passive: true });
+}
+const glisser = (sens) => { if (!occupe) aller(i + sens); };
+let cumul = 0, derniereImpulsion = 0, gesteServi = false;
+addEventListener('wheel', (e) => {
+  if (e.ctrlKey) return;
+  const t = performance.now(), silence = t - derniereImpulsion;
+  derniereImpulsion = t;
+  if (gesteServi) {
+    if (silence < 240 || occupe || t < repos) return;
+    gesteServi = false; cumul = 0;
+  }
+  if (occupe || t < repos) return;
+  if (silence > 300) cumul = 0;
+  cumul += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (Math.abs(cumul) < 40) return;
+  gesteServi = true;
+  glisser(cumul > 0 ? 1 : -1);
+  cumul = 0;
+}, { passive: true });
+let x0 = null, y0 = null;
+scene.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+scene.addEventListener('touchend', (e) => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+  if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)) glisser(dx < 0 ? 1 : -1);
+  else if (Math.abs(dy) > 60) glisser(dy < 0 ? 1 : -1);
+  x0 = null;
+});
+
+const image = (src) => new Promise((ok) => { if (!src) return ok(null); const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+let carteFaite = null;
+function dessinerCarte() {
+  if (carteFaite) return carteFaite;
+  carteFaite = (async () => {
+    const cv = document.getElementById('carte'), g = cv.getContext('2d');
+    try { await Promise.all([document.fonts.load('italic 100px Varien'), document.fonts.load('800 40px Montserrat'), document.fonts.load('600 40px Montserrat')]); } catch (e) { }
+    const cf = Sk.classeFavorite, pal = (D.paliers || []).find((x) => x.nom === D.palier), duPalier = !!(pal && url(pal.image));
+    const BANDE = [['saint-malo', .4], ['depart-flotte', .45], ['ultim-embruns', .5], ['arrivee-pavillon', .6]];
+    const [mo, ty, fa, ...ph] = await Promise.all([image('https://static.wixstatic.com/media/7bb303_a2fac4ae6e5f4029ad0212f1a403d7e8~mv2.png/v1/fit/w_1400,h_960,q_80,enc_auto/motif.png'), image(duPalier ? pal.image + '/v1/fit/w_600,h_600,q_90,enc_auto/tymal.png' : TY('guadeloupe')), image(cf && url(cf.fanion)), ...BANDE.map(([f]) => image(photoDe(f)))]);
+    const ajuster = (texte, style, police, taille, large) => { do { g.font = `${style} ${taille}px ${police}`; taille -= 2; } while (g.measureText(texte).width > large && taille > 24); };
+    g.fillStyle = '#16355D'; g.fillRect(0, 0, 1080, 1920);
+    if (mo) { g.save(); g.globalAlpha = .07; g.drawImage(mo, 300, -190, 1400, 960); g.restore(); }
+    g.fillStyle = '#fff'; g.font = '700 32px Montserrat'; g.fillText('Route du Rhum - Destination Guadeloupe', 80, 140);
+    g.fillStyle = '#FCF150'; ajuster('WRAPPED', 'italic', 'Varien', 160, 720); g.fillText('WRAPPED', 72, 304);
+    g.fillStyle = '#fff'; ajuster('ROUTE DU RHUM 2026', 'italic', 'Varien', 90, 720); g.fillText('ROUTE DU RHUM 2026', 74, 398);
+    g.font = '800 46px Montserrat'; g.fillText(prenom, 80, 484);
+    if (fa) { g.save(); g.translate(836, 180); g.rotate(.1); g.drawImage(fa, 0, 0, 170, 276); g.restore(); }
+    g.fillStyle = '#5DBFC0'; g.fillRect(80, 546, 920, 4);
+    g.fillStyle = '#fff'; g.font = '700 34px Montserrat'; g.fillText('Ma place parmi les fans', 80, 618);
+    g.fillStyle = '#FCF150'; g.font = 'italic 320px Varien'; const rt = nf(Co.rang); g.fillText(rt, 64, 880);
+    const lr = g.measureText(rt).width; g.font = '800 78px Montserrat'; g.fillText(num(Co.rang) === 1 ? 'er' : 'e', 84 + lr, 706);
+    g.fillStyle = '#fff'; g.font = '600 38px Montserrat'; g.fillText('sur ' + nf(MEMBRES) + ' fans de l’Espace Rhum', 80, 952);
+    g.fillStyle = '#5DBFC0'; g.fillRect(80, 1006, 920, 4);
+    let tx = 80;
+    if (ty) { const c = 240, lw = ty.naturalWidth || c, lh = ty.naturalHeight || c, e = Math.min(c / lw, c / lh); g.drawImage(ty, 64 + (c - lw * e) / 2, 1034 + (c - lh * e) / 2, lw * e, lh * e); tx = 330; }
+    const palier = String(D.palier || '').toUpperCase(), top = POURCENT && POURCENT <= 50;
+    g.fillStyle = '#fff'; g.font = '700 34px Montserrat'; g.fillText('Mon palier', tx, top ? 1070 : 1108);
+    ajuster(palier, 'italic', 'Varien', 108, 1000 - tx); g.fillText(palier, tx - 3, top ? 1190 : 1232);
+    if (top) { g.fillStyle = '#FCF150'; g.beginPath(); g.roundRect(tx, 1212, 264, 72, 36); g.fill(); g.fillStyle = '#16355D'; g.font = '800 38px Montserrat'; g.fillText('Top ' + POURCENT + ' %', tx + 34, 1261); }
+    g.fillStyle = '#5DBFC0'; g.fillRect(80, 1318, 920, 4);
+    const chiffre = (cx, n, l) => { g.fillStyle = '#5DBFC0'; g.font = 'italic 108px Varien'; g.fillText(n, cx, 1440); g.fillStyle = '#fff'; g.font = '600 30px Montserrat'; g.fillText(l, cx + 4, 1488); };
+    chiffre(76, String(num(Pr.jours)), 'jours à bord'); chiffre(400, String(num(Le.lectures)), 'lectures'); chiffre(724, D.badges.length + '/' + num(D.badgesTotal), 'badges');
+    const y0 = 1536, y1 = 1800, pente = 64, vide = 14, lp = (1144 - 3 * vide) / 4;
+    ph.forEach((im, k) => {
+      const xb = -pente + k * (lp + vide), bw = lp + pente, bh = y1 - y0;
+      g.save(); g.beginPath(); g.moveTo(xb + pente, y0); g.lineTo(xb + pente + lp, y0); g.lineTo(xb + lp, y1); g.lineTo(xb, y1); g.closePath(); g.clip();
+      g.fillStyle = '#20515E'; g.fillRect(xb, y0, bw, bh);
+      if (im) { const e = Math.max(bw / im.naturalWidth, bh / im.naturalHeight), dw = im.naturalWidth * e, dh = im.naturalHeight * e; g.drawImage(im, xb - (dw - bw) * BANDE[k][1], y0 - (dh - bh) / 2, dw, dh); }
+      g.restore();
+    });
+    g.fillStyle = 'rgba(255, 255, 255, .62)'; g.font = '600 20px Montserrat'; g.fillText('Photos L. Benoist, L. Venance, J. De Rosa / AFP', 80, 1862);
+    g.fillStyle = '#fff'; g.font = '800 34px Montserrat'; g.textAlign = 'right'; g.fillText('routedurhum.com', 1000, 1866); g.textAlign = 'left';
+  })();
+  return carteFaite;
+}
+async function blobCarte() { await dessinerCarte(); return new Promise((ok) => document.getElementById('carte').toBlob(ok, 'image/png')); }
+const annoncer = (texte) => { const p = document.getElementById('retour-partage'); if (!p) return; p.textContent = texte; clearTimeout(annoncer.t); annoncer.t = setTimeout(() => { p.textContent = ''; }, 3500); };
+function enregistrer(b) { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'wrapped-route-du-rhum-2026.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); annoncer('L’image est enregistrée dans tes téléchargements.'); }
+document.addEventListener('click', async (e) => {
+  if (e.target.closest('#partager')) {
+    const b = await blobCarte();
+    const f = b && new File([b], 'wrapped-route-du-rhum-2026.png', { type: 'image/png' });
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'Wrapped Route du Rhum 2026', text: 'Mon Wrapped Route du Rhum 2026.' }); annoncer('C’est partagé.'); } catch (err) { } }
+    else enregistrer(b);
+  }
+  if (e.target.closest('#enregistrer')) enregistrer(await blobCarte());
+});
+
+const bSon = document.getElementById('son');
+if (bSon && MUSIQUE && P.get('son') !== '0') {
+  const piste = new Audio();
+  piste.preload = 'none'; piste.loop = true; piste.src = MUSIQUE;
+  const VOLUME = .55;
+  let voulu = true, partie = false, monte = 0;
+  try { voulu = sessionStorage.getItem('wrappedSon') !== '0'; } catch (e) { }
+  scene.classList.add('sonore'); bSon.hidden = false;
+  const etatSon = () => bSon.setAttribute('aria-pressed', piste.paused ? 'false' : 'true');
+  const fondu = () => {
+    cancelAnimationFrame(monte);
+    const t0 = performance.now();
+    const pas = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 1800)); try { piste.volume = VOLUME * k; } catch (e) { } if (k < 1 && !piste.paused) monte = requestAnimationFrame(pas); };
+    try { piste.volume = 0; } catch (e) { }
+    monte = requestAnimationFrame(pas);
+  };
+  const lancerSon = () => { const p = piste.play(); if (p && p.then) p.then(() => { if (!partie) fondu(); partie = true; etatSon(); }).catch(etatSon); };
+  const couperSon = () => { piste.pause(); etatSon(); };
+  bSon.addEventListener('click', () => {
+    voulu = piste.paused;
+    try { sessionStorage.setItem('wrappedSon', voulu ? '1' : '0'); } catch (e) { }
+    if (voulu) lancerSon(); else couperSon();
+  });
+  const geste = (e) => { if (!voulu || !piste.paused || document.hidden) return; if (e.target && e.target.closest && e.target.closest('#son')) return; lancerSon(); };
+  ['click', 'keydown', 'touchend'].forEach((t) => document.addEventListener(t, geste, { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) couperSon(); else if (voulu && partie) lancerSon(); });
+}
+
+aller(Math.max(0, Math.min(N - 1, (num(P.get('ecran')) || 1) - 1)));
+</script>
+</body>
+</html>

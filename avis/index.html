@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#E6F2EE">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com https://static.wixstatic.com; img-src data: https://static.wixstatic.com https://i.ytimg.com; connect-src https://www.routedurhum.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Ton avis sur l’Espace Rhum</title>
+<!-- Formulaire d'avis de l'Espace Rhum, Route du Rhum 2026. Source : route-du-rhum, pages-statiques/avis/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Varien'; src: url('https://static.wixstatic.com/ufonts/5fefd8_1e5b9ef92f5440db968e5ef2f46acb27/woff2/file.woff2') format('woff2'); font-style: italic; font-display: swap; }
+
+  :root {
+    --marine: #16355D; --eau: #5DBFC0; --eau-2: #85D8D5; --eau-3: #C1E1D9; --papier: #E6F2EE;
+    --jaune: #FCF150; --vert-3: #2A646D; --vert-4: #20515E;
+    --titre: 'Varien', 'Montserrat', sans-serif; --texte: 'Montserrat', system-ui, sans-serif;
+    --sortie: cubic-bezier(.2, .8, .2, 1);
+    --motif: url('https://static.wixstatic.com/media/7bb303_a2fac4ae6e5f4029ad0212f1a403d7e8~mv2.png/v1/fit/w_1400,h_960,q_80,enc_auto/motif.png');
+  }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { background: var(--papier); color: var(--marine); font-family: var(--texte); -webkit-font-smoothing: antialiased; overflow: hidden; }
+  button, textarea, input { font: inherit; color: inherit; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--eau); outline-offset: 3px; }
+
+  .page { position: fixed; inset: 0; container-type: size; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; --pad: 22px; -webkit-tap-highlight-color: transparent; }
+  .motif { position: absolute; z-index: -1; right: -58cqw; bottom: -30cqw; width: 150cqw; aspect-ratio: 1400 / 960; background: var(--eau-3); opacity: .55; pointer-events: none;
+    -webkit-mask: var(--motif) center / contain no-repeat; mask: var(--motif) center / contain no-repeat; }
+
+  /* l'en-tête : la marque, et le lien vers le Wrapped */
+  .tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 16px) var(--pad) 0; }
+  .marque { font: italic 400 15px/1 var(--titre); text-transform: uppercase; }
+  .sortir { font-size: 12.5px; font-weight: 700; color: var(--vert-3); text-underline-offset: 3px; }
+
+  /* la route : un pointage par question principale, le bateau avance ; une question de précision ne le déplace pas */
+  .avance { position: relative; height: 26px; margin: 14px var(--pad) 0; transition: opacity .3s; }
+  .avance.cache { opacity: 0; }
+  .rail { position: absolute; left: 0; right: 0; top: 15px; height: 2px; }
+  .rail .trait { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 9px); opacity: .35; }
+  .rail .fait { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 1%); background: currentColor; transition: width .7s var(--sortie); }
+  .rail i { position: absolute; top: 50%; left: calc(var(--x) * 1%); width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: currentColor; opacity: .35; transition: opacity .3s; }
+  .rail i.vu { opacity: 1; }
+  .bateau { position: absolute; left: calc(var(--p, 0) * 1%); top: -18px; width: 20px; height: 20px; margin-left: -9px; transition: left .7s var(--sortie); }
+  .bateau svg { width: 100%; height: 100%; display: block; animation: roulis 3s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes roulis { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+
+  /* les étapes : une question par écran, elles glissent l'une après l'autre */
+  .etapes { position: relative; flex: 1; min-height: 0; }
+  .etape { position: absolute; inset: 0; padding: clamp(14px, 3cqh, 30px) var(--pad) calc(env(safe-area-inset-bottom, 0px) + 16px); overflow-y: auto; opacity: 0; visibility: hidden; transform: translateX(28px); transition: opacity .3s, transform .45s var(--sortie), visibility 0s .3s; }
+  .etape.ici { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .12s, transform .5s var(--sortie) .12s, visibility 0s; }
+  .etape.passee { transform: translateX(-28px); }
+  .colonne { display: flex; flex-direction: column; width: 100%; max-width: 600px; min-height: 100%; margin: 0 auto; }
+
+  .sur { font-size: 12.5px; font-weight: 800; color: var(--vert-3); }
+  /* une question de précision se reconnaît : une pastille, pas un numéro */
+  .sur.precise { align-self: flex-start; padding: 5px 9px 4px; border-radius: 3px 8px 3px 8px; background: var(--eau-3); color: var(--vert-4); font-size: 11.5px; }
+  .q { margin-top: 9px; font: italic 400 clamp(25px, min(7.6cqw, 4.9cqh), 40px)/1.07 var(--titre); text-transform: uppercase; text-wrap: balance; }
+  .q .lie { white-space: nowrap; }
+  /* une question longue se compose plus petit, pour tenir entière au-dessus de ses réponses */
+  .q.longue { font-size: clamp(20px, min(5.9cqw, 3.9cqh), 32px); line-height: 1.1; }
+  .aide { margin-top: 10px; max-width: 46ch; font-size: 14.5px; line-height: 1.45; font-weight: 500; }
+  /* ce qu'on peut gagner en répondant (seulement quand le lot est annoncé) */
+  .gain { display: flex; align-items: center; gap: 10px; max-width: 46ch; margin-top: 12px; padding: 9px 12px; border-radius: 3px 15px 3px 15px; background: #fff; font-size: 13px; line-height: 1.35; font-weight: 700; }
+  .gain b { flex: none; padding: 5px 8px 4px; border-radius: 3px 8px 3px 8px; background: var(--jaune); font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .aide b { font-weight: 800; }
+  .petit { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--vert-3); }
+
+  /* les choix */
+  .liste { margin-top: clamp(14px, 2.6cqh, 24px); display: grid; gap: 8px; }
+  .choix { position: relative; -webkit-appearance: none; appearance: none; display: flex; align-items: center; gap: 11px; width: 100%; min-height: 50px; padding: 10px 14px; text-align: left; border: 2px solid transparent; border-radius: 3px 15px 3px 15px; background: #fff; font-weight: 700; font-size: 14.5px; line-height: 1.25; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s; }
+  .choix:active { transform: scale(.985); }
+  .choix .ic { flex: none; width: 21px; height: 21px; color: var(--vert-3); transition: color .2s; }
+  .choix .detail { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; opacity: .7; }
+  .choix .fin-ligne { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .choix .deja { padding: 4px 7px 3px; border-radius: 3px 8px 3px 8px; background: var(--eau-3); color: var(--vert-4); font-size: 10.5px; font-weight: 800; white-space: nowrap; transition: background .2s, color .2s; }
+  .choix .marque-choix { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 3px 8px 3px 8px; background: var(--jaune); color: var(--marine); font-size: 12px; font-weight: 800; transform: scale(0); transition: transform .3s cubic-bezier(.2, 1.6, .4, 1); }
+  .choix .marque-choix svg { width: 14px; height: 14px; }
+  .choix[aria-pressed="true"] { background: var(--marine); color: #fff; }
+  .choix[aria-pressed="true"] .ic { color: var(--eau-2); }
+  .choix[aria-pressed="true"] .deja { background: rgba(255, 255, 255, .16); color: #fff; }
+  .choix[aria-pressed="true"] .marque-choix { transform: none; }
+  .choix[disabled] { opacity: .45; cursor: default; }
+  @media (hover: hover) { .choix:not([aria-pressed="true"]):not([disabled]):hover { border-color: var(--eau); } }
+  /* beaucoup de choix : deux colonnes de tuiles */
+  .liste.tuiles { grid-template-columns: 1fr 1fr; }
+  .liste.tuiles .choix { flex-direction: column; align-items: flex-start; gap: 6px; min-height: 78px; padding: 10px 12px 11px; font-size: 13.5px; }
+  .liste.tuiles .choix .fin-ligne { position: absolute; right: 9px; top: 9px; margin: 0; flex-direction: row-reverse; }
+  /* une tuile sans pictogramme commence par son texte : il laisse la place de la pastille du rang */
+  .liste.tuiles .choix > span:first-child { padding-right: 24px; }
+  .autre { display: none; }
+  .autre.ouvert { display: block; }
+
+  /* la note en étoiles */
+  .etoiles { margin-top: clamp(18px, 4cqh, 34px); display: flex; gap: clamp(4px, 2cqw, 14px); }
+  .etoile { -webkit-appearance: none; appearance: none; padding: 4px; border: 0; background: none; cursor: pointer; }
+  .etoile svg { display: block; width: clamp(44px, 14.5cqw, 66px); height: clamp(44px, 14.5cqw, 66px); fill: #fff; stroke: var(--marine); stroke-width: 1.3; stroke-linejoin: round; transition: fill .2s, transform .3s cubic-bezier(.2, 1.6, .4, 1); }
+  .etoile.pleine svg { fill: var(--jaune); transform: scale(1.06) rotate(-5deg); }
+  .mot-note { min-height: 26px; margin-top: 14px; font: italic 400 23px/1 var(--titre); text-transform: uppercase; color: var(--vert-3); }
+
+  /* l'échelle : un curseur à crans. On touche un cran, ou on glisse, et le bateau s'y pose. */
+  .echelle { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: clamp(26px, 6cqh, 50px); touch-action: pan-y; --pas: calc((100% - 100% / var(--n)) / (var(--n) - 1)); }
+  .echelle::before { content: ''; position: absolute; left: calc(50% / var(--n)); right: calc(50% / var(--n)); top: 19px; height: 6px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(22, 53, 93, .2); }
+  .echelle .plein { position: absolute; left: calc(50% / var(--n)); top: 19px; width: calc(var(--pas) * var(--v)); height: 6px; border-radius: 3px; background: var(--marine); transition: width .45s var(--sortie), opacity .2s; }
+  .echelle .pouce { position: absolute; z-index: 1; left: calc(50% / var(--n) + var(--pas) * var(--v)); top: 22px; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 2.5px solid var(--marine); border-radius: 3px 13px 3px 13px; background: var(--jaune); pointer-events: none; transition: left .45s var(--sortie), opacity .2s, transform .35s cubic-bezier(.2, 1.6, .4, 1); }
+  .echelle .pouce svg { width: 20px; height: 20px; }
+  .echelle:not(.choisie) .plein { opacity: 0; }
+  .echelle:not(.choisie) .pouce { opacity: 0; transform: scale(.4); }
+  .cran { position: relative; -webkit-appearance: none; appearance: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 3px 6px; border: 0; background: none; font-size: 12.5px; font-weight: 700; line-height: 1.25; text-align: center; color: var(--vert-4); cursor: pointer; }
+  .cran i { display: grid; place-items: center; width: 44px; height: 44px; }
+  .cran i::before { content: ''; width: 14px; height: 14px; border: 2.5px solid var(--marine); border-radius: 50%; background: #fff; transition: transform .2s; }
+  .cran[aria-checked="true"] { color: var(--marine); font-weight: 800; }
+  @media (hover: hover) { .cran:hover i::before { transform: scale(1.3); } }
+
+  .champ { display: block; width: 100%; margin-top: 10px; padding: 12px 14px; border: 2px solid rgba(22, 53, 93, .16); border-radius: 3px 15px 3px 15px; background: #fff; font-weight: 600; font-size: 15px; line-height: 1.4; resize: none; }
+  .champ:focus { outline: none; border-color: var(--eau); }
+  .etiquette { display: block; margin-top: 18px; font-size: 13.5px; font-weight: 800; }
+
+  /* le bas d'une étape : revenir, passer, continuer */
+  .pied { display: flex; align-items: center; gap: 16px; margin-top: auto; padding-top: 18px; }
+  .pied .pousse { margin-left: auto; }
+  .bouton { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 26px; border: 0; border-radius: 3px 15px 3px 15px; background: var(--marine); color: #fff; font-weight: 800; font-size: 15px; line-height: 1; text-decoration: none; cursor: pointer; transition: transform .25s var(--sortie), box-shadow .25s, opacity .2s; }
+  .bouton:active { transform: scale(.97); }
+  .bouton[disabled] { opacity: .6; cursor: progress; }
+  @media (hover: hover) { .bouton:not([disabled]):hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(22, 53, 93, .22); } .bouton:active { transform: scale(.97); } }
+  .lien { padding: 8px 0; border: 0; background: none; font-size: 13.5px; font-weight: 700; color: var(--vert-3); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  /* l'envoi qui n'a pas abouti : dit au-dessus du bouton, les réponses restent */
+  .rate { max-width: 46ch; margin-top: auto; padding: 10px 13px; border-radius: 3px 15px 3px 15px; background: #fff; box-shadow: inset 4px 0 0 var(--jaune); font-size: 13.5px; line-height: 1.4; font-weight: 700; }
+  .rate:not([hidden]) + .pied { margin-top: 0; padding-top: 12px; }
+
+  /* l'attente du chargement */
+  .patience { display: grid; justify-items: center; gap: 12px; margin: auto; font-size: 13.5px; font-weight: 700; color: var(--vert-3); }
+  .patience svg { width: 34px; height: 34px; animation: roulis 3s ease-in-out infinite; transform-origin: 50% 100%; }
+
+  /* l'accueil et le merci */
+  .tymal { width: min(46cqw, 26cqh); margin: auto auto 0; }
+  .etape.ici .tymal { animation: saute 1s cubic-bezier(.2, 1.4, .4, 1) .5s backwards; }
+  @keyframes saute { from { transform: translateY(60%); opacity: 0; } }
+
+  /* l'écran de fin : le merci, les deux films, les prochaines courses et le rendez-vous */
+  .fa-titre { margin-top: clamp(14px, 2.6cqh, 22px); font-size: 13.5px; line-height: 1.4; font-weight: 800; }
+  .films { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 9px; }
+  .film { display: block; color: inherit; font-size: 13px; font-weight: 800; text-decoration: none; }
+  .film .vignette { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px 15px 3px 15px; background: var(--marine); }
+  .film .vignette img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--sortie); }
+  .film .lecture { position: absolute; left: 8px; bottom: 8px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 3px 10px 3px 10px; background: var(--jaune); color: var(--marine); }
+  .film .lecture svg { width: 14px; height: 14px; fill: currentColor; }
+  .film b { display: block; margin-top: 6px; }
+  @media (hover: hover) { .film:hover .vignette img { transform: scale(1.05); } }
+  .courses { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; padding: 0; }
+  .courses li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .courses a { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 7px 11px; border: 2px solid transparent; border-radius: 3px 11px 3px 11px; background: #fff; color: inherit; font-size: 12.5px; line-height: 1.25; font-weight: 700; text-decoration: none; transition: border-color .2s; }
+  .courses svg { flex: none; width: 13px; height: 13px; color: var(--vert-3); }
+  @media (hover: hover) { .courses a:hover { border-color: var(--eau); } }
+  .rdv { margin-top: 12px; font-size: 13px; line-height: 1.45; font-weight: 600; }
+  .rdv b { font-weight: 800; }
+
+  /* le téléphone court (Safari garde ses barres) : des choix plus bas, pour que la question tienne entière */
+  @container (max-height: 800px) and (max-aspect-ratio: 1/1) {
+    .liste { gap: 7px; }
+    .choix { min-height: 46px; padding: 8px 13px; font-size: 14px; }
+    .choix .detail { font-size: 11.5px; }
+    .liste.tuiles .choix { min-height: 62px; padding: 8px 11px 9px; font-size: 13px; }
+    .etiquette { margin-top: 12px; }
+    .champ { padding: 9px 12px; }
+    .pied { padding-top: 12px; }
+    .bouton { min-height: 46px; }
+  }
+
+  /* le téléphone très court (un petit iPhone, barres de Safari comprises) : on resserre encore, pour garder le bouton du bas à l'écran */
+  @container (max-height: 700px) and (max-aspect-ratio: 1/1) {
+    .etape { padding-top: 10px; }
+    .q { margin-top: 6px; }
+    .aide { margin-top: 7px; font-size: 14px; line-height: 1.4; }
+    .gain { margin-top: 9px; padding: 7px 10px; }
+    .petit { margin-top: 8px; }
+    .liste { margin-top: 12px; gap: 6px; }
+    .choix { min-height: 43px; padding: 6px 13px; }
+    .liste.tuiles .choix { min-height: 56px; padding: 7px 10px 8px; gap: 4px; }
+    .tymal { width: min(34cqw, 17cqh); }
+    .pied { padding-top: 10px; }
+    .rate { padding: 8px 11px; font-size: 13px; }
+  }
+
+  /* l'ordinateur : la même colonne, plus d'air */
+  @media (min-width: 900px) {
+    .page { --pad: clamp(40px, 6vw, 110px); }
+    .tete { padding-top: clamp(22px, 4vh, 40px); }
+    .marque { font-size: 17px; }
+    .sortir { font-size: 14px; }
+    .avance { width: min(600px, 100% - 2 * var(--pad)); margin: clamp(18px, 4vh, 38px) auto 0; }
+    .etape { padding-top: clamp(20px, 5vh, 50px); padding-bottom: clamp(24px, 5vh, 50px); }
+    .q { font-size: clamp(30px, min(3.4vw, 6.4vh), 48px); }
+    .aide { font-size: 16.5px; }
+    .choix { min-height: 54px; font-size: 15.5px; }
+    .choix .detail { font-size: 13px; }
+    .liste.tuiles .choix { min-height: 86px; font-size: 15px; }
+    .motif { right: -18vw; bottom: -22vw; width: 78vw; }
+    .tymal { width: min(18vw, 30vh); }
+    .q.longue { font-size: clamp(24px, min(2.6vw, 4.8vh), 36px); }
+    .gain { font-size: 14.5px; }
+    .echelle { max-width: 560px; }
+    .cran { font-size: 14px; }
+    .rate { font-size: 14.5px; }
+    /* l'écran de fin passe sur deux colonnes : les films à gauche, les courses et le rendez-vous à droite */
+    .colonne.fin-avis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 64px); align-content: center; max-width: 1000px; }
+    .fin-avis .fa-tete, .fin-avis .pied { grid-column: 1 / -1; }
+    .fin-avis .aide { max-width: 62ch; }
+    .fa-titre { font-size: 15px; }
+    .film { font-size: 14.5px; }
+    .courses a { font-size: 14px; }
+    .rdv { font-size: 14.5px; }
+  }
+  /* l'ordinateur de 900 px de haut (un MacBook 13) : six choix et la ligne « Autre » tiennent sans défiler */
+  @media (min-width: 900px) and (max-height: 920px) {
+    .etape { padding-top: clamp(16px, 3.4vh, 34px); }
+    .choix { min-height: 50px; }
+  }
+  /* l'ordinateur bas (un 13 pouces, 1280 × 720) : la question et ses huit tuiles tiennent sans défiler */
+  @media (min-width: 900px) and (max-height: 800px) {
+    .tete { padding-top: 18px; }
+    .avance { margin-top: 12px; }
+    .etape { padding-top: 16px; padding-bottom: 18px; }
+    .q { font-size: clamp(26px, 5.4vh, 40px); }
+    .aide { font-size: 15px; }
+    .liste { margin-top: 14px; gap: 7px; }
+    .choix { min-height: 48px; padding: 8px 14px; font-size: 14.5px; }
+    .liste.tuiles .choix { min-height: 64px; padding: 9px 12px 10px; font-size: 14px; }
+    .pied { padding-top: 12px; }
+    .tymal { width: min(16vw, 26vh); }
+    .q.longue { font-size: clamp(22px, 4.2vh, 30px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .etape, .etape.ici, .rail .fait, .bateau { transition: none !important; transform: none !important; }
+    .bateau svg, .etape.ici .tymal, .patience svg { animation: none !important; }
+    .echelle .plein, .echelle .pouce { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <span class="motif" aria-hidden="true"></span>
+  <header class="tete"><span class="marque">Mon Espace Rhum</span><a class="sortir" id="sortir" href="https://www.routedurhum.com/mon-espace-rhum" hidden>Voir mon Wrapped</a></header>
+  <div class="avance cache" id="avance" aria-hidden="true"></div>
+  <div class="etapes" id="etapes">
+    <section class="etape ici" data-cle="attente" aria-hidden="false"><div class="colonne">
+      <p class="sur">Ton avis sur l’Espace Rhum</p>
+      <div class="patience" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2 L20 16 H12.5 Z" fill="currentColor"/><path d="M10.5 6 L10.5 16 H4.5 Z" fill="currentColor" opacity=".7"/><path d="M3 18 H21 L18 22 H6 Z" fill="currentColor"/></svg><span>Un instant…</span></div>
+      <noscript><p class="aide">Ce formulaire a besoin de JavaScript. Active-le dans ton navigateur pour répondre.</p></noscript>
+    </div></section>
+  </div>
+</main>
+
+<script type="module">
+const SITE = 'https://www.routedurhum.com';
+const ESPACE = SITE + '/mon-espace-rhum';
+const MEMOIRE = 'rdr-avis';
+const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, SIG = /^[0-9a-f]{40}$/;
+const P = new URLSearchParams(location.search);
+
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+
+/* ─── Le lien du membre : lu dans le fragment, puis retiré de la barre d'adresse (il ne se partage pas par
+   erreur). Il est gardé pour cet onglet seulement, avec les réponses en cours : un rechargement ne perd rien. ─── */
+let m = '', s = '', signal = '';
+location.hash.replace(/^#/, '').split('&').forEach((p) => {
+  const i = p.indexOf('=');
+  if (i > 0) { let v = ''; try { v = decodeURIComponent(p.slice(i + 1)); } catch (e) { v = ''; } if (p.slice(0, i) === 'm') m = v; if (p.slice(0, i) === 's') s = v; }
+  else if (p) signal = p;
+});
+const parFragment = !!location.hash;
+if (parFragment) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* rien */ } }
+let memoire = null;
+try { memoire = JSON.parse(sessionStorage.getItem(MEMOIRE) || 'null'); } catch (e) { memoire = null; }
+if (!(ID.test(m) && SIG.test(s))) {
+  m = ''; s = '';
+  if (!parFragment && memoire && ID.test(String(memoire.m)) && SIG.test(String(memoire.s))) { m = memoire.m; s = memoire.s; }
+}
+if (signal === 'invalide') { m = ''; s = ''; try { sessionStorage.removeItem(MEMOIRE); } catch (e) { /* rien */ } }
+const lienWrapped = () => SITE + '/_functions/wrapped?m=' + encodeURIComponent(m) + '&s=' + encodeURIComponent(s);
+
+/* une requête vers le site, sans identifiants ni référent, abandonnée au-delà du délai */
+function requete(url, options, ms) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  return fetch(url, Object.assign({ signal: c.signal, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' }, options || {})).finally(() => clearTimeout(t));
+}
+
+/* ─── Ce qu'on sait déjà du membre (son jeu figé) : on ne le lui redemande pas, on s'en sert ─── */
+let D = {}, J = {}, Co = {}, Sk = {}, venu = false, joues = [], lot = false, avisFin = null;
+/* les jeux ne se ressemblent pas : chacun est nommé avec ce qu'on y faisait */
+const JEUX = [
+  { cle: 'roue', texte: 'La roue', detail: 'un tour, et peut-être un lot', joue: () => J.roue && num(J.roue.tours) },
+  { cle: 'juste-temps', texte: 'Le Juste Temps', detail: 'pronostiquer les temps d’arrivée', joue: () => J.justeTemps },
+  { cle: 'photo', texte: 'Le Challenge photo', detail: 'poster sa photo, voter pour les autres', joue: () => J.photo && (J.photo.etoile || num(J.photo.coeurs) || J.photo.depot) },
+  { cle: 'chasse', texte: 'La chasse à TyMAL', detail: 'des TyMAL cachés dans le site', joue: () => num(J.chasse) },
+  { cle: 'legende', texte: 'La légende du Rhum', detail: 'le classement des fans, toute la saison', joue: () => num(Co.top50) },
+  { cle: 'mobilite', texte: 'Le Challenge Mobilité', detail: 'venir au village autrement qu’en voiture', joue: () => J.mobilite }
+];
+function lireJeu(jeu) {
+  D = jeu && typeof jeu === 'object' && !Array.isArray(jeu) ? jeu : {};
+  J = D.jeux || {}; Co = D.communaute || {}; Sk = D.skippers || {};
+  venu = !!(D.membre && D.membre.village && D.membre.village.venue === 'oui');
+  joues = JEUX.filter((x) => x.joue());
+}
+
+/* pictogrammes Lucide */
+const IC = {
+  coeur: '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>',
+  medaille: '<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>',
+  trophee: '<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/>',
+  carte: '<path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0"/><circle cx="12" cy="8" r="2"/><path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712"/>',
+  eclat: '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
+  bord: '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+  rangs: '<path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/>',
+  pouce: '<path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/><path d="M7 10v12"/>',
+  coche: '<path d="M20 6 9 17l-5-5"/>',
+  lecture: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
+  lien: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+};
+const picto = (nom, classe) => `<svg class="${classe || 'ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[nom] || ''}</svg>`;
+const TYMAL = (id) => 'https://static.wixstatic.com/shapes/7bb303_' + id + '.svg';
+const BATEAU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2 L20 16 H12.5 Z" fill="currentColor"/><path d="M10.5 6 L10.5 16 H4.5 Z" fill="currentColor" opacity=".7"/><path d="M3 18 H21 L18 22 H6 Z" fill="currentColor"/></svg>';
+/* l'écran de fin : les deux films et les prochaines courses, donnés par OC Sport le 03/12 */
+const FILMS = [{ id: 'HjR7qXPomq4', titre: 'Aftermovie Saint-Malo' }, { id: 'w152XQNBVMQ', titre: 'Aftermovie Guadeloupe' }];
+const COURSES = [
+  { nom: 'Transat Paprec', site: 'https://www.transatpaprec.com/' },
+  { nom: 'L’Arkéa Ultim Challenge - Brest', site: 'https://www.arkeaultimchallengebrest.com/' },
+  { nom: 'The Transat CIC', site: 'https://www.thetransat.com/' },
+  { nom: 'La Solitaire du Figaro Paprec', site: 'https://www.lasolitaire.com/' },
+  { nom: 'Le Tour de Belle-Île', site: 'https://www.tourdebelleile.com/' }
+];
+
+/* ─── Les questions ───
+   cle, genre (« etoiles », « un », « plusieurs », « echelle »), q, aide, choix (une liste, ou une fonction quand
+   ils dépendent d'une réponse), max (plafond d'un « plusieurs » ; sans lui on peut tout cocher), tuiles (deux
+   colonnes), si (quand la question se pose), precise (une question « Pour préciser », ouverte par la réponse
+   d'avant : elle n'a pas de pointage à elle). Les clés sont celles que le serveur attend (backend/avis-espace.js). */
+const R = {};
+const a = (cle) => R[cle];
+const parmi = (cle, ...valeurs) => valeurs.includes(R[cle]);
+const carteVue = () => venu || a('village') === 'oui';
+/* les nouveautés de l'édition : aucune fonction de base (se connecter, être notifié), seulement ce qui est neuf */
+const NOUVEAUTES = [
+  { cle: 'espace', texte: 'Mon Espace Rhum, mon tableau de bord', ic: 'bord', utilise: () => !!D.palier },
+  { cle: 'favoris', texte: 'Suivre mes skippers favoris', ic: 'coeur', utilise: () => (Sk.favoris || []).length > 0 },
+  { cle: 'badges', texte: 'Les badges et les paliers', ic: 'medaille', utilise: () => (D.badges || []).length > 0 },
+  { cle: 'jeux', texte: 'Les jeux concours', ic: 'trophee', utilise: () => joues.length > 0 },
+  { cle: 'carte', texte: 'La carte interactive du village', ic: 'carte', utilise: () => false },
+  { cle: 'legende', texte: 'Le classement des fans', ic: 'rangs', utilise: () => num(Co.rang) > 0 },
+  { cle: 'vote', texte: 'Le vote du skipper préféré', ic: 'pouce', utilise: () => !!Sk.prefere },
+  { cle: 'bilan', texte: 'Mon Wrapped Route du Rhum', ic: 'eclat', utilise: () => !!D.palier }
+];
+const QUESTIONS = [
+  /* 1. la note, et une précision qui dépend d'elle */
+  { cle: 'note', genre: 'etoiles', q: 'Cette expérience Rhum t’a plu ?', aide: 'Une note d’ensemble, de une à cinq étoiles.', mots: ['', 'Pas vraiment', 'Un peu', 'Plutôt', 'Beaucoup', 'J’ai adoré'] },
+  { cle: 'bouche', genre: 'un', precise: true, si: () => num(a('note')) >= 4, q: 'Tu en as parlé autour de toi ?', choix: [
+    { cle: 'plusieurs', texte: 'Oui, à plusieurs personnes' }, { cle: 'une-deux', texte: 'Oui, à une ou deux' }, { cle: 'pas-encore', texte: 'Pas encore' }] },
+  { cle: 'manque', genre: 'plusieurs', precise: true, si: () => num(a('note')) > 0 && num(a('note')) <= 3, q: 'Qu’est-ce qui t’a manqué ?', aide: 'Coche tout ce qui s’applique.', choix: [
+    { cle: 'perdu', texte: 'Je m’y perdais un peu' }, { cle: 'nouveau', texte: 'Pas assez de neuf pendant la course' }, { cle: 'trop', texte: 'Trop de choses à suivre' }, { cle: 'temps', texte: 'Je n’ai pas pris le temps d’en profiter' }, { cle: 'autre', texte: 'Autre chose', autre: true }] },
+
+  /* 2 et 3. la découverte de l'Espace et sa facilité d'utilisation : questions d'OC Sport, dans leurs mots */
+  { cle: 'decouverte', genre: 'un', q: 'Comment as-tu découvert Mon Espace Rhum ?', choix: [
+    { cle: 'site', texte: 'Site officiel de la Route du Rhum' }, { cle: 'reseaux', texte: 'Réseaux sociaux' }, { cle: 'newsletter', texte: 'Newsletter ou e-mail' }, { cle: 'village', texte: 'Sur le village de Saint-Malo' }, { cle: 'proche', texte: 'Par un proche' }, { cle: 'autre', texte: 'Autre', autre: true }] },
+  { cle: 'usage', genre: 'echelle', q: 'Comment as-tu trouvé l’utilisation de Mon Espace Rhum ?', aide: 'Glisse le curseur ou touche un cran.', choix: [
+    { cle: 'tres-difficile', texte: 'Très difficile' }, { cle: 'difficile', texte: 'Difficile' }, { cle: 'facile', texte: 'Facile' }, { cle: 'tres-facile', texte: 'Très facile' }] },
+
+  /* 4. les nouveautés : on peut tout cocher ; s'il y en a plusieurs, on demande laquelle il garderait */
+  { cle: 'nouveautes', genre: 'plusieurs', tuiles: true, q: 'Quelles nouveautés t’ont plu ?', aide: 'Tout ce qui était neuf cette année. Coche tout ce que tu as aimé.', choix: NOUVEAUTES },
+  { cle: 'unique', genre: 'un', precise: true, si: () => (a('nouveautes') || []).length >= 2, q: 'Et s’il ne fallait en garder qu’une ?', choix: () => NOUVEAUTES.filter((c) => (a('nouveautes') || []).includes(c.cle)).map((c) => ({ cle: c.cle, texte: c.texte, ic: c.ic })) },
+
+  /* 5. le village et sa carte : posée d'office à qui avait dit venir ; puis une précision selon la réponse */
+  { cle: 'village', genre: 'un', si: () => !venu, q: 'Es-tu venu au village de Saint-Malo ?', choix: [{ cle: 'oui', texte: 'Oui, j’y étais' }, { cle: 'non', texte: 'Non, pas cette fois' }] },
+  { cle: 'carte', genre: 'un', precise: () => !venu, si: carteVue, q: 'Sur place, la carte interactive t’a servi ?', aide: () => (venu ? 'Tu nous avais dit venir au village de Saint-Malo.' : ''), choix: [
+    { cle: 'sur-place', texte: 'Oui, sur place, pour trouver un stand ou une animation' },
+    { cle: 'avant', texte: 'Oui, avant de venir, pour préparer ma visite' },
+    { cle: 'peu', texte: 'Je l’ai ouverte sans vraiment m’en servir' },
+    { cle: 'inconnue', texte: 'Je ne savais pas qu’elle existait' },
+    { cle: 'pas-venu', texte: 'Finalement, je ne suis pas venu' }] },
+  { cle: 'carte-plus', genre: 'plusieurs', precise: true, si: () => carteVue() && parmi('carte', 'sur-place', 'avant'), q: 'Qu’est-ce qu’elle t’a apporté ?', aide: 'Coche tout ce qui t’a servi.', choix: [
+    { cle: 'stand', texte: 'Trouver un stand ou une animation' }, { cle: 'programme', texte: 'Le programme du jour' }, { cle: 'bateaux', texte: 'Repérer les bateaux et les skippers' }, { cle: 'pratique', texte: 'Les infos pratiques (accès, restauration)' }] },
+  { cle: 'carte-ou', genre: 'un', precise: true, si: () => carteVue() && parmi('carte', 'inconnue'), q: 'Où aurais-tu aimé la découvrir ?', choix: [
+    { cle: 'panneaux', texte: 'Sur des panneaux, au village' }, { cle: 'mail', texte: 'Dans un mail avant ma venue' }, { cle: 'accueil', texte: 'Sur la page d’accueil du site' }, { cle: 'reseaux', texte: 'Sur les réseaux sociaux' }] },
+  { cle: 'carte-frein', genre: 'un', precise: true, si: () => carteVue() && parmi('carte', 'peu'), q: 'Qu’est-ce qui t’aurait aidé ?', choix: [
+    { cle: 'guide', texte: 'Qu’elle me guide jusqu’au stand' }, { cle: 'simple', texte: 'Qu’elle soit plus simple' }, { cle: 'telephone', texte: 'Qu’elle marche mieux sur mon téléphone' }, { cle: 'inutile', texte: 'Je n’en avais pas besoin' }] },
+
+  /* 6. les jeux concours : le principe d'abord, puis lesquels refaire, chacun nommé avec ce qu'on y faisait */
+  { cle: 'concours', genre: 'un', si: () => joues.length > 0, q: 'Les jeux concours, dans l’ensemble ?', aide: () => `Tu as participé à ${joues.length} ${joues.length > 1 ? 'jeux' : 'jeu'} cette saison.`, choix: [
+    { cle: 'adore', texte: 'J’ai adoré le principe' }, { cle: 'sympa', texte: 'C’était sympa' }, { cle: 'bof', texte: 'Je n’ai pas accroché' }] },
+  { cle: 'sans-jeu', genre: 'un', si: () => joues.length === 0, q: 'Les jeux concours, qu’est-ce qui t’en a tenu loin ?', choix: [
+    { cle: 'pas-vus', texte: 'Je ne les ai pas vus' }, { cle: 'lots', texte: 'Les lots ne me parlaient pas' }, { cle: 'temps', texte: 'Je n’ai pas pris le temps' }, { cle: 'pas-mon-truc', texte: 'Les jeux, ce n’est pas mon truc' }] },
+  { cle: 'refaire', genre: 'plusieurs', precise: true, si: () => joues.length > 0 && parmi('concours', 'adore', 'sympa'), q: 'Lesquels sont à refaire ?', aide: 'Coche tous ceux que tu rejouerais.', choix: () => joues.map((x) => ({ cle: x.cle, texte: x.texte, detail: x.detail })) },
+  { cle: 'donne', genre: 'un', precise: true, si: () => parmi('concours', 'bof'), q: 'Qu’est-ce qui aurait changé la donne ?', choix: [
+    { cle: 'lots', texte: 'Des lots qui me parlent plus' }, { cle: 'simples', texte: 'Des règles plus simples' }, { cle: 'visibles', texte: 'Des jeux plus visibles sur le site' }, { cle: 'moins', texte: 'Moins de jeux, mais plus poussés' }, { cle: 'rien', texte: 'Rien, les jeux ce n’est pas mon truc' }] },
+  { cle: 'format', genre: 'un', precise: true, si: () => parmi('concours', 'adore', 'sympa') || parmi('sans-jeu', 'pas-vus', 'lots', 'temps'), q: 'Quel genre de jeu te ferait revenir ?', choix: [
+    { cle: 'quotidien', texte: 'Un jeu rapide, chaque jour', detail: 'comme la roue' },
+    { cle: 'prono', texte: 'Un pronostic à suivre pendant la course', detail: 'comme le Juste Temps' },
+    { cle: 'creatif', texte: 'Un défi à partager', detail: 'comme le Challenge photo' },
+    { cle: 'chasse', texte: 'Une chasse au trésor', detail: 'sur le site ou au village' },
+    { cle: 'saison', texte: 'Un classement sur toute la saison', detail: 'comme La légende du Rhum' }] },
+
+  /* 7. ce qui l'amenait, puis ce qui lui aurait plu de plus sur ce terrain-là */
+  { cle: 'raison', genre: 'un', q: 'Tu venais surtout pour…', choix: [
+    { cle: 'skipper', texte: 'Suivre un skipper en particulier' }, { cle: 'course', texte: 'Suivre la course au jour le jour' }, { cle: 'jeux', texte: 'Les jeux et les lots' }, { cle: 'village', texte: 'Préparer ma venue au village' }, { cle: 'curiosite', texte: 'La curiosité' }] },
+  { cle: 'skipper-plus', genre: 'un', precise: true, si: () => parmi('raison', 'skipper'), q: 'Pour ton skipper, tu aurais aimé…', choix: [
+    { cle: 'nouvelles', texte: 'Plus de nouvelles du bord' }, { cle: 'mot', texte: 'Lui envoyer un mot d’encouragement' }, { cle: 'direct', texte: 'Être prévenu en direct de ses pointages' }, { cle: 'rien', texte: 'C’était très bien comme ça' }] },
+  { cle: 'course-plus', genre: 'un', precise: true, si: () => parmi('raison', 'course'), q: 'Pour suivre la course, il t’a manqué…', choix: [
+    { cle: 'resume', texte: 'Un résumé chaque jour' }, { cle: 'explications', texte: 'Des explications météo et stratégie' }, { cle: 'videos', texte: 'Plus de vidéos du bord' }, { cle: 'rien', texte: 'Rien, c’était complet' }] },
+
+  /* 8. les priorités : ici le plafond a un sens, il oblige à choisir */
+  { cle: 'suite', genre: 'plusieurs', max: 3, tuiles: true, q: 'La prochaine fois, on pousse quoi ?', aide: 'Trois idées au plus, pour nous aider à choisir.', choix: [
+    { cle: 'pronos', texte: 'Des pronostics tout au long de la course' },
+    { cle: 'ligues', texte: 'Des ligues entre amis ou collègues' },
+    { cle: 'skippers', texte: 'Des échanges avec les skippers' },
+    { cle: 'coulisses', texte: 'Plus de coulisses en vidéo' },
+    { cle: 'recompenses', texte: 'Des récompenses à retirer au village' },
+    { cle: 'alertes', texte: 'Des alertes en direct sur mes skippers' },
+    { cle: 'appli', texte: 'Une appli sur mon téléphone' },
+    { cle: 'autre', texte: 'Une autre idée', autre: true }] },
+
+  /* 9 à 12. la course au large et les autres courses : questions d'OC Sport, dans leurs mots ; la dernière va du non au oui */
+  { cle: 'univers', genre: 'un', q: 'Avant cette édition, connaissais-tu déjà l’univers de la course au large ?', choix: [
+    { cle: 'tres-bien', texte: 'Je connaissais très bien' }, { cle: 'un-peu', texte: 'Je connaissais un peu' }, { cle: 'debarque', texte: 'Je débarquais complètement' }] },
+  { cle: 'envie', genre: 'un', q: 'Cette édition de la Route du Rhum t’a-t-elle donné envie de suivre davantage la course au large ?', choix: [
+    { cle: 'beaucoup', texte: 'Oui, beaucoup' }, { cle: 'un-peu', texte: 'Oui, un peu' }, { cle: 'non', texte: 'Non, pas particulièrement' }, { cle: 'deja', texte: 'Je suivais déjà régulièrement' }] },
+  { cle: 'courses', genre: 'plusieurs', q: 'Parmi ces autres courses, lesquelles connais-tu ?', aide: 'Coche toutes celles que tu connais.', choix: [
+    { cle: 'transat-paprec', texte: 'La Transat Paprec', detail: 'Concarneau - Saint-Barthélemy' },
+    { cle: 'transat-cic', texte: 'The Transat CIC', detail: 'Lorient - New York' },
+    { cle: 'arkea-ultim', texte: 'L’Arkéa Ultim Challenge Brest', detail: 'Tour du monde en Ultim' },
+    { cle: 'solitaire', texte: 'La Solitaire du Figaro Paprec', detail: 'Course à étapes' },
+    { cle: 'aucune', texte: 'Aucune de ces courses', seul: true }] },
+  { cle: 'ailleurs', genre: 'echelle', dernier: true, q: 'Aimerais-tu retrouver un espace personnalisé comme Mon Espace Rhum sur ces autres événements ?', aide: 'Glisse le curseur ou touche un cran.', choix: [
+    { cle: 'non', texte: 'Non, pas particulièrement' }, { cle: 'pourquoi-pas', texte: 'Oui, pourquoi pas' }, { cle: 'certainement', texte: 'Oui, certainement' }] }
+];
+const val = (v) => (typeof v === 'function' ? v() : v);
+const choixDe = (x) => val(x.choix) || [];
+const estPrecision = (x) => !!val(x.precise);
+/* les questions qui se posent à cet instant : elles changent avec les réponses */
+const posees = () => QUESTIONS.filter((x) => !x.si || x.si());
+
+/* ─── Les réponses en cours : gardées pour l'onglet, et reprises seulement si elles ont la bonne forme ─── */
+function garder() { try { sessionStorage.setItem(MEMOIRE, JSON.stringify({ m, s, R })); } catch (e) { /* stockage refusé : rien */ } }
+function reprendre() {
+  if (!memoire || memoire.m !== m || !memoire.R || typeof memoire.R !== 'object') return;
+  const vieux = memoire.R;
+  QUESTIONS.forEach((x) => {
+    const v = vieux[x.cle];
+    if (x.genre === 'etoiles' && Number.isInteger(v) && v >= 1 && v <= 5) R[x.cle] = v;
+    else if ((x.genre === 'un' || x.genre === 'echelle') && typeof v === 'string') R[x.cle] = v;
+    else if (x.genre === 'plusieurs' && Array.isArray(v) && v.every((c) => typeof c === 'string')) R[x.cle] = v.slice(0, 12);
+    if (typeof vieux[x.cle + '-libre'] === 'string') R[x.cle + '-libre'] = vieux[x.cle + '-libre'].slice(0, 500);
+  });
+  if (typeof vieux['mot-libre'] === 'string') R['mot-libre'] = vieux['mot-libre'].slice(0, 500);
+}
+
+/* ─── Les écrans ─── */
+const conteneur = document.getElementById('etapes');
+const avance = document.getElementById('avance');
+const sortir = document.getElementById('sortir');
+const etoile = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
+let ici = 'attente';
+const sections = () => [...conteneur.children];
+const trouve = (cle) => sections().find((e) => e.dataset.cle === cle);
+/* le bouton qui ramène au Wrapped (ou à l'Espace quand le lien manque) */
+const retour = () => (m ? `<a class="bouton" href="${esc(lienWrapped())}">Voir mon Wrapped</a>` : `<a class="bouton" href="${ESPACE}">Mon Espace Rhum</a>`);
+/* l'écran de fin d'OC Sport, commun au merci et au formulaire fermé */
+const finOcSport = () => `<div class="fa-films">
+      <p class="fa-titre">Replonge dans les plus beaux moments de la Route du Rhum 2026 avec nos aftermovies officiels</p>
+      <div class="films">${FILMS.map((f) => `<a class="film" href="https://www.youtube.com/watch?v=${f.id}" target="_blank" rel="noopener"><span class="vignette"><img src="https://i.ytimg.com/vi/${f.id}/mqdefault.jpg" alt="" loading="lazy"><span class="lecture">${picto('lecture', 'trait')}</span></span><b>${esc(f.titre)}</b></a>`).join('')}</div>
+    </div>
+    <div class="fa-suite">
+      <p class="fa-titre">L’aventure continue&nbsp;! Découvre les sites officiels de nos prochaines courses</p>
+      <ul class="courses">${COURSES.map((c) => `<li><a href="${c.site}" target="_blank" rel="noopener">${esc(c.nom)}${picto('lien', 'trait')}</a></li>`).join('')}</ul>
+      <p class="rdv">On te donne rendez-vous le <b>18 avril 2027</b> pour le départ de la Transat Paprec et <b>en 2028</b> pour l’Arkéa Ultim Challenge - Brest&nbsp;! À très vite pour de nouvelles aventures au large&nbsp;!</p>
+    </div>`;
+
+/* un écran d'état (attente, lien faux, panne, fermé) : il remplace ce qui était affiché */
+function etat(cle, html) {
+  let section = trouve(cle);
+  if (!section) { conteneur.insertAdjacentHTML('beforeend', `<section class="etape" data-cle="${cle}" aria-hidden="true"></section>`); section = trouve(cle); }
+  section.innerHTML = html;
+  sections().forEach((e) => { const actif = e === section; e.classList.toggle('ici', actif); e.classList.remove('passee'); e.setAttribute('aria-hidden', actif ? 'false' : 'true'); });
+  avance.classList.add('cache');
+  ici = cle;
+}
+function attente() {
+  etat('attente', `<div class="colonne"><p class="sur">Ton avis sur l’Espace Rhum</p><div class="patience" role="status">${BATEAU}<span>Un instant…</span></div></div>`);
+}
+function invalide() {
+  m = ''; s = '';
+  try { sessionStorage.removeItem(MEMOIRE); } catch (e) { /* rien */ }
+  sortir.hidden = true;
+  etat('invalide', `<div class="colonne">
+    <p class="sur">Ton avis sur l’Espace Rhum</p>
+    <h1 class="q">Ce lien ne fonctionne <span class="lie">pas</span></h1>
+    <p class="aide">Il est peut-être incomplet. Tu retrouveras le formulaire dans ton Espace Rhum, une fois connecté.</p>
+    <img class="tymal" src="${TYMAL('18789740b75547869e150140259392d6')}" alt="">
+    <div class="pied">${retour()}</div>
+  </div>`);
+}
+function panne() {
+  etat('panne', `<div class="colonne">
+    <p class="sur">Ton avis sur l’Espace Rhum</p>
+    <h1 class="q">Le site ne répond pas pour <span class="lie">l’instant</span></h1>
+    <p class="aide">${m ? 'Réessaie dans un instant, ou rouvre ton lien un peu plus tard.' : 'Rouvre le lien de ton e-mail dans quelques minutes, ou retrouve le formulaire dans ton Espace Rhum.'}</p>
+    <img class="tymal" src="${TYMAL('18789740b75547869e150140259392d6')}" alt="">
+    <div class="pied">${m ? '<button class="bouton" type="button" data-reessayer>Réessayer</button>' : retour()}</div>
+  </div>`);
+}
+/* fermé : la case décochée, ou la date de fin passée. La date se lit à Paris, la veille de l'instant de fin
+   quand il tombe à minuit (un formulaire « ouvert jusqu'au 1er janvier 0 h » l'était jusqu'au 31 décembre). */
+function ferme() {
+  const fin = avisFin ? new Date(avisFin) : null;
+  const passee = fin && !isNaN(fin.getTime()) && fin.getTime() <= Date.now();
+  const jour = passee ? new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).formatToParts(new Date(fin.getTime() - 1)).map((p) => (p.type === 'day' && p.value === '1' ? '1er' : p.value)).join('') : '';
+  etat('ferme', `<div class="colonne fin-avis">
+    <div class="fa-tete">
+      <p class="sur">Ton avis sur l’Espace Rhum</p>
+      <h1 class="q">Le formulaire est <span class="lie">fermé</span></h1>
+      <p class="aide">${jour ? `Il était ouvert jusqu’au ${esc(jour)}. Merci d’avoir suivi la Route du Rhum 2026 avec nous.` : 'Il n’accepte pas de réponses pour l’instant. Merci d’avoir suivi la Route du Rhum 2026 avec nous.'}</p>
+    </div>
+    ${finOcSport()}
+    <div class="pied">${retour()}</div>
+  </div>`);
+}
+
+/* ─── Le formulaire : l'accueil, une étape par question (remplie quand elle paraît), le merci ─── */
+function construire() {
+  const accueil = `<section class="etape" data-cle="accueil" aria-hidden="true"><div class="colonne">
+    <p class="sur">Ton avis sur l’Espace Rhum</p>
+    <h1 class="q">C’était une première</h1>
+    <p class="aide">Pour cette édition, on a voulu que la Route du Rhum se vive aussi depuis le site, avec ton Espace Rhum, les jeux concours, les badges et la carte interactive du village.</p>
+    <p class="aide"><b>Dis-nous ce qui t’a plu et ce qu’on doit pousser plus loin.</b> C’est ce qui dessinera la suite.</p>
+    ${lot ? '<p class="gain"><b>À gagner</b><span>En répondant, tu tentes de gagner une affiche officielle dédicacée par Tom Laperche, vainqueur 2026.</span></p>' : ''}
+    <p class="petit">${posees().filter((q) => !estPrecision(q)).length} questions courtes, trois minutes environ. Elles s’adaptent à tes réponses, et rien n’est obligatoire.</p>
+    <img class="tymal" src="${TYMAL('18789740b75547869e150140259392d6')}" alt="">
+    <div class="pied"><button class="bouton" type="button" data-suite>C’est parti</button></div>
+  </div></section>`;
+  const questions = QUESTIONS.map((x) => `<section class="etape" data-cle="${esc(x.cle)}" aria-hidden="true"><div class="colonne">
+    <p class="sur"></p><h1 class="q"></h1><p class="aide"></p>
+    <div class="corps"></div>
+    ${x.dernier ? '<p class="rate" role="alert" hidden></p>' : ''}
+    <div class="pied"><button class="lien" type="button" data-retour>Retour</button>${x.dernier ? '<button class="bouton pousse" type="button" data-suite>Envoyer mes réponses</button>' : (x.genre === 'plusieurs' || (Array.isArray(x.choix) && x.choix.some((c) => c.autre))) ? '<button class="bouton pousse" type="button" data-suite>Continuer</button>' : '<button class="lien pousse" type="button" data-suite>Passer</button>'}</div>
+  </div></section>`).join('');
+  const merci = `<section class="etape" data-cle="merci" aria-hidden="true"><div class="colonne fin-avis">
+    <div class="fa-tete">
+      <p class="sur">C’est envoyé</p>
+      <h1 class="q">Merci pour ta <span class="lie">participation !</span></h1>
+      <p class="aide">Ton avis nous aide à améliorer ton expérience et à imaginer la suite de l’aventure à tes côtés.</p>
+    </div>
+    ${finOcSport()}
+    <div class="pied">${retour()}</div>
+  </div></section>`;
+  conteneur.insertAdjacentHTML('beforeend', accueil + questions + merci);
+}
+
+/* une étape se remplit au moment où elle paraît : ses choix peuvent dépendre des réponses d'avant */
+function remplir(section, x) {
+  const liste = choixDe(x), plusieurs = x.genre === 'plusieurs';
+  const titre = section.querySelector('.q');
+  /* dans un titre, ni un mot à trait d'union (« as-tu ») ni le signe final ne se coupent : le point d'interrogation ne part jamais seul à la ligne */
+  const mots = esc(String(val(x.q))).split(' ');
+  if (mots.length > 1 && /^[?!]$/.test(mots[mots.length - 1])) mots.splice(-2, 2, mots[mots.length - 2] + ' ' + mots[mots.length - 1]);
+  titre.innerHTML = mots.map((w) => (/[- ]/.test(w) ? `<span class="lie">${w}</span>` : w)).join(' ');
+  titre.classList.toggle('longue', String(val(x.q)).length > 60);
+  const aide = section.querySelector('.aide'), texteAide = val(x.aide) || '';
+  aide.textContent = texteAide; aide.hidden = !texteAide;
+  let corps = '';
+  if (x.genre === 'etoiles') corps = `<div class="etoiles" role="group" aria-label="Ta note">${[1, 2, 3, 4, 5].map((n) => `<button class="etoile${n <= num(R[x.cle]) ? ' pleine' : ''}" type="button" data-note="${n}" aria-label="${n} sur 5">${etoile}</button>`).join('')}</div><p class="mot-note" aria-live="polite">${esc(x.mots[num(R[x.cle])] || '')}</p>`;
+  else if (x.genre === 'echelle') {
+    if (R[x.cle] !== undefined && !liste.some((c) => c.cle === R[x.cle])) delete R[x.cle];
+    const k = liste.findIndex((c) => c.cle === R[x.cle]);
+    corps = `<div class="echelle${k >= 0 ? ' choisie' : ''}" role="radiogroup" aria-label="${esc(val(x.q))}" style="--n:${liste.length};--v:${Math.max(0, k)}"><span class="plein"></span><span class="pouce">${BATEAU}</span>${liste.map((c, n) => `<button class="cran" type="button" role="radio" aria-checked="${n === k}" data-cran="${esc(c.cle)}"><i></i><span>${esc(c.texte)}</span></button>`).join('')}</div>`;
+  } else {
+    /* une réponse devenue impossible (un choix qui n'est plus proposé) s'efface */
+    if (plusieurs) R[x.cle] = (Array.isArray(R[x.cle]) ? R[x.cle] : []).filter((c) => liste.some((k) => k.cle === c));
+    else if (R[x.cle] !== undefined && !liste.some((k) => k.cle === R[x.cle])) delete R[x.cle];
+    const choisis = plusieurs ? R[x.cle] : [R[x.cle]];
+    corps = `<div class="liste${x.tuiles ? ' tuiles' : ''}">${liste.map((c) => { const r = choisis.indexOf(c.cle); return `<button class="choix" type="button" aria-pressed="${r >= 0}" data-choix="${esc(c.cle)}"${c.autre ? ' data-autre' : ''}${plusieurs && x.max && r < 0 && choisis.length >= x.max ? ' disabled' : ''}>${c.ic ? picto(c.ic) : ''}<span>${esc(c.texte)}${c.detail ? `<small class="detail">${esc(c.detail)}</small>` : ''}</span><span class="fin-ligne">${val(c.utilise) ? '<span class="deja">tu l’as utilisé</span>' : ''}<span class="marque-choix">${plusieurs && x.max ? (r >= 0 ? r + 1 : '') : picto('coche', 'trait')}</span></span></button>`; }).join('')}</div>`
+      + (liste.some((c) => c.autre) ? `<div class="autre${choisis.includes('autre') ? ' ouvert' : ''}"><label class="etiquette">En une phrase<input class="champ" type="text" maxlength="120" autocomplete="off" data-libre="${esc(x.cle)}" value="${esc(R[x.cle + '-libre'] || '')}"></label></div>` : '');
+  }
+  if (x.dernier) corps += `<label class="etiquette">Un mot pour l’équipe&nbsp;? (facultatif)<textarea class="champ" rows="2" maxlength="200" data-libre="mot">${esc(R['mot-libre'] || '')}</textarea></label>`;
+  section.querySelector('.corps').innerHTML = corps;
+}
+
+function montrer(cle, sens) {
+  const liste = posees(), x = liste.find((q) => q.cle === cle);
+  if (x) remplir(trouve(cle), x);
+  sections().forEach((e) => { const actif = e.dataset.cle === cle; e.classList.toggle('ici', actif); e.classList.toggle('passee', !actif && sens > 0 && e.dataset.cle === ici); e.setAttribute('aria-hidden', actif ? 'false' : 'true'); });
+  ici = cle;
+  avance.classList.toggle('cache', !x);
+  if (x) {
+    /* la route ne compte que les questions principales ; une précision reste au pointage de sa question */
+    const principales = liste.filter((q) => !estPrecision(q));
+    const rang = liste.slice(0, liste.indexOf(x) + 1).filter((q) => !estPrecision(q)).length;
+    const k = Math.max(0, rang - 1), p = principales.length > 1 ? (k / (principales.length - 1)) * 100 : 0;
+    if (avance.dataset.n !== String(principales.length)) {
+      avance.dataset.n = principales.length;
+      avance.innerHTML = `<div class="rail"><span class="trait"></span><span class="fait"></span>${principales.map((q, n) => `<i style="--x:${principales.length > 1 ? (n / (principales.length - 1)) * 100 : 0}"></i>`).join('')}<span class="bateau">${BATEAU}</span></div>`;
+    }
+    avance.querySelectorAll('.rail i').forEach((pt, n) => pt.classList.toggle('vu', n <= k));
+    requestAnimationFrame(() => avance.style.setProperty('--p', p));
+    const sur = trouve(cle).querySelector('.sur'), precision = estPrecision(x);
+    sur.textContent = precision ? 'Pour préciser' : `Question ${rang} sur ${principales.length}`;
+    sur.classList.toggle('precise', precision);
+  }
+}
+function suivante(sens) {
+  const courante = QUESTIONS.find((q) => q.cle === ici);
+  /* la dernière question n'avance pas : elle envoie */
+  if (sens > 0 && courante && courante.dernier) return envoyer();
+  const ordre = ['accueil'].concat(posees().map((x) => x.cle), ['merci']);
+  /* si la question courante ne se pose plus (une réponse d'avant a changé), on repart de la plus proche */
+  let k = ordre.indexOf(ici);
+  if (k < 0) k = 0;
+  const cible = ordre[Math.max(0, Math.min(ordre.length - 2, k + sens))];
+  if (cible !== ici) montrer(cible, sens);
+}
+
+/* ─── L'envoi : les réponses des questions posées, chacune contre les choix encore proposés ─── */
+function aEnvoyer() {
+  const out = {};
+  posees().forEach((x) => {
+    const v = R[x.cle], liste = choixDe(x), permis = (c) => liste.some((k) => k.cle === c);
+    if (x.genre === 'etoiles') { if (Number.isInteger(v) && v >= 1 && v <= 5) out[x.cle] = v; return; }
+    if (x.genre === 'plusieurs') { const t = (Array.isArray(v) ? v : []).filter(permis); if (t.length) out[x.cle] = t; }
+    else if (typeof v === 'string' && permis(v)) out[x.cle] = v;
+    const choisi = out[x.cle], autre = Array.isArray(choisi) ? choisi.includes('autre') : choisi === 'autre';
+    const libre = String(R[x.cle + '-libre'] || '').trim();
+    if (autre && libre) out[x.cle + '-libre'] = libre.slice(0, 500);
+  });
+  const mot = String(R['mot-libre'] || '').trim();
+  if (mot) out['mot-libre'] = mot.slice(0, 500);
+  return out;
+}
+let envoiEnCours = false;
+async function envoyer() {
+  if (envoiEnCours) return;
+  const section = trouve('ailleurs'), bouton = section.querySelector('[data-suite]'), rate = section.querySelector('.rate');
+  envoiEnCours = true; bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; rate.hidden = true;
+  let r = null, j = null;
+  try {
+    r = await requete(SITE + '/_functions/avis', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ m, s, reponses: aEnvoyer(), version: 3 }) }, 30000);
+    try { j = await r.json(); } catch (e) { j = null; }
+  } catch (e) { r = null; }
+  envoiEnCours = false; bouton.disabled = false; bouton.textContent = 'Envoyer mes réponses';
+  if (r && r.ok && j && j.ok === true) return montrer('merci', 1);
+  if (r && r.status === 403 && j && j.raison === 'lien') return invalide();
+  if (r && r.status === 403 && j && j.raison === 'ferme') return ferme();
+  rate.textContent = r && r.status === 429 ? 'Trop d’envois d’affilée. Attends une minute avant de réessayer, tes réponses sont gardées.' : 'L’envoi n’a pas abouti. Tes réponses sont gardées, réessaie dans un instant.';
+  rate.hidden = false;
+}
+
+/* ─── Les gestes ─── */
+conteneur.addEventListener('click', (e) => {
+  if (e.target.closest('[data-reessayer]')) return charger();
+  const section = e.target.closest('.etape'); if (!section) return;
+  const x = QUESTIONS.find((q) => q.cle === section.dataset.cle);
+  if (e.target.closest('[data-retour]')) return suivante(-1);
+  if (e.target.closest('[data-suite]')) return suivante(1);
+  const note = e.target.closest('[data-note]');
+  if (note && x) {
+    R[x.cle] = num(note.dataset.note);
+    garder();
+    section.querySelectorAll('.etoile').forEach((b) => b.classList.toggle('pleine', num(b.dataset.note) <= R[x.cle]));
+    section.querySelector('.mot-note').textContent = x.mots[R[x.cle]] || '';
+    clearTimeout(section._t); section._t = setTimeout(() => { if (ici === x.cle) suivante(1); }, 850);
+    return;
+  }
+  const cran = e.target.closest('[data-cran]');
+  if (cran && x) return poserCran(cran, true);
+  const b = e.target.closest('[data-choix]');
+  if (!b || !x) return;
+  if (x.genre === 'plusieurs') {
+    const liste = Array.isArray(R[x.cle]) ? R[x.cle] : (R[x.cle] = []), k = liste.indexOf(b.dataset.choix), tous = choixDe(x);
+    /* un choix « seul » (aucune de ces courses) efface les autres, et s'efface dès qu'on en coche un autre */
+    if (k >= 0) liste.splice(k, 1);
+    else if ((tous.find((c) => c.cle === b.dataset.choix) || {}).seul) liste.splice(0, liste.length, b.dataset.choix);
+    else {
+      tous.filter((c) => c.seul).forEach((c) => { const n = liste.indexOf(c.cle); if (n >= 0) liste.splice(n, 1); });
+      if (!x.max || liste.length < x.max) liste.push(b.dataset.choix);
+    }
+    garder();
+    /* avec un plafond, l'ordre des choix se lit sur la pastille et, au plafond, les autres s'estompent ; sans plafond, une coche */
+    section.querySelectorAll('[data-choix]').forEach((c) => { const r = liste.indexOf(c.dataset.choix); c.setAttribute('aria-pressed', r >= 0 ? 'true' : 'false'); if (x.max) { c.querySelector('.marque-choix').textContent = r >= 0 ? r + 1 : ''; c.disabled = r < 0 && liste.length >= x.max; } });
+    const autre = section.querySelector('.autre');
+    if (autre) { const ouvert = liste.includes('autre'); autre.classList.toggle('ouvert', ouvert); if (ouvert && b.hasAttribute('data-autre')) autre.querySelector('input').focus(); }
+  } else {
+    R[x.cle] = b.dataset.choix;
+    garder();
+    section.querySelectorAll('[data-choix]').forEach((c) => c.setAttribute('aria-pressed', c === b ? 'true' : 'false'));
+    /* « Autre » ouvre sa ligne à remplir et attend ; tout autre choix passe à la suite */
+    const autre = section.querySelector('.autre'), libre = b.hasAttribute('data-autre');
+    if (autre) { autre.classList.toggle('ouvert', libre); if (libre) autre.querySelector('input').focus(); }
+    clearTimeout(section._t);
+    if (!x.dernier && !libre) section._t = setTimeout(() => { if (ici === x.cle) suivante(1); }, 480);
+  }
+});
+
+/* ─── L'échelle : le curseur se pose au cran touché, et suit le doigt qui glisse ─── */
+function poserCran(cran, valide) {
+  const echelle = cran.parentElement, section = cran.closest('.etape'), x = QUESTIONS.find((q) => q.cle === section.dataset.cle), crans = [...echelle.querySelectorAll('.cran')];
+  R[x.cle] = cran.dataset.cran;
+  garder();
+  echelle.style.setProperty('--v', crans.indexOf(cran));
+  echelle.classList.add('choisie');
+  crans.forEach((c) => c.setAttribute('aria-checked', c === cran ? 'true' : 'false'));
+  clearTimeout(section._t);
+  /* la réponse posée, on passe à la suite ; pendant qu'on glisse, on attend que le doigt se lève */
+  if (valide && !x.dernier) section._t = setTimeout(() => { if (ici === x.cle) suivante(1); }, 950);
+}
+let glisse = null;
+const cranSous = (echelle, clientX) => { const crans = [...echelle.querySelectorAll('.cran')], r = echelle.getBoundingClientRect(); return crans[Math.max(0, Math.min(crans.length - 1, Math.floor(((clientX - r.left) / r.width) * crans.length)))]; };
+conteneur.addEventListener('pointerdown', (e) => { const echelle = e.target.closest('.echelle'); glisse = echelle ? { echelle, x: e.clientX, bouge: false, cran: null } : null; });
+conteneur.addEventListener('pointermove', (e) => {
+  if (!glisse) return;
+  if (Math.abs(e.clientX - glisse.x) > 8) glisse.bouge = true;
+  if (glisse.bouge) { const c = cranSous(glisse.echelle, e.clientX); if (c !== glisse.cran) { glisse.cran = c; poserCran(c, false); } }
+});
+const lacher = () => { if (glisse && glisse.bouge && glisse.cran) poserCran(glisse.cran, true); glisse = null; };
+window.addEventListener('pointerup', lacher);
+window.addEventListener('pointercancel', lacher);
+conteneur.addEventListener('input', (e) => { const champ = e.target.closest('[data-libre]'); if (champ) { R[champ.dataset.libre + '-libre'] = champ.value; garder(); } });
+
+document.addEventListener('keydown', (e) => {
+  /* sur l'échelle, les flèches déplacent le curseur d'un cran */
+  const cran = e.target.closest && e.target.closest('.cran');
+  if (cran && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    const voisin = e.key === 'ArrowRight' ? cran.nextElementSibling : cran.previousElementSibling;
+    if (voisin && voisin.classList.contains('cran')) { e.preventDefault(); voisin.focus(); poserCran(voisin, true); }
+    return;
+  }
+  if (e.key === 'Enter' && QUESTIONS.some((q) => q.cle === ici || ici === 'accueil') && !e.target.closest('textarea, button, a')) { e.preventDefault(); suivante(1); }
+});
+
+/* ─── Le départ : le contexte du membre et les réglages, lus sur le site ─── */
+let construit = false;
+async function charger() {
+  if (!m) return panne();
+  attente();
+  let r = null, j = null;
+  try {
+    r = await requete(SITE + '/_functions/wrappedJeu?m=' + encodeURIComponent(m) + '&s=' + encodeURIComponent(s), {}, 20000);
+    try { j = await r.json(); } catch (e) { j = null; }
+  } catch (e) { r = null; }
+  if (r && r.status === 403 && j && j.raison === 'lien') return invalide();
+  if (!r || !r.ok || !j || j.ok !== true) return panne();
+  garder();
+  sortir.href = lienWrapped(); sortir.hidden = false;
+  const reglages = j.reglages || {};
+  lot = reglages.lot === true;
+  avisFin = reglages.avisFin || null;
+  if (reglages.avisOuvert !== true) return ferme();
+  if (!construit) {
+    lireJeu(j.jeu);
+    reprendre();
+    construire();
+    construit = true;
+  }
+  /* ?etape=<clé> ouvre directement une étape, pour les captures */
+  const voulue = P.get('etape');
+  montrer(posees().some((x) => x.cle === voulue) ? voulue : 'accueil', 1);
+}
+
+if (signal === 'invalide' || (!m && !signal)) invalide();
+else charger();
+</script>
+</body>
+</html>
