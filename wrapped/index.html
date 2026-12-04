@@ -773,8 +773,15 @@
 <script type="module">
 const P = new URLSearchParams(location.search);
 document.documentElement.classList.toggle('ios', /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+const lienValide = (m, s) => (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(m || '') && /^[0-9a-f]{40}$/.test(s || '') ? 'm=' + m + '&s=' + s : '');
 const H = new URLSearchParams(location.hash.slice(1));
-const LIEN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(H.get('m') || '') && /^[0-9a-f]{40}$/.test(H.get('s') || '') ? 'm=' + H.get('m') + '&s=' + H.get('s') : '';
+let LIEN = lienValide(H.get('m'), H.get('s'));
+if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
+try {
+  if (LIEN) sessionStorage.setItem('rdrWrappedLienV1', LIEN);
+  else if (!H.toString()) { const g = new URLSearchParams(sessionStorage.getItem('rdrWrappedLienV1') || ''); LIEN = lienValide(g.get('m'), g.get('s')); }
+  else sessionStorage.removeItem('rdrWrappedLienV1');
+} catch (e) { }
 const ESPACE = 'https://www.routedurhum.com/mon-espace-rhum';
 const montrer = (etat) => {
   const scene0 = document.getElementById('scene');
@@ -1290,7 +1297,7 @@ function poser(n) {
   document.getElementById('astuce').classList.toggle('vue', n === 1 && !matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches);
   route.querySelectorAll('.fl').forEach((b) => { b.disabled = Number(b.dataset.sens) < 0 ? n === 0 : n === N - 1; });
   document.querySelector('meta[name=theme-color]').setAttribute('content', st.backgroundColor);
-  history.replaceState(null, '', '?' + new URLSearchParams(Object.assign(Object.fromEntries(P), { ecran: n + 1 })).toString() + location.hash);
+  history.replaceState(null, '', '?' + new URLSearchParams(Object.assign(Object.fromEntries(P), { ecran: n + 1 })).toString());
   animer(sec);
 }
 const l1 = document.getElementById('lisere1'), l2 = document.getElementById('lisere2');

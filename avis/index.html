@@ -535,14 +535,14 @@ function ferme() {
     <div class="pied">${retour()}</div>
   </div>`);
 }
-/* réservé : le formulaire n'est ouvert qu'aux membres venus sur l'Espace Rhum au moins trois jours
-   (le site le dit par avisReserve, et refuse leurs réponses). */
+/* réservé : le formulaire n'est ouvert qu'aux membres qui ont le plus utilisé l'Espace Rhum
+   (le site le dit par avisReserve, et refuse les autres réponses). */
 function reserve() {
   etat('reserve', `<div class="colonne fin-avis">
     <div class="fa-tete">
       <p class="sur">Ton avis sur l’Espace Rhum</p>
       <h1 class="q">Ce questionnaire est <span class="lie">réservé</span></h1>
-      <p class="aide">Il s’adresse aux membres venus sur l’Espace Rhum au moins trois jours pendant l’édition. Merci d’avoir suivi la Route du Rhum 2026 avec nous.</p>
+      <p class="aide">Il s’adresse aux membres qui ont le plus utilisé l’Espace Rhum pendant l’édition. Merci d’avoir suivi la Route du Rhum 2026 avec nous.</p>
     </div>
     ${finOcSport()}
     <div class="pied">${retour()}</div>
