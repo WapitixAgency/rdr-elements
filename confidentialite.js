@@ -1,5 +1,5 @@
-/* rdr-elements confidentialite | source route-du-rhum abaff29 | rdr-confidentialite.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["confidentialite"]="abaff29";performance.mark("rdr-elements:confidentialite")}catch(e){}
+/* rdr-elements confidentialite | source route-du-rhum e024ab9 | rdr-confidentialite.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["confidentialite"]="e024ab9";performance.mark("rdr-elements:confidentialite")}catch(e){}
 ;(function(){
 (function () {
   'use strict';
@@ -127,6 +127,8 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["confidentialite"]="abaff29";p
                 ['Envoi de communications commerciales et marketing', 'Consentement'],
                 ['Mise à disposition d’un serveur photo et vidéo', 'Exécution du contrat'],
                 ['Campagne d’emailing', 'Consentement'],
+                 
+                ['Envoi d’e-mails ponctuels liés à l’Espace Rhum (bilan de fin d’édition, badge à débloquer, jeu ouvert), avec désinscription en un clic', 'Exécution du contrat / Intérêt légitime'],
                 ['Production de données à des fins de mesures d’audience, de compréhension du comportement de l’internaute, d’optimisation de l’ergonomie du site internet, optimisation parcours visiteurs', 'Consentement']
               ]
             } },
@@ -326,6 +328,7 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["confidentialite"]="abaff29";p
                 ['Sending commercial and marketing communications', 'Consent'],
                 ['Providing a photo and video server', 'Contract performance'],
                 ['Email campaign', 'Consent'],
+                ['Sending occasional emails about the Espace Rhum (end-of-edition recap, badge to unlock, open game), with one-click unsubscribe', 'Contract performance / Legitimate interest'],
                 ['Producing data for audience measurement, understanding user behaviour, optimizing the website’s usability and visitor journeys', 'Consent']
               ]
             } },
@@ -726,7 +729,8 @@ rdr-confidentialite .cfd.sous-420 .cfd-ajout{flex-direction:column;gap:var(--cfd
 
 
 
-      this._maj = '2026-10-10';
+
+      this._maj = '2026-12-04';
       this._chrome = null;
       this._attente = {};
       this._observateurs = [];
