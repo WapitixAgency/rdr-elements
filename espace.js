@@ -1,5 +1,5 @@
-/* rdr-elements espace | source route-du-rhum e024ab9 | espace-rhum.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["espace"]="e024ab9";performance.mark("rdr-elements:espace")}catch(e){}
+/* rdr-elements espace | source route-du-rhum 1da0c60 | espace-rhum.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["espace"]="1da0c60";performance.mark("rdr-elements:espace")}catch(e){}
 ;(function(){
 (function () {
   'use strict';
@@ -2935,6 +2935,21 @@ if (!customElements.get('espace-rhum')) {
     @media (max-width:767px){espace-rhum .ej-piste{--cartes:1.18;--gap:12px}espace-rhum .ej-fleche,espace-rhum .ej-tous{display:none}espace-rhum .ej-titre{font-size:28px}}
     @media (max-height:760px) and (min-width:768px){espace-rhum .ej-vis{height:112px}espace-rhum .ej-corps{gap:8px;padding:12px 14px 14px}}
     @media (prefers-reduced-motion:reduce){espace-rhum .ej-carte{transition:none}}
+    
+
+
+    espace-rhum .er-wrapped{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px 32px;padding:22px 28px 24px;border:1px solid rgba(252,241,80,.3);border-radius:14px 4px 14px 4px;background:linear-gradient(118deg,#16355D 0%,#0A1A35 64%);box-shadow:var(--er-shadow-md);overflow:hidden;--er-motif-c:rgba(93,191,192,.14);--er-motif-size:115% auto;--er-motif-pos:right center}
+    espace-rhum .er-wrapped-recit{grid-column:1/-1;display:flex;gap:5px;width:min(260px,60%)}
+    espace-rhum .er-wrapped-recit i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.2)}
+    espace-rhum .er-wrapped-recit i:nth-child(-n+2){background:#FCF150}
+    espace-rhum .er-wrapped-titre{margin:0;font:italic 400 clamp(26px,2.5vw,36px)/.95 var(--er-font-display);text-transform:uppercase;color:#fff;text-wrap:balance}
+    espace-rhum .er-wrapped-texte{margin:8px 0 0;max-width:60ch;font:500 13.5px/1.45 var(--er-font-body);color:var(--er-text-secondary)}
+    espace-rhum .er-wrapped-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:10px 18px}
+    espace-rhum .er-wrapped-actions .ej-jouer{min-height:44px;padding:0 18px}
+    espace-rhum .er-wrapped-avis{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+    espace-rhum .er-wrapped-avis .ej-lien{font-size:12px;color:#fff}
+    espace-rhum .er-wrapped-avis small{font:600 10.5px/1.2 var(--er-font-body);color:var(--er-text-muted)}
+    @media (max-width:767px){espace-rhum .er-wrapped{grid-template-columns:minmax(0,1fr);align-items:start;padding:18px 18px 20px}espace-rhum .er-wrapped-actions{justify-content:flex-start}espace-rhum .er-wrapped-avis{align-items:flex-start}espace-rhum .er-wrapped-titre{font-size:27px}}
   `;
   const JEUX_CSS = `
     espace-rhum .jt-bandeau{grid-column:1/-1;position:relative;display:flex;align-items:center;gap:16px;min-height:60px;margin:0;padding:8px 10px 8px 8px;overflow:hidden;border-radius:var(--er-radius-md,14px);background:radial-gradient(120% 180% at 0% 50%,rgba(93,191,192,.28) 0%,rgba(93,191,192,0) 46%),linear-gradient(100deg,#0D4250 0%,#0B2C4A 52%,#0A1A35 100%);border:1px solid rgba(252,241,80,.3);color:#fff;font-family:var(--er-font-body)}
@@ -14534,6 +14549,7 @@ if (!customElements.get('espace-rhum')) {
           <div class="er-sidebar-backdrop" data-action="toggle-sidebar" aria-hidden="true"></div>
           ${this._buildSidebar()}
           <main class="er-dashboard${this._payload?.top50 && this._payload.top50.lignes?.length ? ' er-dashboard--top50' : ''}">
+            ${this._buildWrappedWidget()}
             ${this._buildHeroWidget()}
             ${this._buildFlashNewsWidget()}
             ${this._buildBadgesMiniWidget()}
@@ -18442,6 +18458,32 @@ if (!customElements.get('espace-rhum')) {
       }
       return heure ? jour + ' · ' + heure : jour;
     }
+    
+
+
+
+    _buildWrappedWidget() {
+      const w = this._payload && this._payload.wrapped;
+      const sur = (u) => (/^https:\/\/www\.routedurhum\.com\/_functions\/(wrapped|avis)\?/.test(String(u || '')) ? String(u) : '');
+      const url = sur(w && w.url);
+      if (!url) return '';
+      const en = this._lang() === 'en', T = (fr, an) => (en ? an : fr);
+      const avis = sur(w.avis);
+      let fin = '';
+      if (avis && w.avisFin) {
+        const d = new Date(Date.parse(w.avisFin) - 1);
+        if (!isNaN(d.getTime())) fin = T('Jusqu’au ', 'Until ') + d.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', timeZone: 'Europe/Paris' });
+      }
+      return '<section class="er-wrapped er-motif-host er-motif-host--filaire" data-slot="wrapped" role="region" aria-labelledby="er-wrapped-titre">' +
+        '<div class="er-wrapped-recit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
+        '<div class="er-wrapped-corps"><h2 class="er-wrapped-titre" id="er-wrapped-titre">' + T('Ton Wrapped Route du Rhum 2026', 'Your Route du Rhum 2026 Wrapped') + '</h2>' +
+          '<p class="er-wrapped-texte">' + escapeHtml(T('Ton édition racontée en quelques écrans, à revoir et à partager.', 'Your edition told in a few screens, to replay and share. In French.')) + '</p></div>' +
+        '<div class="er-wrapped-actions">' +
+          (avis ? '<span class="er-wrapped-avis"><a class="ej-lien" href="' + escapeHtml(avis) + '" rel="noopener">' + T('Donner mon avis', 'Give my feedback') + '</a>' + (fin ? '<small>' + escapeHtml(fin) + '</small>' : '') + '</span>' : '') +
+          '<a class="ej-jouer" href="' + escapeHtml(url) + '" rel="noopener">' + T('Voir mon Wrapped', 'See my Wrapped') + jtSvg(JT_I_FLECHE) + '</a>' +
+        '</div></section>';
+    }
+
     _buildLeaderboardTeaserWidget() {
       const en = this._lang() === 'en';
       const date = this._top50DateOuverture(en);
