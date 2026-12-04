@@ -535,6 +535,19 @@ function ferme() {
     <div class="pied">${retour()}</div>
   </div>`);
 }
+/* réservé : le formulaire n'est ouvert qu'aux membres venus sur l'Espace Rhum au moins trois jours
+   (le site le dit par avisReserve, et refuse leurs réponses). */
+function reserve() {
+  etat('reserve', `<div class="colonne fin-avis">
+    <div class="fa-tete">
+      <p class="sur">Ton avis sur l’Espace Rhum</p>
+      <h1 class="q">Ce questionnaire est <span class="lie">réservé</span></h1>
+      <p class="aide">Il s’adresse aux membres venus sur l’Espace Rhum au moins trois jours pendant l’édition. Merci d’avoir suivi la Route du Rhum 2026 avec nous.</p>
+    </div>
+    ${finOcSport()}
+    <div class="pied">${retour()}</div>
+  </div>`);
+}
 
 /* ─── Le formulaire : l'accueil, une étape par question (remplie quand elle paraît), le merci ─── */
 function construire() {
@@ -659,6 +672,7 @@ async function envoyer() {
   if (r && r.ok && j && j.ok === true) return montrer('merci', 1);
   if (r && r.status === 403 && j && j.raison === 'lien') return invalide();
   if (r && r.status === 403 && j && j.raison === 'ferme') return ferme();
+  if (r && r.status === 403 && j && j.raison === 'reserve') return reserve();
   rate.textContent = r && r.status === 429 ? 'Trop d’envois d’affilée. Attends une minute avant de réessayer, tes réponses sont gardées.' : 'L’envoi n’a pas abouti. Tes réponses sont gardées, réessaie dans un instant.';
   rate.hidden = false;
 }
@@ -762,6 +776,7 @@ async function charger() {
   const reglages = j.reglages || {};
   lot = reglages.lot === true;
   avisFin = reglages.avisFin || null;
+  if (j.avisReserve === true) return reserve();
   if (reglages.avisOuvert !== true) return ferme();
   if (!construit) {
     lireJeu(j.jeu);
