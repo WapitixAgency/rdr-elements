@@ -50,6 +50,7 @@
   .dit { font-size: 16px; line-height: 1.5; font-weight: 500; max-width: 34ch; }
   .dit b { font-weight: 800; }
   .fin { font-size: 13px; line-height: 1.45; font-weight: 600; opacity: .78; }
+  .fin a.reglement { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
   .m1 { margin-top: 12px; } .m2 { margin-top: 20px; } .m3 { margin-top: 32px; }
   .ns { white-space: nowrap; }
   sup { font-size: .6em; line-height: 0; vertical-align: .55em; }
@@ -1241,7 +1242,7 @@ if (!LEGER) ecran('Le ponton d’honneur', 'e-carte', `
     ${T(['Merci d’avoir', 'fait la route', 'avec nous'])}
     ${AVIS ? '' : '<p class="dit m2 r" style="--d:.5">Rendez-vous en 2030 pour la prochaine Route du Rhum.</p>'}${AVIS ? `<p class="dit m2 r" style="--d:.5">Dis-nous en trois minutes ce que tu as pensé de l’Espace Rhum${affiche ? `. En répondant, tu es automatiquement inscrit au tirage au sort de <b>l’affiche du vainqueur, dédicacée par ${esc(nom(rec))}</b>, nouveau détenteur du record` : '. Ton avis prépare la prochaine édition'}.</p>` : ''}
     <div class="boutons m3 r" style="--d:.65">${AVIS ? `<a class="bouton" href="../avis/#${esc(LIEN)}">Je donne mon avis</a>` : ''}<button class="bouton bouton--creux" data-aller="0">Revoir mon Wrapped</button></div>
-    ${AVIS ? `<p class="fin m2 r" style="--d:.8">Le questionnaire reste ouvert jusqu’au ${exposant(date(REG.avisFin))}.<span class="suite"> Rendez-vous en 2030 pour la prochaine Route du Rhum.</span></p>` : ''}
+    ${AVIS ? `<p class="fin m2 r" style="--d:.8">Le questionnaire reste ouvert jusqu’au ${exposant(date(REG.avisFin))}.${affiche ? ' <a class="reglement" href="https://www.routedurhum.com/reglements#questionnaire-espace-rhum" target="_blank" rel="noopener">Règlement du tirage au sort</a>.' : ''}<span class="suite"> Rendez-vous en 2030 pour la prochaine Route du Rhum.</span></p>` : ''}
   </div>
   <div class="b">${affiche ? `<figure class="affiche"><img src="${affiche}" alt="L’affiche du vainqueur, ${esc(nom(rec))}"><figcaption>À gagner</figcaption></figure>` : `<img class="tymal" src="${TY('banderole')}" alt="">`}</div>`);
 }
