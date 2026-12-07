@@ -1239,11 +1239,11 @@ if (!LEGER) ecran('Le ponton d’honneur', 'e-carte', `
   ${motif}
   <div class="a">
     ${T(['Merci d’avoir', 'fait la route', 'avec nous'])}
-    ${AVIS ? '' : '<p class="dit m2 r" style="--d:.5">Rendez-vous en 2030 pour la prochaine Route du Rhum.</p>'}${AVIS ? `<p class="dit m2 r" style="--d:.5">Dis-nous en trois minutes ce que tu as pensé de l’Espace Rhum${affiche ? `, et tente de gagner <b>une affiche officielle dédicacée par ${esc(nom(rec))}</b>, vainqueur 2026 et nouveau détenteur du record` : '. Ton avis prépare la prochaine édition'}.</p>` : ''}
+    ${AVIS ? '' : '<p class="dit m2 r" style="--d:.5">Rendez-vous en 2030 pour la prochaine Route du Rhum.</p>'}${AVIS ? `<p class="dit m2 r" style="--d:.5">Dis-nous en trois minutes ce que tu as pensé de l’Espace Rhum${affiche ? `. En répondant, tu es automatiquement inscrit au tirage au sort de <b>l’affiche du vainqueur, dédicacée par ${esc(nom(rec))}</b>, nouveau détenteur du record` : '. Ton avis prépare la prochaine édition'}.</p>` : ''}
     <div class="boutons m3 r" style="--d:.65">${AVIS ? `<a class="bouton" href="../avis/#${esc(LIEN)}">Je donne mon avis</a>` : ''}<button class="bouton bouton--creux" data-aller="0">Revoir mon Wrapped</button></div>
     ${AVIS ? `<p class="fin m2 r" style="--d:.8">Le questionnaire reste ouvert jusqu’au ${exposant(date(REG.avisFin))}.<span class="suite"> Rendez-vous en 2030 pour la prochaine Route du Rhum.</span></p>` : ''}
   </div>
-  <div class="b">${affiche ? `<figure class="affiche"><img src="${affiche}" alt="L’affiche officielle du vainqueur, ${esc(nom(rec))}"><figcaption>À gagner</figcaption></figure>` : `<img class="tymal" src="${TY('banderole')}" alt="">`}</div>`);
+  <div class="b">${affiche ? `<figure class="affiche"><img src="${affiche}" alt="L’affiche du vainqueur, ${esc(nom(rec))}"><figcaption>À gagner</figcaption></figure>` : `<img class="tymal" src="${TY('banderole')}" alt="">`}</div>`);
 }
 const scene = document.getElementById('scene'), cont = document.getElementById('ecrans');
 cont.innerHTML = E.map((e, i) => `<section class="ecran ${e.classe}" aria-label="${esc(e.etape)}, pointage ${i + 1} sur ${E.length}" aria-hidden="true">${e.html}</section>`).join('');

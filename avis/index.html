@@ -73,6 +73,18 @@
   /* ce qu'on peut gagner en répondant (seulement quand le lot est annoncé) */
   .gain { display: flex; align-items: center; gap: 10px; max-width: 46ch; margin-top: 12px; padding: 9px 12px; border-radius: 3px 15px 3px 15px; background: #fff; font-size: 13px; line-height: 1.35; font-weight: 700; }
   .gain b { flex: none; padding: 5px 8px 4px; border-radius: 3px 8px 3px 8px; background: var(--jaune); font-size: 11px; font-weight: 800; white-space: nowrap; }
+  /* l'affiche à gagner, sur l'accueil : la vignette de l'affiche, puis ce qu'on gagne et comment */
+  .gain.lot { align-items: stretch; gap: 14px; max-width: 520px; margin-top: 16px; padding: 12px 16px 12px 12px; box-shadow: inset 0 0 0 2px var(--jaune); }
+  .gain.lot img { flex: none; width: 68px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px 9px 3px 9px; background: var(--marine); rotate: -3deg; box-shadow: 0 6px 14px rgba(22, 53, 93, .25); }
+  .gain.lot .gain-texte { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; }
+  .gain.lot strong { font-size: 15px; line-height: 1.25; font-weight: 800; }
+  .gain.lot small { font-size: 12.5px; line-height: 1.4; font-weight: 600; }
+  /* le rappel du tirage, au-dessus du bouton d'envoi */
+  .tirage { margin-top: 14px; max-width: 46ch; font-size: 13px; line-height: 1.4; font-weight: 700; color: var(--vert-3); }
+  /* une question sans réponse : dit sous les choix, le bouton attend */
+  .requis { margin-top: 12px; font-size: 13.5px; font-weight: 800; color: var(--marine); }
+  .requis::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--jaune); vertical-align: 1px; }
+  .bouton.attend { opacity: .45; }
   .aide b { font-weight: 800; }
   .petit { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--vert-3); }
 
@@ -300,6 +312,16 @@ function requete(url, options, ms) {
 
 /* ─── Ce qu'on sait déjà du membre (son jeu figé) : on ne le lui redemande pas, on s'en sert ─── */
 let D = {}, J = {}, Co = {}, Sk = {}, venu = false, joues = [], lot = false, avisFin = null;
+/* le lot : l'affiche du vainqueur, dédicacée, tirée au sort parmi ceux qui répondent */
+let vainqueur = 'Tom Laperche', afficheLot = '';
+function lireLot(course) {
+  const rec = course && typeof course === 'object' && course.record && typeof course.record === 'object' ? course.record : {};
+  const mot = (s) => String(s || '').trim().toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (t, a, b) => a + b.toUpperCase());
+  const n = (mot(rec.prenom) + ' ' + mot(rec.nom)).trim();
+  if (n) vainqueur = n;
+  const u = String(rec.visuel || '');
+  afficheLot = /^https:\/\/static\.wixstatic\.com\/media\/[\w~.-]+$/.test(u) ? u + '/v1/fill/w_200,h_266,al_c,q_85,enc_auto/affiche.jpg' : '';
+}
 /* les jeux ne se ressemblent pas : chacun est nommé avec ce qu'on y faisait */
 const JEUX = [
   { cle: 'roue', texte: 'La roue', detail: 'un tour, et peut-être un lot', joue: () => J.roue && num(J.roue.tours) },
@@ -556,22 +578,24 @@ function construire() {
     <h1 class="q">C’était une première</h1>
     <p class="aide">Pour cette édition, on a voulu que la Route du Rhum se vive aussi depuis le site, avec ton Espace Rhum, les jeux concours, les badges et la carte interactive du village.</p>
     <p class="aide"><b>Dis-nous ce qui t’a plu et ce qu’on doit pousser plus loin.</b> C’est ce qui dessinera la suite.</p>
-    ${lot ? '<p class="gain"><b>À gagner</b><span>En répondant, tu tentes de gagner une affiche officielle dédicacée par Tom Laperche, vainqueur 2026.</span></p>' : ''}
-    <p class="petit">${posees().filter((q) => !estPrecision(q)).length} questions courtes, trois minutes environ. Elles s’adaptent à tes réponses, et rien n’est obligatoire.</p>
+    ${lot ? `<div class="gain lot">${afficheLot ? `<img src="${esc(afficheLot)}" alt="L’affiche du vainqueur, ${esc(vainqueur)}">` : ''}<div class="gain-texte"><b>À gagner</b><strong>L’affiche du vainqueur, dédicacée par ${esc(vainqueur)}</strong><small>Réponds au questionnaire jusqu’au bout et tu es automatiquement inscrit au tirage au sort.</small></div></div>` : ''}
+    <p class="petit">${posees().filter((q) => !estPrecision(q)).length} questions courtes, trois minutes environ. Elles s’adaptent à tes réponses ; seuls les mots libres sont facultatifs.</p>
     <img class="tymal" src="${TYMAL('18789740b75547869e150140259392d6')}" alt="">
     <div class="pied"><button class="bouton" type="button" data-suite>C’est parti</button></div>
   </div></section>`;
   const questions = QUESTIONS.map((x) => `<section class="etape" data-cle="${esc(x.cle)}" aria-hidden="true"><div class="colonne">
     <p class="sur"></p><h1 class="q"></h1><p class="aide"></p>
     <div class="corps"></div>
-    ${x.dernier ? '<p class="rate" role="alert" hidden></p>' : ''}
-    <div class="pied"><button class="lien" type="button" data-retour>Retour</button>${x.dernier ? '<button class="bouton pousse" type="button" data-suite>Envoyer mes réponses</button>' : (x.genre === 'plusieurs' || (Array.isArray(x.choix) && x.choix.some((c) => c.autre))) ? '<button class="bouton pousse" type="button" data-suite>Continuer</button>' : '<button class="lien pousse" type="button" data-suite>Passer</button>'}</div>
+    <p class="requis" role="alert" hidden>Choisis une réponse pour continuer.</p>
+    ${x.dernier ? '<p class="tirage" hidden></p><p class="rate" role="alert" hidden></p>' : ''}
+    <div class="pied"><button class="lien" type="button" data-retour>Retour</button><button class="bouton pousse" type="button" data-suite>${x.dernier ? 'Envoyer mes réponses' : 'Continuer'}</button></div>
   </div></section>`).join('');
   const merci = `<section class="etape" data-cle="merci" aria-hidden="true"><div class="colonne fin-avis">
     <div class="fa-tete">
       <p class="sur">C’est envoyé</p>
       <h1 class="q">Merci pour ta <span class="lie">participation !</span></h1>
       <p class="aide">Ton avis nous aide à améliorer ton expérience et à imaginer la suite de l’aventure à tes côtés.</p>
+      ${lot ? `<p class="gain"><b>Tirage au sort</b><span>Tu es inscrit au tirage au sort de l’affiche du vainqueur, dédicacée par ${esc(vainqueur)}.</span></p>` : ''}
     </div>
     ${finOcSport()}
     <div class="pied">${retour()}</div>
@@ -606,6 +630,25 @@ function remplir(section, x) {
   }
   if (x.dernier) corps += `<label class="etiquette">Un mot pour l’équipe&nbsp;? (facultatif)<textarea class="champ" rows="2" maxlength="200" data-libre="mot">${esc(R['mot-libre'] || '')}</textarea></label>`;
   section.querySelector('.corps').innerHTML = corps;
+  const tirage = section.querySelector('.tirage');
+  if (tirage) { tirage.textContent = lot ? `En envoyant tes réponses, tu es inscrit au tirage au sort de l’affiche du vainqueur, dédicacée par ${vainqueur}.` : ''; tirage.hidden = !lot; }
+  section.querySelector('.requis').hidden = true;
+  majAttente(section, x);
+}
+
+/* Toutes les questions appellent une réponse ; seuls les mots libres (« Autre », le mot pour l'équipe) sont facultatifs */
+function repondu(x) {
+  const v = R[x.cle], liste = choixDe(x), permis = (c) => liste.some((k) => k.cle === c);
+  if (x.genre === 'etoiles') return Number.isInteger(v) && v >= 1 && v <= 5;
+  if (x.genre === 'plusieurs') return Array.isArray(v) && v.some(permis);
+  return typeof v === 'string' && permis(v);
+}
+function majAttente(section, x) {
+  const s = section || (ici && trouve(ici)), q = x || QUESTIONS.find((k) => k.cle === ici);
+  if (!s || !q) return;
+  const ok = repondu(q), bouton = s.querySelector('.pied [data-suite]');
+  if (bouton) { bouton.classList.toggle('attend', !ok); bouton.setAttribute('aria-disabled', ok ? 'false' : 'true'); }
+  if (ok) s.querySelector('.requis').hidden = true;
 }
 
 function montrer(cle, sens) {
@@ -632,6 +675,12 @@ function montrer(cle, sens) {
 }
 function suivante(sens) {
   const courante = QUESTIONS.find((q) => q.cle === ici);
+  /* une question sans réponse ne laisse pas passer : on le dit sous ses choix */
+  if (sens > 0 && courante && !repondu(courante)) {
+    const requis = trouve(ici).querySelector('.requis');
+    requis.hidden = false;
+    return;
+  }
   /* la dernière question n'avance pas : elle envoie */
   if (sens > 0 && courante && courante.dernier) return envoyer();
   const ordre = ['accueil'].concat(posees().map((x) => x.cle), ['merci']);
@@ -684,6 +733,7 @@ conteneur.addEventListener('click', (e) => {
   const x = QUESTIONS.find((q) => q.cle === section.dataset.cle);
   if (e.target.closest('[data-retour]')) return suivante(-1);
   if (e.target.closest('[data-suite]')) return suivante(1);
+  if (x) setTimeout(() => majAttente(section, x), 0);
   const note = e.target.closest('[data-note]');
   if (note && x) {
     R[x.cle] = num(note.dataset.note);
@@ -775,6 +825,7 @@ async function charger() {
   sortir.href = lienWrapped(); sortir.hidden = false;
   const reglages = j.reglages || {};
   lot = reglages.lot === true;
+  lireLot(reglages.course);
   avisFin = reglages.avisFin || null;
   if (j.avisReserve === true) return reserve();
   if (reglages.avisOuvert !== true) return ferme();
