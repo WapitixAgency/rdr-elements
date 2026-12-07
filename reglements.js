@@ -1,5 +1,5 @@
-/* rdr-elements reglements | source route-du-rhum 805e073 | rdr-reglements.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["reglements"]="805e073";performance.mark("rdr-elements:reglements")}catch(e){}
+/* rdr-elements reglements | source route-du-rhum 3940c68 | rdr-reglements.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["reglements"]="3940c68";performance.mark("rdr-elements:reglements")}catch(e){}
 ;(function(){
 (function () {
   'use strict';
@@ -13,6 +13,7 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["reglements"]="805e073";perfor
 
 
   const IC = {
+    gift: '<path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/>',
     camera: '<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/>',
     scrollText: '<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
     fileText: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/>',
@@ -768,6 +769,150 @@ try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["reglements"]="805e073";perfor
             { ul: [
               'Enregistrement de la participation des Participants ;',
               'Prise de contact avec le gagnant et livraison des dotations ;',
+              'Traitement des éventuelles réclamations ;'
+            ] },
+            '{b}9.4.{/b} Les données personnelles sont destinées à l’Organisateur. Dans la stricte limite des finalités énoncées, elles sont transmises aux sous-traitants suivants :',
+            { ul: [
+              'Le prestataire en charge de l’hébergement du site internet ;'
+            ] },
+            'Ces sous-traitants interviennent uniquement sur instructions de l’Organisateur et présentent les garanties requises par le RGPD.',
+            '{b}9.5.{/b} Les données collectées sont conservées pendant une durée de 1 an.',
+            '{b}9.6.{/b} Les personnes concernées par le traitement de leurs Données peuvent exercer leurs droits d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité, auprès de OC SPORT PEN DUICK aux coordonnées suivantes :',
+            '{a:mailto:rgpd@ocsport.com}rgpd@ocsport.com{/a} ;',
+            '6 rue du Sous-Marin Vénus – Zac de Keroman 56100 Lorient.',
+            'En cas de litige non résolu, le participant peut adresser une réclamation auprès de la CNIL (www.cnil.fr).'
+          ]
+        },
+        {
+          num: '10', icone: 'gavel', court: 'Litiges et loi applicable', titre: 'Règlement des litiges et loi applicable',
+          blocs: [
+            'Le présent règlement de jeu est soumis à la loi française.',
+            'La participation au Jeu implique l’acceptation sans réserve du présent règlement. En cas de difficulté d’interprétation ou d’application, les décisions de l’Organisateur seront souveraines et sans appel.',
+            'Il ne sera répondu à aucune demande ou réclamation téléphonique concernant l’application ou l’interprétation du Règlement. Toute contestation ou réclamation relative au Jeu-concours devra être formulée par écrit à l’adresse de l’Organisateur au 6 rue du Sous-Marin Vénus – Zac de Keroman 56100 Lorient.',
+            'Plus aucune contestation ne sera prise en compte huit (8) jours après la clôture du Jeu.'
+          ]
+        }
+      ]
+    },
+    {
+      
+
+
+
+
+
+
+
+
+      id: 'questionnaire-espace-rhum',
+      actif: true,
+      icone: 'gift',
+      nom: 'Questionnaire Mon Espace Rhum',
+      nature: { fr: 'Jeu-concours', en: 'Prize competition' },
+      debut: '2026-12-07',
+      fin: '2026-12-31',
+      publieLe: '2026-12-07',
+      version: '2026-12-07',
+      organisateur: 'OC Sport Pen Duick',
+      participer: { href: '/mon-espace-rhum', fr: 'Le questionnaire, depuis Mon Espace Rhum ou l’e-mail reçu', en: 'The survey, from My Espace Rhum or the e-mail received' },
+      pdf: '',
+      articles: [
+        {
+          num: '1', icone: 'building', court: 'Description', titre: 'Description',
+          blocs: [
+            'La société {b}OC SPORT PEN DUICK{/b}, au capital de 884 000,00€, enregistrée au RCS de Lorient sous le numéro 521 573 394, dont le siège social est situé 6 rue du Sous-Marin Vénus - 56100 Lorient (ci-après « {b}l’Organisateur{/b} »), organise, dans le cadre de l’édition 2026 de la Route du Rhum, un jeu-concours gratuit et sans obligation d’achat par tirage au sort, intitulé « Questionnaire Mon Espace Rhum » (ci-après le « {b}Jeu{/b} »), accessible depuis la rubrique Mon Espace Rhum : {a:/mon-espace-rhum}https://www.routedurhum.com/mon-espace-rhum{/a}',
+            'Le gagnant sera désigné suivant les conditions définies ci-après par le présent règlement (ci-après le « {b}Règlement{/b} »).',
+            'Le Règlement est disponible : {a:/reglements#questionnaire-espace-rhum}routedurhum.com/reglements#questionnaire-espace-rhum{/a} et peut également être communiqué, à titre gratuit, sur simple demande formulée auprès de l’Organisateur, à l’adresse mentionnée ci-dessus.'
+          ]
+        },
+        {
+          num: '2', icone: 'calendarDays', court: 'Durée du jeu', titre: 'Durée du jeu',
+          blocs: [
+            'Le Jeu se déroule du 07/12/2026 jusqu’au 31/12/2026 à 23h59.',
+            'L’Organisateur se réserve la possibilité de réduire ou de prolonger la durée du Jeu.'
+          ]
+        },
+        {
+          num: '3', icone: 'listChecks', court: 'Conditions de participation', titre: 'Conditions de participation',
+          blocs: [
+            '{b}3.1.{/b} Le Jeu est totalement gratuit.',
+            '{b}3.2.{/b} Le Jeu est ouvert à toute personne physique majeure résidant en France métropolitaine, disposant d’un accès internet et d’un compte Mon Espace Rhum (ci-après dénommé le « {b}Participant{/b} »).',
+            '{b}3.3.{/b} Le questionnaire est proposé aux membres de Mon Espace Rhum qui ont utilisé la rubrique pendant l’édition 2026 : au moins trois jours de présence et une place dans la première moitié du classement des points arrêté le 02/12/2026 à 23h59. Les autres membres ne peuvent pas y répondre.',
+            '{b}3.4.{/b} La participation au Jeu-concours implique l’acceptation sans réserve du Règlement dans son intégralité par chaque Participant. L’Organisateur se réserve le droit de disqualifier tout Participant qui ne respecterait pas le Règlement.',
+            '{b}3.5.{/b} Les collaborateurs de l’Organisateur ne sont pas autorisés à participer au Jeu.',
+            '{b}3.6.{/b} La participation est limitée à une seule participation par compte Mon Espace Rhum.'
+          ]
+        },
+        {
+          num: '4', icone: 'megaphone', court: 'Créateurs de contenu', titre: 'Promotion du jeu concours par un ou plusieurs créateur(s) de contenu',
+          blocs: [
+            'Dans le cas où la promotion du Jeu est effectuée par un ou plusieurs créateurs de contenu (ci-après les « {b}Influenceurs{/b} »), ces derniers ne sont en aucun cas co-organisateurs du Jeu, ils procèdent uniquement à la promotion du jeu concours.',
+            'L’Organisateur décline toute responsabilité, civile ou pénale, à l’égard de tout manquement, déclaration, acte ou omission imputable aux Influenceurs, notamment dans l’hypothèse où ces derniers outrepasseraient leur mission de promotion du Jeu.'
+          ]
+        },
+        {
+          num: '5', icone: 'fileText', court: 'Modalités de participation', titre: 'Modalités de participation',
+          blocs: [
+            'Pour participer, le Participant ouvre le questionnaire de satisfaction depuis Mon Espace Rhum ou depuis le lien personnel reçu par e-mail, répond à l’ensemble des questions obligatoires et envoie ses réponses avant la date de fin du Jeu. L’envoi des réponses vaut inscription au tirage au sort.',
+            'Toute participation incomplète, erronée ou réalisée après la date limite sera considérée comme nulle.'
+          ]
+        },
+        {
+          num: '6', icone: 'target', court: 'Désignation du gagnant', titre: 'Désignation du gagnant',
+          blocs: [
+            'Le gagnant sera désigné par tirage au sort parmi les Participants ayant envoyé leurs réponses au questionnaire, sous réserve d’avoir respecté les critères de participation énumérés aux articles 3 et 5 des présentes. Le tirage au sort sera effectué par l’Organisateur dans les quinze (15) jours suivant la clôture du Jeu.',
+            'Le gagnant sera informé directement par l’Organisateur par {b}email et/ou appel téléphonique{/b} dans un délai maximal de {b}7{/b} jours suivant le tirage au sort.'
+          ]
+        },
+        {
+          num: '7', icone: 'trophy', court: 'Dotation', titre: 'Désignation et remise des dotations',
+          blocs: [
+            '{b}7.1.{/b} Le Jeu est doté de la dotation suivante :',
+            { ul: [
+              '{b}Une affiche de la Route du Rhum - Destination Guadeloupe 2026 du vainqueur, Tom Laperche, dédicacée par lui{/b}, d’une valeur commerciale de {b}16,90{/b}€ TTC.'
+            ] },
+            'Les frais de livraison de la dotation sont pris en charge par l’Organisateur.',
+            'Le lot n’est ni échangeable, ni remboursable, ni cessible. L’Organisateur se réserve le droit de remplacer le lot par un produit de nature et de valeur équivalentes en cas de nécessité.',
+            '{b}7.2.{/b} Une fois que l’Organisateur aura contacté le gagnant pour l’informer, il devra communiquer à l’Organisateur les éléments suivants :',
+            { ul: [
+              'nom et prénom ;',
+              'numéro de téléphone ;',
+              'adresse email ;',
+              'adresse postale.'
+            ] },
+            'En outre, en cas d’impossibilité pour l’Organisateur de :',
+            { ul: [
+              'Délivrer au Gagnant la Dotation remportée, et ce quelle qu’en soit la cause, l’Organisateur se réserve le droit d’y substituer une Dotation de valeur équivalente, ce que tout Participant consent,',
+              'De contacter et d’obtenir les informations susmentionnées de la part du Gagnant dans un délai maximal de 48 heures à compter de la prise de contact par mail ou téléphone, l’Organisateur se réserve le droit de procéder à un nouveau tirage au sort.'
+            ] },
+            'Aucun message ne sera envoyé aux Participants n’ayant pas remporté la dotation, seul le Gagnant sera contacté par l’Organisateur.'
+          ]
+        },
+        {
+          num: '8', icone: 'alert', court: 'Responsabilité', titre: 'Responsabilité',
+          blocs: [
+            'La responsabilité de l’Organisateur ne pourra être engagée en cas de force majeure ou d’événements indépendants de sa volonté empêchant le bon déroulement du Jeu.',
+            'L’Organisateur ne saurait être tenu responsable en cas de problèmes de connexion, de défaillances techniques, de perte de données ou de tout autre problème lié à l’utilisation de la plateforme « Mon Espace Rhum ».',
+            'L’Organisateur ne saurait voir sa responsabilité engagée du fait de l’impossibilité de contacter le Gagnant. A ce titre, l’Organisateur ne pourra pas être responsable des erreurs éventuelles portant sur l’adresse postale communiquée par le Gagnant.',
+            'En outre, l’Organisateur ne saurait voir sa responsabilité engagée en cas d’une quelconque complication liée à la livraison de la Dotation (retard de livraison, erreur de livraison, Dotation endommagée, etc).',
+            'L’Organisateur pourra annuler tout ou partie du Jeu-concours s’il apparaît que des fraudes sont intervenues sous quelque forme que ce soit, notamment de manière informatique dans le cadre de la participation au Jeu-concours. A ce titre, il se réserve le droit de ne pas attribuer la Dotation aux fraudeurs.'
+          ]
+        },
+        {
+          num: '9', icone: 'lock', court: 'Données personnelles', titre: 'Protection des données à caractère personnel',
+          blocs: [
+            '{b}9.1.{/b} L’Organisateur se conforme au cadre légal ou réglementaire applicable en matière de protection des données à caractère personnel, en particulier la loi Informatique et Libertés n° 78-17 du 6 janvier 1978 modifiée ainsi que le règlement (UE) 2016/679 (RGPD).',
+            'Les termes utilisés dans le présent article sont définis tel qu’indiqué dans le RGPD.',
+            'Dans le cadre de l’exécution du jeu concours, l’Organisateur sera amené à traiter des données à caractère personnel du Participant (ci-après dénommées les « {b}Données{/b} ») pour son propre compte et pour ses propres finalités en qualité de responsable de traitement.',
+            '{b}9.2.{/b} L’Organisateur collecte et traite les données personnelles des Participants suivantes :',
+            { ul: [
+              'identifiant du compte Mon Espace Rhum et réponses au questionnaire ;',
+              'pour le gagnant : nom et prénom, numéro de téléphone, adresse email et adresse postale.'
+            ] },
+            '{b}9.3.{/b} L’Organisateur collecte et traite des Données des Participants pour les finalités suivantes :',
+            { ul: [
+              'Enregistrement de la participation des Participants ;',
+              'Prise de contact avec le gagnant et livraison de la dotation ;',
               'Traitement des éventuelles réclamations ;'
             ] },
             '{b}9.4.{/b} Les données personnelles sont destinées à l’Organisateur. Dans la stricte limite des finalités énoncées, elles sont transmises aux sous-traitants suivants :',
