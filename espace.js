@@ -1,5 +1,5 @@
-/* rdr-elements espace | source route-du-rhum 1da0c60 | espace-rhum.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["espace"]="1da0c60";performance.mark("rdr-elements:espace")}catch(e){}
+/* rdr-elements espace | source route-du-rhum 805e073 | espace-rhum.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["espace"]="805e073";performance.mark("rdr-elements:espace")}catch(e){}
 ;(function(){
 (function () {
   'use strict';
@@ -2332,6 +2332,9 @@ if (!customElements.get('espace-rhum')) {
     'Réafficher la colonne « Pour toi »': 'Show the “For you” column again',
      
     'Prochain palier :': 'Next tier:',
+     
+    'Saison terminée, ton palier est figé.': 'Season over, your tier is frozen.',
+    'La saison est terminée, tes points sont figés depuis le 2 décembre.': 'The season is over, your points have been frozen since 2 December.',
     'Palier maximum atteint': 'Top tier reached',
     "Le classement s'ouvrira quand nous serons assez nombreux.":
       'The leaderboard opens once there are enough of us.',
@@ -14822,10 +14825,14 @@ if (!customElements.get('espace-rhum')) {
 
       const auSommet   = !!(prog && !prog.next);
       const avance     = prog ? prog.progress : 0;
-      const barre      = !auSommet && !!prog;
-      const suite      = prog && prog.next
-        ? `Prochain palier : <b>${escapeHtml(prog.next)}</b>`
-        : 'Le classement s\'ouvrira quand nous serons assez nombreux.';
+       
+      const finie      = payload?.stats?.saisonClose === true && !!prog;
+      const barre      = !auSommet && !!prog && !finie;
+      const suite      = finie
+        ? 'Saison terminée, ton palier est figé.'
+        : (prog && prog.next
+          ? `Prochain palier : <b>${escapeHtml(prog.next)}</b>`
+          : 'Le classement s\'ouvrira quand nous serons assez nombreux.');
       const pastille   = centile ? `Top ${percentile}%` : '';
 
       
@@ -14856,7 +14863,7 @@ if (!customElements.get('espace-rhum')) {
 
       const detail = `
         ${barre ? `<div class="er-rank-bar" aria-hidden="true"><span style="width: ${Math.round(avance * 100)}%"></span></div>` : ''}
-        <p class="er-rank-next${auSommet ? ' is-max' : ''}">${auSommet ? 'Palier maximum atteint' : suite}</p>
+        <p class="er-rank-next${auSommet ? ' is-max' : ''}">${auSommet && !finie ? 'Palier maximum atteint' : suite}</p>
         <p class="er-rang-explique">Il grimpe surtout avec tes jours de visite, puis tes lectures, tes skippers suivis et tes badges. Un palier atteint reste acquis.</p>
         <button class="er-rank-plus" type="button" data-action="voir-rangs">Voir tous les paliers</button>
       `;
@@ -18035,7 +18042,9 @@ if (!customElements.get('espace-rhum')) {
       
 
       const nombre = (n) => Math.max(0, Math.round(Number(n) || 0)).toLocaleString(this._lang() === 'en' ? 'en-GB' : 'fr-FR');
-      const manque = Number(stats.rangProgression?.manque) || 0;
+       
+      const finie = stats.saisonClose === true;
+      const manque = finie ? 0 : (Number(stats.rangProgression?.manque) || 0);
       const aPoints = typeof stats.points === 'number';
 
       const etapes = RANG_FRISE.map((p, i) => {
@@ -18064,6 +18073,8 @@ if (!customElements.get('espace-rhum')) {
 
       const phrase = ici < 0
         ? 'Le classement s\'ouvrira quand nous serons assez nombreux.'
+        : finie
+        ? `Tu es <b>${escapeHtml(label)}</b>. <span>La saison est terminée, tes points sont figés depuis le 2 décembre.</span>`
         : (suivant
           ? `Tu es <b>${escapeHtml(label)}</b>. Encore un cran et tu passes ${escapeHtml(suivant)}.`
           : `Tu es <b>${escapeHtml(label)}</b>. Il n'y a rien au-dessus.`);
