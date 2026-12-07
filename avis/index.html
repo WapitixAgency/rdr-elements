@@ -580,7 +580,7 @@ function construire() {
     <h1 class="q">C’était une première</h1>
     <p class="aide">Pour cette édition, on a voulu que la Route du Rhum se vive aussi depuis le site, avec ton Espace Rhum, les jeux concours, les badges et la carte interactive du village.</p>
     <p class="aide"><b>Dis-nous ce qui t’a plu et ce qu’on doit pousser plus loin.</b> C’est ce qui dessinera la suite.</p>
-    ${lot ? `<div class="gain lot">${afficheLot ? `<img src="${esc(afficheLot)}" alt="L’affiche du vainqueur, ${esc(vainqueur)}">` : ''}<div class="gain-texte"><b>À gagner</b><strong>L’affiche du vainqueur, dédicacée par ${esc(vainqueur)}</strong><small>Réponds au questionnaire jusqu’au bout et tu es automatiquement inscrit au tirage au sort. ${lienReglement('Voir le règlement')}</small></div></div>` : ''}
+    ${lot ? `<div class="gain lot">${afficheLot ? `<img src="${esc(afficheLot)}" alt="L’affiche du vainqueur, ${esc(vainqueur)}">` : ''}<div class="gain-texte"><b>À gagner</b><strong>Cinq affiches du vainqueur, dédicacées par ${esc(vainqueur)}</strong><small>Réponds au questionnaire jusqu’au bout et tu es automatiquement inscrit au tirage au sort. ${lienReglement('Voir le règlement')}</small></div></div>` : ''}
     <p class="petit">${posees().filter((q) => !estPrecision(q)).length} questions courtes, trois minutes environ. Elles s’adaptent à tes réponses ; seuls les mots libres sont facultatifs.</p>
     <img class="tymal" src="${TYMAL('18789740b75547869e150140259392d6')}" alt="">
     <div class="pied"><button class="bouton" type="button" data-suite>C’est parti</button></div>
@@ -597,7 +597,7 @@ function construire() {
       <p class="sur">C’est envoyé</p>
       <h1 class="q">Merci pour ta <span class="lie">participation !</span></h1>
       <p class="aide">Ton avis nous aide à améliorer ton expérience et à imaginer la suite de l’aventure à tes côtés.</p>
-      ${lot ? `<p class="gain"><b>Tirage au sort</b><span>Tu es inscrit au tirage au sort de l’affiche du vainqueur, dédicacée par ${esc(vainqueur)}.</span></p>` : ''}
+      ${lot ? `<p class="gain"><b>Tirage au sort</b><span>Tu es inscrit au tirage au sort des cinq affiches du vainqueur, dédicacées par ${esc(vainqueur)}.</span></p>` : ''}
     </div>
     ${finOcSport()}
     <div class="pied">${retour()}</div>
@@ -633,7 +633,7 @@ function remplir(section, x) {
   if (x.dernier) corps += `<label class="etiquette">Un mot pour l’équipe&nbsp;? (facultatif)<textarea class="champ" rows="2" maxlength="200" data-libre="mot">${esc(R['mot-libre'] || '')}</textarea></label>`;
   section.querySelector('.corps').innerHTML = corps;
   const tirage = section.querySelector('.tirage');
-  if (tirage) { tirage.innerHTML = lot ? `En envoyant tes réponses, tu es inscrit au tirage au sort de l’affiche du vainqueur, dédicacée par ${esc(vainqueur)}. ${lienReglement('Le règlement')}` : ''; tirage.hidden = !lot; }
+  if (tirage) { tirage.innerHTML = lot ? `En envoyant tes réponses, tu es inscrit au tirage au sort des cinq affiches du vainqueur, dédicacées par ${esc(vainqueur)}. ${lienReglement('Le règlement')}` : ''; tirage.hidden = !lot; }
   section.querySelector('.requis').hidden = true;
   majAttente(section, x);
 }
