@@ -1,5 +1,5 @@
-/* rdr-elements espace | source route-du-rhum 3940c68 | espace-rhum.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["espace"]="3940c68";performance.mark("rdr-elements:espace")}catch(e){}
+/* rdr-elements espace | source route-du-rhum 272a08d | espace-rhum.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["espace"]="272a08d";performance.mark("rdr-elements:espace")}catch(e){}
 ;(function(){
 (function () {
   'use strict';
@@ -2334,7 +2334,7 @@ if (!customElements.get('espace-rhum')) {
     'Prochain palier :': 'Next tier:',
      
     'Saison terminée, ton palier est figé.': 'Season over, your tier is frozen.',
-    'La saison est terminée, tes points sont figés depuis le 2 décembre.': 'The season is over, your points have been frozen since 2 December.',
+    'La saison est terminée, tes points sont figés.': 'The season is over, your points are now frozen.',
     'Palier maximum atteint': 'Top tier reached',
     "Le classement s'ouvrira quand nous serons assez nombreux.":
       'The leaderboard opens once there are enough of us.',
@@ -18074,7 +18074,7 @@ if (!customElements.get('espace-rhum')) {
       const phrase = ici < 0
         ? 'Le classement s\'ouvrira quand nous serons assez nombreux.'
         : finie
-        ? `Tu es <b>${escapeHtml(label)}</b>. <span>La saison est terminée, tes points sont figés depuis le 2 décembre.</span>`
+        ? `Tu es <b>${escapeHtml(label)}</b>. <span>La saison est terminée, tes points sont figés.</span>`
         : (suivant
           ? `Tu es <b>${escapeHtml(label)}</b>. Encore un cran et tu passes ${escapeHtml(suivant)}.`
           : `Tu es <b>${escapeHtml(label)}</b>. Il n'y a rien au-dessus.`);
