@@ -1259,7 +1259,16 @@ route.innerHTML = `<button class="fl" data-sens="-1" aria-label="Pointage prÃ©cÃ
   <button class="fl" data-sens="1" aria-label="Pointage suivant">${fleche('m9 18 6-6-6-6')}</button>`;
 
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function caler(sec) {
+  sec.querySelectorAll('.gros').forEach((el) => {
+    el.style.fontSize = '';
+    const dispo = el.clientWidth, besoin = el.scrollWidth;
+    if (dispo && besoin > dispo + 1) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * dispo / besoin * .97).toFixed(1) + 'px';
+  });
+}
+addEventListener('resize', () => { const sec = document.querySelector('.ecran.actif'); if (sec) caler(sec); });
 function animer(sec) {
+  caler(sec);
   sec.querySelectorAll('[data-compte]').forEach((el) => {
     const fin = num(el.dataset.compte);
     if (calme) { el.textContent = nf(fin); return; }
