@@ -1,5 +1,5 @@
-/* rdr-elements entete | source route-du-rhum 7dd3ed6 | rdr-entete.js */
-try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["entete"]="7dd3ed6";performance.mark("rdr-elements:entete")}catch(e){}
+/* rdr-elements entete | source route-du-rhum f1bdab6 | rdr-entete.js */
+try{(window.RDR_ELEMENTS=window.RDR_ELEMENTS||{})["entete"]="f1bdab6";performance.mark("rdr-elements:entete")}catch(e){}
 ;(function(){
 ;(function () {
 'use strict';
@@ -3729,7 +3729,8 @@ function moments() {
   }
   return momentsVus.val;
 }
-let app = null, courant = null, lang = 'fr', base = '', hero = false;
+
+let app = null, courant = null, lang = /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'fr', base = '', hero = false;
 let attenteProgramme = null;
 
 let chasseMoteur = null;
